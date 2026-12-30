@@ -62,3 +62,30 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  gates:
+    name: Quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Load test credentials for the active app
+        env:
+          TEST_ENV: ${{ secrets.TEST_ENV }}
+        run: node tools/ci-env.ts
+      - name: Traceability (every criterion has a scenario and a test)
+        run: npm run trace
+      - name: Fault check (every test fails when its behavior is broken)
+        run: npm run test:faults
+      - name: Drift (the live app still matches the recorded knowledge)
+        run: npm run knowledge:drift
+      - name: Locators (every page-object locator still finds its element)
+        run: npm run heal
+      - name: Healer proof (repairs interface changes, never hides a bug)
+        run: npm run test:heal

@@ -20,6 +20,14 @@ states:
       - fill: { role: textbox, name: Username, value: any_user }
       - click: { role: button, name: Login }
 
+  - id: login-error-wrong-credentials
+    description: Sign-in refused because the username and password match no account
+    from: login
+    steps:
+      - fill: { role: textbox, name: Username, value: no_such_user }
+      - fill: { role: textbox, name: Password, value: not-a-real-password }
+      - click: { role: button, name: Login }
+
   - id: login-error-direct-access
     description: Signed-out visitor is sent back when opening the catalogue directly
     auth: none

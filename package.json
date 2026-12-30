@@ -22,7 +22,9 @@
     "scan:artifacts": "node tools/scan-artifacts.ts",
     "heal:record": "node tools/heal.ts record",
     "heal": "node tools/heal.ts check",
-    "test:heal": "node tools/heal.ts prove"
+    "test:heal": "node tools/heal.ts prove",
+    "trace": "node tools/trace.ts",
+    "test:faults": "node tools/fault-check.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import type { CoreOptions } from './src/core/fixtures/base.ts';
+import { loadFaults, type CoreOptions } from './src/core/fixtures/base.ts';
 import { authFile, loadEnvFiles, loadProfile, resolveBaseURL } from './src/core/config/env.ts';
 
 loadEnvFiles();
@@ -7,7 +7,11 @@ const profile = await loadProfile();
 const baseURL = resolveBaseURL(profile);
 const isCI = Boolean(process.env.CI);
 const allBrowsers = Boolean(process.env.ALL_BROWSERS);
-const signedIn = { storageState: authFile(profile.name, profile.defaultUser) };
+// Fault runs (npm run test:faults): FAULT names one deliberate defect. Some faults are a faulty user type.
+const faultId = process.env.FAULT ?? '';
+const fault = faultId === '' ? undefined : (await loadFaults(profile.name)).find((f) => f.id === faultId);
+if (faultId !== '' && !fault) throw new Error(`Unknown fault "${faultId}" for app "${profile.name}"`);
+const signedIn = { storageState: authFile(profile.name, fault?.user ?? profile.defaultUser) };
 
 /**
  * Projects:
@@ -30,6 +34,7 @@ export default defineConfig<CoreOptions>({
     baseURL,
     testIdAttribute: profile.testIdAttribute,
     profile,
+    faultId,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

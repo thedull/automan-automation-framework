@@ -41,6 +41,20 @@
       ]
     },
     {
+      "id": "login-error-wrong-credentials",
+      "description": "Sign-in refused because the username and password match no account",
+      "auth": "none",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "208c781be05511ddf40bb2d1f5eca24152b6256ee69d349eded689354c8adaf1",
+      "elementCount": 9,
+      "blockedHosts": [
+        "events.backtrace.io",
+        "fonts.googleapis.com",
+        "submit.backtrace.io"
+      ]
+    },
+    {
       "id": "login-error-direct-access",
       "description": "Signed-out visitor is sent back when opening the catalogue directly",
       "auth": "none",

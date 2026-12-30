@@ -27,7 +27,7 @@ concepts:
     attributes:
       - { name: message, type: text }
     status: observed
-    evidence: [login-error-empty, login-error-password-missing, login-error-direct-access]
+    evidence: [login-error-empty, login-error-password-missing, login-error-wrong-credentials, login-error-direct-access]
     appearsOn: [login]
 
 relations:
@@ -50,3 +50,8 @@ rules:
     appliesTo: [visitor, sign-in-error]
     status: observed
     evidence: [login-error-direct-access]
+  - id: BR-004
+    statement: A username and password that match no account are refused, with a message that they do not match.
+    appliesTo: [user-account, sign-in-error]
+    status: observed
+    evidence: [login-error-wrong-credentials]

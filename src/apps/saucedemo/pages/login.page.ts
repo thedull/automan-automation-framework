@@ -23,7 +23,7 @@ export class LoginPage extends BasePage {
     await this.loginButton.click();
   }
 
-  async submitEmpty(): Promise<void> {
+  async submit(): Promise<void> {
     await this.loginButton.click();
   }
 }
