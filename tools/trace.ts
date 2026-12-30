@@ -15,7 +15,7 @@ import { loadStories } from './lib/stories.ts';
 const strict = process.argv.includes('--strict');
 const app = activeAppName();
 const stories = loadStories(app);
-const tests = listTests().filter((t) => t.project !== 'setup');
+const tests = listTests().filter((t) => t.project !== 'setup' && !t.tags.includes('@seed'));
 const known = new Set(stories.flatMap((s) => s.criteria.map((c) => c.tag)));
 const problems: string[] = [];
 let pending = 0;

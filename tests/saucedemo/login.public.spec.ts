@@ -13,6 +13,7 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
       await expect(loginPage.username).toBeEditable();
       await expect(loginPage.password).toBeEditable();
     });
+
     await test.step('And I can submit the form with the Login button', async () => {
       await expect(loginPage.loginButton).toBeEnabled();
     });
@@ -22,10 +23,12 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
     await test.step('When I submit the form without a username', async () => {
       await loginPage.submit();
     });
+
     await test.step('Then I see the error "Username is required"', async () => {
       await expect(loginPage.error).toBeVisible();
       await expect(loginPage.error).toContainText('Username is required');
     });
+
     await test.step('And I stay on the sign-in page', async () => {
       await expect(page).toHaveURL(/\/$/);
     });
@@ -36,10 +39,12 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
       await loginPage.username.fill('any_user');
       await loginPage.submit();
     });
+
     await test.step('Then I see the error "Password is required"', async () => {
       await expect(loginPage.error).toBeVisible();
       await expect(loginPage.error).toContainText('Password is required');
     });
+
     await test.step('And I stay on the sign-in page', async () => {
       await expect(page).toHaveURL(/\/$/);
     });
@@ -49,10 +54,12 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
     await test.step('When I submit a username and password that match no account', async () => {
       await loginPage.signIn('no_such_user', 'not-a-real-password');
     });
+
     await test.step('Then I see an error saying the username and password do not match', async () => {
       await expect(loginPage.error).toBeVisible();
       await expect(loginPage.error).toContainText('Username and password do not match');
     });
+
     await test.step('And I stay on the sign-in page', async () => {
       await expect(page).toHaveURL(/\/$/);
     });
@@ -62,9 +69,11 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
     await test.step('When I open the product catalogue directly', async () => {
       await page.goto(profile.signedInPath);
     });
+
     await test.step('Then I am returned to the sign-in page', async () => {
       await expect(page).toHaveURL(/\/$/);
     });
+
     await test.step('And I see an error saying the catalogue can only be opened when signed in', async () => {
       await expect(loginPage.error).toBeVisible();
       await expect(loginPage.error).toContainText(`You can only access '${profile.signedInPath}' when you are logged in`);

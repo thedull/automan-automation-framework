@@ -18,7 +18,7 @@ loadEnvFiles();
 const profile = await loadProfile();
 const faults = await loadFaults(profile.name);
 const haveSession = existsSync(authFile(profile.name, profile.defaultUser));
-const all = listTests().filter((t) => t.project !== 'setup');
+const all = listTests().filter((t) => t.project !== 'setup' && !t.tags.includes('@seed'));
 const runnable = all.filter((t) => t.project === 'public' || haveSession);
 const skippedForSession = all.length - runnable.length;
 

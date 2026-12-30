@@ -24,7 +24,8 @@
     "heal": "node tools/heal.ts check",
     "test:heal": "node tools/heal.ts prove",
     "trace": "node tools/trace.ts",
-    "test:faults": "node tools/fault-check.ts"
+    "test:faults": "node tools/fault-check.ts",
+    "gates": "node tools/gates.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
