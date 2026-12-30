@@ -1,0 +1,65 @@
+{
+  "app": "saucedemo",
+  "locators": [
+    {
+      "key": "LoginPage.error",
+      "pageObject": "LoginPage",
+      "property": "error",
+      "state": "login-error-empty",
+      "fingerprint": {
+        "role": "alert",
+        "name": "",
+        "testId": "error",
+        "tag": "h3",
+        "type": "",
+        "text": "Epic sadface: Username is required",
+        "parent": "login-container"
+      }
+    },
+    {
+      "key": "LoginPage.loginButton",
+      "pageObject": "LoginPage",
+      "property": "loginButton",
+      "state": "login",
+      "fingerprint": {
+        "role": "button",
+        "name": "Login",
+        "testId": "login-button",
+        "tag": "input",
+        "type": "submit",
+        "text": "",
+        "parent": "login-container"
+      }
+    },
+    {
+      "key": "LoginPage.password",
+      "pageObject": "LoginPage",
+      "property": "password",
+      "state": "login",
+      "fingerprint": {
+        "role": "textbox",
+        "name": "Password",
+        "testId": "password",
+        "tag": "input",
+        "type": "password",
+        "text": "",
+        "parent": "login-container"
+      }
+    },
+    {
+      "key": "LoginPage.username",
+      "pageObject": "LoginPage",
+      "property": "username",
+      "state": "login",
+      "fingerprint": {
+        "role": "textbox",
+        "name": "Username",
+        "testId": "username",
+        "tag": "input",
+        "type": "text",
+        "text": "",
+        "parent": "login-container"
+      }
+    }
+  ]
+}
