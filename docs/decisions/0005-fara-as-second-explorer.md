@@ -30,6 +30,29 @@ From the [trial report](../lessons/local-vision-agents-trial.md), a small sample
 
 Free memory fell to 18% with both models loaded. No signed-in or dense page has been tried, so coverage against the accessibility tree is not yet compared.
 
+## Update, 30 December 2026: the vision model as a reviewer of the map
+
+The owner set the role: local inference does not write tests. It helps make the map and the ontology complete, by pointing at what a less experienced tester could leave out. [`tools/visual-review.ts`](../../tools/visual-review.ts) shows a screenshot of every recorded state to a model on the same machine and asks what a user can see and which rules the screen suggests. It refuses any model server that is not on this machine.
+
+Measured on the practice app with Fara1.5-4B, 4-bit, through Ollama:
+
+| Measure | Result |
+|---|---|
+| States reviewed | 31 of 31, signed-in pages included, with no password handled by the model |
+| Time | 8 minutes 23 seconds in total, 5 to 27 seconds per state |
+| Rule hints | 156, of which 138 distinct |
+| Things named that are not in the recorded page | 99, of which 55 distinct |
+| Free memory during the run | 56% |
+
+What a reading of the output showed (one reader, not a measured rate):
+
+- **Rule hints are useful.** Examples that the ontology did not hold: Cancel returns to the previous step, Checkout should need a product in the cart, prices stay the same after sorting. The second one matches a gap that free discovery proved.
+- **Element hints are mostly noise.** Most are icons that the map already holds under their accessible name ("hamburger menu icon" is the button Open Menu). No picture-only control was found, and the practice app may have none.
+- **The model misreads text now and then.** It wrote "Epic failure" where the page says "Epic sadface". A hint is never copied into the map without looking at the application.
+- A second model already on the machine (Gemma, 4-bit) returned no usable answer with the same request. Not diagnosed.
+
+**Go** as an advisory reviewer of the map and ontology, run on demand. **No-go** as a source of facts, and still no-go as a dependency: every check passes without it.
+
 ## Consequences
 
 - The framework does not depend on Fara.

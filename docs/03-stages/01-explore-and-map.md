@@ -101,6 +101,24 @@ What it found on the practice app the first time: three pages nobody had mapped 
 
 What it cannot do: reach states that need real knowledge (a valid code, a second user, an upload), see a control that is only a picture, or judge whether what it found is correct.
 
+## Visual review: a second pair of eyes (optional)
+
+The explorer and free discovery read the accessibility tree. A **vision model** looks at a screenshot instead. `visual:review` shows every recorded state to a model running on this machine and writes two lists per state: things it sees that are not in the recorded page, and rules the screen suggests. It needs [Ollama](https://ollama.com) or another OpenAI-compatible server on this machine, with a vision model loaded. It refuses a server anywhere else, so no screenshot leaves the machine.
+
+```bash
+VISION_MODEL=fara15-4b npm run visual:review
+```
+
+**Expected:** one line per state, then `Visual review: 31 state(s), 99 thing(s) to look at, 156 rule hint(s). Report: .automan/visual-review.md`. The numbers change from run to run. It took 8 minutes on a 24 GB laptop.
+
+Read the report as a checklist from a junior colleague with good eyes and no knowledge of the product:
+
+1. For each rule hint, ask: is it in [`ontology.yaml`](../../knowledge/saucedemo/ontology.yaml)? If not, is it true? Check in the application, then add the rule with evidence, or drop the hint.
+2. For each thing "not found in the recorded page", look at the screenshot in `.automan/visual/`. Most are icons the map holds under another name. A real one is a control the explorer cannot see, and a finding for the developers too: a screen reader cannot see it either.
+3. Never copy a hint into the map unchecked. The model misreads text now and then.
+
+The report is not committed and is not a gate. The measurements and the reasons are in [decision 0005](../decisions/0005-fara-as-second-explorer.md).
+
 ## Check
 
 ```bash

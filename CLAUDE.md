@@ -19,6 +19,7 @@ An agentic Playwright test automation **shell** with per-application **app packs
 | `npm run gates -- --story US-NNN` | Every gate, plus the evidence report in `.automan/evidence.md` |
 | `npm run explore` / `npm run knowledge:drift` | Record the app's states / compare them with the live app |
 | `npm run discover` | Use the app freely and report what the map is missing |
+| `VISION_MODEL=<name> npm run visual:review` | Optional: a local vision model looks at each state and suggests what the map and ontology lack |
 | `npm run heal` / `npm run heal -- --apply` | Check locators / repair them in the page objects |
 | `npm run trace` / `npm run test:faults` / `npm run test:heal` | Single gates |
 
