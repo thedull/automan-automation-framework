@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import type { AppProfile } from '../../src/core/app-profile.ts';
-import { authFile, repoRoot } from '../../src/core/config/env.ts';
+import { authFile, repoRoot, resolveBaseURL } from '../../src/core/config/env.ts';
 import { installHostGuard, type BlockedRequest } from '../../src/core/guards/host-guard.ts';
 
 export interface Target {
@@ -98,7 +98,7 @@ export async function openState(browser: Browser, profile: AppProfile, plan: Map
     if (!existsSync(storageState)) throw new NoSessionError(`no saved session for user "${auth}" (run the tests once to sign in)`);
   }
   const context = await browser.newContext({
-    baseURL: profile.baseURL,
+    baseURL: resolveBaseURL(profile),
     viewport: { width: 1280, height: 800 },
     ...(storageState ? { storageState } : {}),
   });

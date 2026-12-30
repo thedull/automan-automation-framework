@@ -1,0 +1,28 @@
+import type { Locator, Page } from '@playwright/test';
+import { BasePage } from '../../../core/pages/base.page.ts';
+import { fillSecret } from '../../../core/pages/secret-input.ts';
+
+/**
+ * TODO: the path and the three locators below are guesses. Replace them with
+ * what the application really shows, then add this class to `pages/index.ts`.
+ */
+export class SignInPage extends BasePage {
+  readonly path = '/';
+  readonly username: Locator;
+  readonly password: Locator;
+  readonly submitButton: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.username = page.getByLabel('Username');
+    this.password = page.getByLabel('Password');
+    this.submitButton = page.getByRole('button', { name: 'Sign in' });
+  }
+
+  /** The one place that types the password. Tests and setup reuse this step. */
+  async signIn(username: string, password: string): Promise<void> {
+    await this.username.fill(username);
+    await fillSecret(this.password, password);
+    await this.submitButton.click();
+  }
+}

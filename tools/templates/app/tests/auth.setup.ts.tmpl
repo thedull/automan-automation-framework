@@ -1,0 +1,29 @@
+import { authFile, credentialsFor } from '../../src/core/config/env.ts';
+import appProfile from '../../src/apps/{{name}}/app.profile.ts';
+import { expect, test as setup } from '../../src/apps/{{name}}/fixtures/index.ts';
+
+/**
+ * Sign in once per user type and save the session for the other projects.
+ * The password is typed with fillSecret() inside SignInPage.signIn().
+ *
+ * TODO before the first run:
+ *  - set the real locators in pages/sign-in.page.ts
+ *  - set `signedInPath` in app.profile.ts
+ *  - if the app keeps its session in sessionStorage, storageState does not save it
+ */
+setup.describe('sign in and save session', () => {
+  const userKeys = Object.entries(appProfile.users)
+    .filter(([, user]) => user.canSignIn !== false)
+    .map(([key]) => key);
+  for (const userKey of userKeys) {
+    setup(`as ${userKey}`, async ({ signInPage, page, profile }) => {
+      const { username, password } = credentialsFor(profile, userKey);
+      await signInPage.goto();
+      await signInPage.signIn(username, password);
+      // TODO: assert something that only a signed-in user sees.
+      await expect(signInPage.password).toBeHidden();
+      await expect(page).toHaveURL(new RegExp(`${profile.signedInPath}$`));
+      await page.context().storageState({ path: authFile(profile.name, userKey) });
+    });
+  }
+});

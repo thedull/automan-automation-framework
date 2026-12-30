@@ -33,7 +33,9 @@ for (const shellRoot of shellRoots) {
     const lines = readFileSync(file, 'utf8').split('\n');
     lines.forEach((line, index) => {
       for (const app of apps) {
-        if (line.toLowerCase().includes(app.toLowerCase())) {
+        // Whole names only, so a pack called "home" does not match "homedir".
+        const escaped = app.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`(?<![A-Za-z0-9_-])${escaped}(?![A-Za-z0-9_-])`, 'i').test(line)) {
           problems.push(`${path.relative(root, file)}:${index + 1} mentions app "${app}"`);
         }
       }

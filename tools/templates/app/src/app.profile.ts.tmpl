@@ -1,0 +1,32 @@
+import { defineProfile } from '../../core/app-profile.ts';
+
+/**
+ * {{displayName}}.
+ * Created by `npm run new-app`. Check every field marked TODO before the first signed-in run.
+ * Only names of environment variables go here, never credential values.
+ */
+export default defineProfile({
+  name: '{{name}}',
+  // TODO: the name people use for this application. Shown in reports.
+  displayName: '{{displayName}}',
+  // TODO: the address of the test environment. Never production.
+  baseURL: '{{baseURL}}',
+  // TODO: every host the pages need (API, sign-in, static files). Requests to other hosts are aborted.
+  allowedHosts: ['{{host}}'],
+  // TODO: the attribute the developers use for test ids.
+  testIdAttribute: '{{testId}}',
+  // The user most tests run as. Must be a key of `users`.
+  defaultUser: 'standard',
+  // TODO: a path that only a signed-in user can see, for example '/dashboard'.
+  signedInPath: '/',
+  // TODO: test ids of elements that show credentials or personal data.
+  redactTestIds: [],
+  users: {
+    standard: {
+      description: 'Normal user',
+      usernameEnv: '{{envPrefix}}_USERNAME',
+      passwordEnv: '{{envPrefix}}_PASSWORD',
+    },
+  },
+  faults: [],
+});

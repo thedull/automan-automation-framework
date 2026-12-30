@@ -1,0 +1,12 @@
+// Seed for signed-out tests: the starting point and style example for generated tests.
+import { expect, test } from '../../src/apps/{{name}}/fixtures/index.ts';
+
+test.describe('Seed', { tag: '@seed' }, () => {
+  test('the start page responds', async ({ homePage, page }) => {
+    const response = await test.step('When I open the start page', () => page.goto(homePage.path));
+
+    await test.step('Then the application answers with a success status', () => {
+      expect(response?.status()).toBeLessThan(400);
+    });
+  });
+});

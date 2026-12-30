@@ -1,0 +1,15 @@
+import type { PageObjectEntry } from '../../../core/pages/registry.ts';
+import { HomePage } from './home.page.ts';
+
+/**
+ * Every page object of this app, with the states where its elements exist.
+ * TODO: add SignInPage here when its locators are real.
+ */
+export const pageObjects: PageObjectEntry[] = [
+  {
+    name: 'HomePage',
+    file: 'src/apps/{{name}}/pages/home.page.ts',
+    states: ['home'],
+    create: (page) => new HomePage(page),
+  },
+];
