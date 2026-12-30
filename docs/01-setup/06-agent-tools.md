@@ -1,6 +1,6 @@
 # Give the agents their browser
 
-> **Status:** `Partial` (the missing approval and the doctor check were seen on one machine; the approval itself and the result after it were not recorded while writing)
+> **Status:** `Partial` (the approval and the doctor check before and after it were seen on one machine; a session that was open before the approval still had no browser, as step 3 says; a planner agent with a browser in a new session has not been seen yet)
 > **Audience:** QE, Developer, Agent
 > **Time:** about 3 minutes, once per machine
 
@@ -57,7 +57,12 @@ You do not need this page to run tests, gates or the locator check. None of thos
 npm run doctor
 ```
 
-**Expected:** the line now starts with `[ok  ]`. (Not recorded while writing.)
+**Expected:**
+
+```text
+For the agent pipeline (not needed to run tests):
+  [ok  ] Agent tool server "playwright-test": approved and connected
+```
 
 In a new session, ask the agent: "Use the playwright-test-planner agent to open the sign-in page and tell me its title." An agent with no browser says that its tools are missing.
 
