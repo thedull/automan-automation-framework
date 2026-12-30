@@ -1,6 +1,6 @@
 # Give the agents their browser
 
-> **Status:** `Partial` (the approval and the doctor check before and after it were seen on one machine; a session that was open before the approval still had no browser, as step 3 says; a planner agent with a browser in a new session has not been seen yet)
+> **Status:** `Working` (the approval and the doctor check before and after it were seen on one machine; a session that was open before the approval still had no browser, as step 3 says; in a new session the planner agent opened the sign-in page and read its fields; it has not yet written a plan)
 > **Audience:** QE, Developer, Agent
 > **Time:** about 3 minutes, once per machine
 
