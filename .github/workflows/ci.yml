@@ -89,3 +89,5 @@ jobs:
         run: npm run heal
       - name: Healer proof (repairs interface changes, never hides a bug)
         run: npm run test:heal
+      - name: Handbook (links resolve, diagrams parse and match the data)
+        run: npm run docs:check

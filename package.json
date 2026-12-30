@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "shell:check": "node tools/shell-check.ts",
     "check": "npm run typecheck && npm run lint && npm run shell:check && npm run knowledge:check",
+    "new-app": "node tools/new-app.ts",
     "test": "playwright test",
     "test:public": "playwright test --project=public",
     "report": "playwright show-report",
@@ -25,7 +26,10 @@
     "test:heal": "node tools/heal.ts prove",
     "trace": "node tools/trace.ts",
     "test:faults": "node tools/fault-check.ts",
-    "gates": "node tools/gates.ts"
+    "gates": "node tools/gates.ts",
+    "diagrams": "node tools/diagrams.ts",
+    "docs:check": "node tools/diagrams.ts --check && node tools/docs-check.ts",
+    "automate": "node tools/automate.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
@@ -33,6 +37,7 @@
     "ajv": "8.21.0",
     "eslint": "10.17.0",
     "eslint-plugin-playwright": "2.12.3",
+    "mermaid": "13.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0",
     "yaml": "2.9.1"
