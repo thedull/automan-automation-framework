@@ -42,7 +42,7 @@ jobs:
       - name: Load test credentials for the active app
         id: credentials
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          TEST_ENV: ${{ secrets.TEST_ENV }}
         run: node tools/ci-env.ts
       - name: All tests
         if: ${{ steps.credentials.outputs.ready == 'true' }}

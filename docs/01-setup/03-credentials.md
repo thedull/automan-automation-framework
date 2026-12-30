@@ -8,7 +8,7 @@
 flowchart LR
   Ex[".env.example: names only"] --> F["~/.config/automan/.env: your values, mode 600"]
   F -->|"read by tests"| T["Local test run"]
-  F -->|"gh secret set -f"| S["GitHub repository secrets"] --> CI["CI run"]
+  F -->|"gh secret set TEST_ENV"| S["One GitHub secret: TEST_ENV"] --> CI["CI run"]
 ```
 
 **In short:** credentials live in one private file outside the repository. You type them there yourself. They never go into git, a chat, or an agent prompt.
@@ -72,13 +72,13 @@ Signed-in tests need a user name and password. The repository lists only the var
 
    **Expected:** two lines such as `SAUCE_USERNAME length=N` and `SAUCE_PASSWORD length=N`, with `N` greater than 0.
 
-6. For CI, copy the same values to GitHub repository secrets. You need permission to manage the repository's secrets. Run this inside your clone.
+6. For CI, store the whole file as one GitHub repository secret named `TEST_ENV`. The workflow then needs no app-specific names. You need permission to manage the repository's secrets. Run this inside your clone.
 
    ```bash
-   gh secret set -f ~/.config/automan/.env
+   gh secret set TEST_ENV < ~/.config/automan/.env
    ```
 
-   **Expected:** one confirmation line per secret. (Not run while writing.)
+   **Expected:** one confirmation line for `TEST_ENV`. (Not run while writing.)
 
 7. Confirm the names are stored. GitHub never shows the values.
 
