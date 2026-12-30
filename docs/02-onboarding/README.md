@@ -40,7 +40,7 @@ flowchart TD
 
 ## Before you start
 
-1. Finish [machine setup](../01-setup/01-machine.md) and [clone and install](../01-setup/02-clone-and-install.md).
+1. Finish [machine setup](../01-setup/01-machine.md), then [clone and install](../01-setup/02-clone-and-install.md), then [your first green test](../01-setup/04-first-green-test.md). No credentials yet? Skip [credentials](../01-setup/03-credentials.md) and do steps 1 to 3 of the first green test; they need none.
 2. Have the [glossary](../00-start-here/glossary.md) open.
 3. Open a Terminal and go to the repository folder. All commands run there.
 

@@ -57,6 +57,7 @@ Every item was run, not only written. CI runs three jobs on each push: static ch
 | Porting | `npm run new-app` creates a working app pack | Verified with a throwaway pack: type-checks and its first test passes within seconds |
 | Vision agents | Fara1.5-4B runs on this laptop through `fara-cli` and through Magentic-UI in its sandbox | Correct result in about 40 s; see [the trial notes](../lessons/local-vision-agents-trial.md) |
 | Handbook | Start here, setup, onboarding, stages, best practices, runbooks, pipelines, porting, train-the-trainer, decisions, cost, lessons | `npm run docs:check`: every link resolves and every diagram parses |
+| Handbook acceptance | A fresh agent with only the handbook and a clean clone reached a passing check, passing tests, the HTML report and an evidence report | It found 12 problems, including a Node version trap that blocked it. All 12 are fixed. The QE has not tried it yet. |
 
 ## What does not work or is not done
 
@@ -100,3 +101,4 @@ Every item was run, not only written. CI runs three jobs on each push: static ch
 2. The evidence report: run `npm run gates -- --story US-001`, then open `.automan/evidence.md`
 3. [The pipeline, stage by stage](../03-stages/README.md)
 4. [Lessons and what each one turned into](../lessons/README.md)
+5. [Known issues](../lessons/known-issues.md)

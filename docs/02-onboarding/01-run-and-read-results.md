@@ -74,6 +74,8 @@ In manual testing you see the screen yourself. With automation you see only what
 
 4. Now break the application on purpose. A **fault** is a deliberate defect that the tests switch on inside the browser. The real web site is not changed.
 
+   **Warning:** a manual fault run (`FAULT=<id> npm run test:public`, or `FAULT=<id> npx playwright test ...`) replaces the HTML report with tests that fail on purpose. Do not share that report as a result. A normal test run (`npm run test:public`) or `npm run gates` restores it.
+
    ```bash
    FAULT=sign-in-error-wrong-text npm run test:public
    ```
@@ -107,7 +109,7 @@ In manual testing you see the screen yourself. With automation you see only what
 
    **Expected:** a window with a timeline of actions. Click an action to see the page at that moment (this window was not observed while writing this page). You can also open the trace from the HTML report.
 
-Each test run replaces the report and the `test-results/` folder. Read them before you run again.
+Each test run replaces the report and the `test-results/` folder. Read them before you run again. When you finish the fault steps and exercises, run `npm run test:public` once to restore a normal report.
 
 ## Exercises
 

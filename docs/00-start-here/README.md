@@ -39,7 +39,7 @@ flowchart TB
 | | Shell | App pack |
 |---|---|---|
 | Purpose | Works for any web application | Facts and code for one application |
-| Where | `src/core/`, `tools/`, `.github/`, `playwright.config.ts`, `eslint.config.mjs` | `src/apps/<app>/`, `tests/<app>/` `knowledge/<app>/`, `stories/<app>/`, `specs/<app>/` (no plan files yet) |
+| Where | `src/core/`, `tools/`, `.github/`, `playwright.config.ts`, `eslint.config.mjs` | `src/apps/<app>/`, `tests/<app>/`, `knowledge/<app>/`, `stories/<app>/`, `specs/<app>/` (no plan files yet) |
 | Rule | Must never name an application. `npm run shell:check` fails if it does. | Imports from the shell. The shell never imports from it. |
 
 The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `automan.config.json` selects the default app. The `APP` environment variable overrides it.
@@ -56,11 +56,13 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 
 | Role | Read in this order |
 |---|---|
-| QE (manual tester, new to automation) | [Glossary](glossary.md) → [Set up your machine](../01-setup/01-machine.md) → [Clone and install](../01-setup/02-clone-and-install.md) → [Learning path](../02-onboarding/README.md) |
+| QE (manual tester, new to automation) | [Glossary](glossary.md) → [Set up your machine](../01-setup/01-machine.md) → [Clone and install](../01-setup/02-clone-and-install.md) → [First green test](../01-setup/04-first-green-test.md) → [Learning path](../02-onboarding/README.md) |
 | Trainer | [Learning path](../02-onboarding/README.md) → [Train the trainer](../08-train-the-trainer/README.md) |
 | Developer | [Setup](../01-setup/01-machine.md) → [Locators](../04-best-practices/locators.md) → [Page objects](../04-best-practices/page-objects.md) → [Fixtures](../04-best-practices/fixtures.md) → [Sign-in](../04-best-practices/sign-in.md) |
 | Agent | [Best practices](../04-best-practices/README.md) → `eslint.config.mjs` → `src/core/` → the app pack → [Cheat sheet](cheat-sheet.md) |
 | Lead | This page → [Reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md) → [Decisions](../decisions/README.md) → [CI today](../06-pipelines/ci-today.md) → [Cost model](../cost/cost-model.md) |
+
+**No credentials yet?** Follow the QE path as written: skip [Credentials](../01-setup/03-credentials.md), and in the first green test run only the public tests (steps 1 to 3).
 
 ## Status of each part
 

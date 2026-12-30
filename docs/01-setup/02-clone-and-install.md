@@ -18,17 +18,17 @@ Get a working copy on your machine.
 ## Prerequisites
 
 - The tools from [Set up your machine](01-machine.md).
-- Access to the repository on GitHub.
+- An internet connection. The repository is [public](https://github.com/thedull/automan-automation-framework), so you do not need to sign in to GitHub to clone it.
 
 ## Steps
 
-1. Clone the repository. Replace `<owner>` with the account that holds it (look at the repository's address on GitHub).
+1. Clone the repository.
 
    ```bash
-   gh repo clone <owner>/automan-automation-framework
+   git clone https://github.com/thedull/automan-automation-framework.git
    ```
 
-   **Expected:** a new folder `automan-automation-framework`. (Output not recorded while writing.)
+   **Expected:** a new folder `automan-automation-framework`. (Output not recorded while writing.) If you prefer the GitHub CLI, `gh repo clone thedull/automan-automation-framework` is an optional alternative; it needs a sign-in.
 
 2. Go into the folder. Run all later commands here.
 
@@ -38,13 +38,21 @@ Get a working copy on your machine.
 
    **Expected:** no output.
 
-3. If you use nvm, select the right Node version.
+3. If you use nvm, select the right Node version. The file `.nvmrc` names it.
 
    ```bash
    nvm use
    ```
 
-   **Expected:** a line saying it is using a `v22` version.
+   **Expected:** a line saying it is using a version that is `v22.18` or newer (`.nvmrc` says `24`). If nvm says that this version is not installed, run `nvm install`, then `nvm use`.
+
+   Check the version that is active:
+
+   ```bash
+   node --version
+   ```
+
+   **Expected:** `v22.18` or newer. If it is older, run `nvm install` in this folder, then `nvm use`, and check again. Without nvm, install a newer Node.js ([machine setup](01-machine.md)).
 
 4. Install the packages. `npm ci` installs the exact versions in `package-lock.json`.
 
@@ -89,11 +97,12 @@ npx playwright --version
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Unknown file extension ".ts"` for `tools/shell-check.ts` | Node is too old to run TypeScript files directly | Use Node 22.18 or newer ([machine setup](01-machine.md)) |
+| `This project needs Node.js 22.18 or newer. You have X.` | Node is too old | `nvm install`, then `nvm use` ([troubleshooting](05-troubleshooting.md#machine-and-setup)) |
 | `npm ci` reports that `package.json` and `package-lock.json` are not in sync | Someone changed one without the other | Ask the author of the change; do not edit the lock file by hand |
-| `gh repo clone` says it could not resolve to a repository | Wrong owner name, or no access | Check the address on GitHub and `gh auth status` |
+| `git clone` says the repository was not found | The address is mistyped | Copy the command in step 1 again |
 
 ## Done when
 
 - `npm run check` passes.
-- Next: [Credentials](03-credentials.md). The public tests in [First green test](04-first-green-test.md) do not need them.
+- Next, with no credentials yet (the usual case for a new learner): [First green test](04-first-green-test.md). The public tests need none.
+- If you already have the test credentials: [Credentials](03-credentials.md), then [First green test](04-first-green-test.md).

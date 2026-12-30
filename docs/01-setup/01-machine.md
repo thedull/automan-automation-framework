@@ -9,7 +9,7 @@ flowchart LR
   T["Terminal"] --> G["git and GitHub CLI"] --> N["Node from .nvmrc"] --> E["Editor"] --> S["Next: clone"]
 ```
 
-**In short:** you need git, the GitHub CLI, Node.js and a text editor. This page is for macOS first. On Windows or Linux use the same tools from their official sites (this repository's steps were not verified there).
+**In short:** you need git, the GitHub CLI, Node.js and a text editor. The repository is public, so cloning it does not need the GitHub CLI or a sign-in. This page is for macOS first. On Windows or Linux use the same tools from their official sites (this repository's steps were not verified there).
 
 ## Purpose
 
@@ -66,13 +66,13 @@ The output of the install commands was not recorded while writing this page, bec
 
    **Expected:** a line like `✓ Logged in to github.com account <your-user> (keyring)`.
 
-6. Install Node.js version 22, the version named in the repository file `.nvmrc`. Use a version manager, for example [nvm](https://github.com/nvm-sh/nvm) (follow its install instructions, then open a new Terminal window).
+6. Install Node.js version 24, the version named in the repository file `.nvmrc`. The project needs 22.18 or newer. Use a version manager, for example [nvm](https://github.com/nvm-sh/nvm) (follow its install instructions, then open a new Terminal window).
 
    ```bash
-   nvm install 22
+   nvm install 24
    ```
 
-   **Expected:** ends by saying it is now using a version that starts with `v22`.
+   **Expected:** ends by saying it is now using a version that starts with `v24`.
 
 7. Check Node.
 
@@ -80,7 +80,7 @@ The output of the install commands was not recorded while writing this page, bec
    node --version
    ```
 
-   **Expected:** a version that starts with `v22.`, at least `v22.18`. A newer major version also worked while writing (`v26`), but CI uses 22.
+   **Expected:** a version that starts with `v24.`. Any version from `v22.18` upwards is accepted (`v26` also worked while writing), but CI uses the version in `.nvmrc`.
 
 8. Install an editor. Visual Studio Code is a common choice; any text editor works. Download it from its official site.
 
@@ -94,9 +94,9 @@ The output of the install commands was not recorded while writing this page, bec
 |---|---|---|
 | `command not found: brew` | Homebrew is not installed or not on your path | Follow the "next steps" that Homebrew printed, then open a new Terminal |
 | `command not found: nvm` | The terminal started before nvm was installed | Open a new Terminal window |
-| `node --version` shows an old version | Another Node is selected | Run `nvm use 22` |
+| `node --version` shows a version older than `v22.18` | Another Node is selected, or the new one is not installed | Run `nvm install 24`, then `nvm use 24`. Inside the cloned repository, `nvm install` then `nvm use` are enough |
 
 ## Done when
 
-- git, `gh` (signed in), Node 22 and an editor are available.
+- git, `gh` (signed in), Node 22.18 or newer and an editor are available.
 - Next: [Clone and install](02-clone-and-install.md).

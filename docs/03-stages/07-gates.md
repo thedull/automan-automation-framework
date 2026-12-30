@@ -44,6 +44,10 @@ The QE judges a change from evidence, without reading code, see [decision 0010](
    All gates passed. Evidence report: .automan/evidence.md
    ```
 
+   The run also writes the HTML report from its normal "Tests" run, so `npm run report` afterwards shows that run.
+
+   **Warning:** a manual fault run (`FAULT=<id> npm run test:public`, or `FAULT=<id> npx playwright test ...`) replaces the HTML report with tests that fail on purpose. Do not share that report as a result. A normal test run (`npm run test:public`) or `npm run gates` restores it.
+
 2. Open `.automan/evidence.md`. Read the verdict line, then any warning under it, then the gate table.
 
    > **Verdict: all gates passed.** Commit `b28eb13`.
@@ -116,6 +120,8 @@ Further down, the report shows each criterion. **Read the pending rows: they are
 
 A pending criterion does not fail the gate.
 
+Tests tagged `@seed` are exempt. They are starting templates for generated tests, not proof of a criterion, so they need no criterion tag and Traceability leaves them out.
+
 ### Gate 5: Fault check
 
 | | |
@@ -127,6 +133,10 @@ A pending criterion does not fail the gate.
 ```text
 | Fault check | Every test fails when its behavior is broken | passed | Tests proven able to fail: 5 of 5. | 25s |
 ```
+
+**Why "5 of 5" when there are 6 public tests?** The sixth public test is tagged `@seed`. It is a template, so the fault check leaves it out. It still runs in the Tests gate.
+
+Each fault runs only the tests tagged with the criteria it names. So a fault can list 1 targeted test although it would break more tests.
 
 See [faults](06-faults.md).
 

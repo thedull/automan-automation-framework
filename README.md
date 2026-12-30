@@ -26,9 +26,13 @@ See [known issues](docs/lessons/known-issues.md) for open problems.
 
 ## Quick start
 
-Needs Node.js 22.18 or newer.
+New here? Start with the [map of the system](docs/00-start-here/README.md).
+
+Needs git and Node.js 22.18 or newer (`.nvmrc` names version 24; with nvm, run `nvm install` then `nvm use` inside the folder).
 
 ```bash
+git clone https://github.com/thedull/automan-automation-framework.git
+cd automan-automation-framework
 npm ci
 npx playwright install chromium
 npm run check

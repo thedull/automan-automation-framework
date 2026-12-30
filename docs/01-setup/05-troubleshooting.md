@@ -54,8 +54,9 @@ Run the failing command again. It passes.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `browserType.launch: Executable doesn't exist at ...` with a box saying to run `npx playwright install` | The browser is not downloaded, or Playwright was updated | `npx playwright install chromium` |
-| `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for .../tools/shell-check.ts` | Node is too old (or type stripping is off) | Use Node 22.18 or newer: `nvm use` |
-| You are not sure what is missing | | Run `npm run doctor`; each `[FAIL]` line names its fix |
+| `This project needs Node.js 22.18 or newer. You have X.` | Node is too old. `npm run doctor`, `check`, `test`, `test:public`, `gates` and `explore` test this first and stop with this message | `nvm install` (it reads `.nvmrc`), then `nvm use`. Confirm with `node --version` |
+| `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for .../tools/...` | The same cause, seen as a raw error: from a command without that first test (for example `npm run trace`, or `node tools/...` run directly), or in an older copy of this repository. It can also mean type stripping is off | `nvm install`, then `nvm use` |
+| You are not sure what is missing | | Run `npm run doctor`; each `[FAIL]` line names its fix. With an old Node, it now says so clearly instead of crashing |
 | `No app pack "name": .../src/apps/name/app.profile.ts not found` | `APP` or `automan.config.json` names an app that does not exist | Unset `APP`, or use `saucedemo` |
 
 ### Credentials and sign-in

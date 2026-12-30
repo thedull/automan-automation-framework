@@ -54,6 +54,10 @@ There are two kinds of red result. **Survivor:** a test passed although its faul
 
 The fault check is only as good as its faults. It shows that the test notices these defects, not every possible defect.
 
+Each fault runs only the tests tagged with the criteria it names. So a fault can list 1 targeted test although, run by hand on all tests, it would break more. Tests tagged `@seed` are templates and are left out.
+
+`npm run test:faults` does not replace the HTML report. **Warning:** a manual fault run (`FAULT=<id> npm run test:public`, or `FAULT=<id> npx playwright test ...`) replaces the HTML report with tests that fail on purpose. Do not share that report as a result. A normal test run (`npm run test:public`) or `npm run gates` restores it.
+
 ## Exercises
 
 1. Weaken an assertion. In [`login.public.spec.ts`](../../tests/saucedemo/login.public.spec.ts), test "a username is required", delete the line `await expect(loginPage.error).toContainText('Username is required');`. Run the public tests, then the fault check. Then undo.

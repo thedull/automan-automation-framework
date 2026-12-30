@@ -63,6 +63,27 @@ This is your coverage report and your sign-off record. It is where you find what
 
 3. Open `.automan/evidence.md` in your editor. The `.automan` folder is hidden in Finder.
 
+After `npm run gates`, the HTML report in `playwright-report/` shows the normal "Tests" run.
+
+**Warning:** a manual fault run (`FAULT=<id> npm run test:public`, or `FAULT=<id> npx playwright test ...`) replaces the HTML report with tests that fail on purpose. Do not share that report as a result. A normal test run (`npm run test:public`) or `npm run gates` restores it.
+
+## The eight gates
+
+| Gate | What it means |
+|---|---|
+| Static checks | Types, lint rules, the shell boundary and the knowledge files are clean. |
+| Tests | One normal run of every test passes (public tests only when there is no saved session). |
+| Stability | The same tests pass 10 times in a row with no retry, so they are not flaky. |
+| Traceability | Every criterion that is not pending has a scenario and a test, and every test has a valid criterion tag. |
+| Fault check | Every checked test fails when its behaviour is deliberately broken. |
+| Protected assertions | No existing check was removed or switched off to get a pass. |
+| Locators | Every page element with a recorded locator fingerprint is still found. |
+| No secrets in artifacts | Reports and traces contain no password value. |
+
+Tests tagged `@seed` are templates for new tests. They run, but Traceability and Fault check leave them out.
+
+**Why a fault can list only 1 targeted test.** Each fault names some criteria, and the fault check runs only the tests tagged with those criteria. For example, `sign-in-button-missing` names only AC1, so it lists 1 targeted test. If you run the same fault by hand on all public tests, more tests fail, because they also need the button.
+
 ## How to judge the report, in this order
 
 | Look at | Ask | Send back when |
