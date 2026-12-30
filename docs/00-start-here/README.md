@@ -1,6 +1,6 @@
 # Map of the system: what exists, who does what, what to read
 
-> **Status:** `Working` for the foundation (static checks, public tests). Most of the pipeline is `Planned`. See the status table below.
+> **Status:** `Working` for the checks, the public tests and the gates. The agent pipeline from story to pull request is `Planned`. See the status table below.
 > **Audience:** Everyone
 > **Time:** about 5 minutes
 
@@ -39,7 +39,7 @@ flowchart TB
 | | Shell | App pack |
 |---|---|---|
 | Purpose | Works for any web application | Facts and code for one application |
-| Where | `src/core/`, `tools/`, `.github/`, `playwright.config.ts`, `eslint.config.mjs` | `src/apps/<app>/`, `tests/<app>/` `knowledge/<app>/` (planned content: `stories/<app>/`, `specs/<app>/`) |
+| Where | `src/core/`, `tools/`, `.github/`, `playwright.config.ts`, `eslint.config.mjs` | `src/apps/<app>/`, `tests/<app>/` `knowledge/<app>/`, `stories/<app>/`, `specs/<app>/` (no plan files yet) |
 | Rule | Must never name an application. `npm run shell:check` fails if it does. | Imports from the shell. The shell never imports from it. |
 
 The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `automan.config.json` selects the default app. The `APP` environment variable overrides it.
@@ -48,15 +48,16 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 
 | Who | Today | Planned |
 |---|---|---|
-| QE | Writes test cases, runs tests, reads reports | Approves Gherkin, judges a pull request from evidence |
+| QE | Writes and approves stories, runs tests and gates, reads evidence | Judges agent pull requests from evidence |
 | Agent (AI coding assistant) | Helps when you ask it in your own session | Runs the whole story-to-pull-request pipeline |
-| Gate | Type check, lint, shell check, knowledge check, tests | Stability, fault, protected assertion, traceability and blind review gates |
+| Gate | Eight gates in `npm run gates`: static checks, tests, stability, traceability, fault check, protected assertions, locators, no secrets | Blind review |
 
 ## Reading path per role
 
 | Role | Read in this order |
 |---|---|
-| QE (manual tester, new to automation) | [Glossary](glossary.md) → [Set up your machine](../01-setup/01-machine.md) → [First green test](../01-setup/04-first-green-test.md) → [Stories and Gherkin](../04-best-practices/writing-stories-and-gherkin.md) → [Reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md) |
+| QE (manual tester, new to automation) | [Glossary](glossary.md) → [Set up your machine](../01-setup/01-machine.md) → [Clone and install](../01-setup/02-clone-and-install.md) → [Learning path](../02-onboarding/README.md) |
+| Trainer | [Learning path](../02-onboarding/README.md) → [Train the trainer](../08-train-the-trainer/README.md) |
 | Developer | [Setup](../01-setup/01-machine.md) → [Locators](../04-best-practices/locators.md) → [Page objects](../04-best-practices/page-objects.md) → [Fixtures](../04-best-practices/fixtures.md) → [Sign-in](../04-best-practices/sign-in.md) |
 | Agent | [Best practices](../04-best-practices/README.md) → `eslint.config.mjs` → `src/core/` → the app pack → [Cheat sheet](cheat-sheet.md) |
 | Lead | This page → [Reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md) → [Decisions](../decisions/README.md) → [CI today](../06-pipelines/ci-today.md) → [Cost model](../cost/cost-model.md) |
@@ -67,17 +68,18 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 
 | Part | Status | Notes |
 |---|---|---|
-| Type check, lint, shell check, knowledge check (`npm run check`) | Working | |
-| Public tests (no sign-in), 3 tests | Working | `tests/saucedemo/login.public.spec.ts` |
+| Static checks (`npm run check`) | Working | |
+| Public tests (no sign-in) | Working | 5 tests for story US-001 and 1 seed test |
 | HTML report (`npm run report`) | Working | |
-| Host guard (blocks other web sites) | Working | Runs automatically in every test |
-| Sign-in setup (saves sessions) | Built, not verified | Needs credentials. See the [known risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report). |
-| Signed-in tests | Planned | Only the sign-in setup exists. No test uses the saved session yet. |
-| CI workflow (`.github/workflows/ci.yml`) | Built, not verified | Runs on pushes to `main`, pull requests and on demand |
-| App pack `saucedemo` | Working, very small | Profile, login page object, fixtures |
-| `npm run doctor` (machine check) | Planned | The script is listed in `package.json`, but `tools/doctor.ts` is missing |
-| Knowledge files (`knowledge/saucedemo/`) and their check | Working | Covers the login page only |
-| Explorer (`npm run explore`, `npm run knowledge:drift`) | Built, not verified | |
-| Stories, `.feature` files, specs | Planned | The folders are empty |
-| Story-to-pull-request pipeline, gates beyond the static checks | Planned | |
-| Self-healing, cost report, porting command | Planned | |
+| Machine check (`npm run doctor`) | Working | |
+| Host guard and fault injection | Working | Fixtures that run in every test |
+| Traceability, fault check, gates and evidence report | Working | Without a saved session they cover public tests only |
+| Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | |
+| Knowledge files, drift check | Working | Sign-in page only |
+| Story US-001 and its `.feature` file | Working | Status `provisional`; AC6 and AC7 are pending |
+| Sign-in setup, `signedInAs` fixture, signed-in seed test | Built, not verified | Needs credentials |
+| Signed-in pages (catalogue, cart, checkout) | Planned | Not explored or automated |
+| CI workflow (`.github/workflows/ci.yml`) | Built, not verified | Three jobs; not observed while writing |
+| Story-to-pull-request pipeline (`npm run automate`, `automate` skill) | Planned | Only the dry run was tried |
+| Blind review gate, cost report command | Planned | |
+| Creating a new app pack (`npm run new-app`) | Built, not verified | See [porting](../07-porting/README.md) |

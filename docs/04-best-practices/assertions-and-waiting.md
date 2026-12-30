@@ -34,7 +34,7 @@ import { expect, test } from '../../src/apps/saucedemo/fixtures/index.ts';
 
 test('refuses an empty sign-in form', async ({ loginPage, page }) => {
   await loginPage.goto();
-  await loginPage.submitEmpty();
+  await loginPage.submit();
   await expect(loginPage.error).toContainText('Username is required');
   await expect(page).toHaveURL(/\/$/);
 });
@@ -43,7 +43,7 @@ test('refuses an empty sign-in form', async ({ loginPage, page }) => {
 ## Bad
 
 ```ts
-await loginPage.submitEmpty();
+await loginPage.submit();
 await page.waitForTimeout(3000); // too slow on a fast day, too short on a slow day
 expect(await loginPage.error.isVisible()).toBe(true); // checks once, does not wait
 ```

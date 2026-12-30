@@ -26,7 +26,7 @@ flowchart LR
 | Negative test | A test that checks the application refuses something it should refuse. |
 | Flaky test | A test that sometimes passes and sometimes fails with no change to the code. |
 | Quarantine | Setting a flaky test aside, with an owner and a deadline, so it does not hide real failures. Planned process. |
-| Retry | Running a failed test again automatically. In CI this repository retries once. |
+| Retry | Running a failed test again automatically. In CI this repository retries once, and still fails a test that passed only on retry. |
 
 ## Automation words
 
@@ -44,6 +44,9 @@ flowchart LR
 | Option fixture | A fixture that is a setting, given a value in the configuration file. |
 | Auto fixture | A fixture that runs for every test, even if the test does not ask for it. |
 | Web-first assertion | An assertion that waits and tries again until it passes or times out. |
+| Tag | A label on a test. `@US-001-AC2` links the test to criterion 2 of story US-001. |
+| `test.step` | A named step inside a test; the name appears in the report. |
+| Triage | Deciding the cause of a failure and the next action. |
 | Headless | The browser runs without a window. |
 | Project (Playwright) | A named group of tests with its own settings, for example `public`. |
 | Setup project | A project that runs first to prepare something, here signing in. |
@@ -62,8 +65,15 @@ flowchart LR
 | Host guard | A fixture that blocks the browser from talking to hosts that are not on the allow-list. |
 | Gate | An automatic check that must pass before work moves on. |
 | Agent | An AI coding assistant that can read files, run commands and edit code. |
-| Fault check | Proving a test fails when the behaviour it checks is broken. Planned gate. |
-| Self-healing | Proposing a fix when a locator no longer matches, as a change a person reviews. Planned. |
+| Fault | A deliberate defect switched on inside the test browser. |
+| Fault check | A gate that proves tests fail when the behaviour they check is broken. |
+| Survivor | A test that still passed while its fault was on. |
+| Traceability | The links between criteria, scenarios and tests. |
+| Evidence report | `.automan/evidence.md`: the gate results in one page for the reviewer. |
+| Fingerprint | What was recorded about an element while its locator worked; used for healing. |
+| `fillSecret` | A helper that types a password without the value showing in the report step list. |
+| Skill | A written procedure that an AI agent follows. |
+| Self-healing | Proposing a fix when a locator no longer matches, as a change a person reviews. |
 | Ontology, application tree | Files in `knowledge/<app>/` describing the app's concepts, pages and elements, with recorded evidence. |
 | Drift | The application no longer matches what was recorded. |
 

@@ -86,7 +86,7 @@ Signed-in tests need a user name and password. The repository lists only the var
    gh secret list
    ```
 
-   **Expected:** `SAUCE_USERNAME` and `SAUCE_PASSWORD` in the list. (Not run while writing.)
+   **Expected:** `TEST_ENV` in the list. (Not run while writing.)
 
 ## Check
 
@@ -98,11 +98,11 @@ Run `npm test` as described in [First green test](04-first-green-test.md). The s
 |---|---|---|
 | `Missing environment variable(s) SAUCE_USERNAME, SAUCE_PASSWORD for user "standard". Create ~/.config/automan/.env from .env.example (see docs/01-setup).` | The file is missing, in the wrong place, or has empty values | Repeat steps 1 to 5. Look for a `.env` file in the repository folder that hides it |
 | `gh secret set` reports a permission error | You may not manage this repository's secrets | Ask the repository owner to run it |
-| CI warns `Signed-in tests did not run` | The `SAUCE_PASSWORD` secret is not set | Do step 6 |
+| CI warns `Signed-in tests will not run` | The `TEST_ENV` secret is missing or lacks a value | Do step 6 |
 
 ## Done when
 
 - The file has mode `600` and both names have a length above 0.
-- The repository has both secrets, if you maintain CI.
+- The repository has the `TEST_ENV` secret, if you maintain CI.
 
-**Before you share a report** from a signed-in run, read [this risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report). Use only practice passwords until it is fixed.
+**Before you share a report** from a signed-in run, read [this risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report). Use only practice passwords.

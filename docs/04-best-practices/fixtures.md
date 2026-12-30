@@ -30,6 +30,8 @@ A short `beforeEach` that only opens the start page is fine, as in `login.public
 - `src/core/fixtures/base.ts` extends Playwright's `test` with:
   - `profile`, an **option fixture**. `playwright.config.ts` gives it the active app's profile in `use`.
   - `hostGuard`, an **auto fixture** (`auto: true`). It runs for every test without being asked, and blocks hosts not in `allowedHosts`.
+  - `faultInjection`, an auto fixture. When `FAULT` names a defect from the app's `faults.ts`, it switches that defect on.
+  - `signedInAs`, a fixture that opens a page already signed in as another user type, from the saved session: `const page = await signedInAs('problem')`. Built, not verified: it needs credentials.
 - `src/apps/saucedemo/fixtures/index.ts` extends that `test` with `loginPage`.
 - Specs import `test` and `expect` from the app's fixtures only. Lint: `no-restricted-imports`.
 - The shell never imports app packs. Lint: `no-restricted-imports` for `src/core`.

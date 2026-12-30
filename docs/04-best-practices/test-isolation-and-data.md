@@ -28,7 +28,7 @@ Playwright gives each test a new browser context, so cookies and local storage d
 ```ts
 import { expect, test } from '../../src/apps/saucedemo/fixtures/index.ts';
 
-test('a signed-out visitor cannot open the catalogue', async ({ loginPage, page, profile }) => {
+test('a signed-out visitor cannot open the catalogue', { tag: '@US-001-AC5' }, async ({ loginPage, page, profile }) => {
   await page.goto(profile.signedInPath);
   await expect(loginPage.error).toContainText('when you are logged in');
 });

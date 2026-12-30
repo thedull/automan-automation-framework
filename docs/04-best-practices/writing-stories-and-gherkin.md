@@ -1,6 +1,6 @@
 # Writing stories, criteria and Gherkin
 
-> **Status:** `Planned` for the files and tools (`stories/` is empty and nothing reads `.feature` files). The writing rules can be used now.
+> **Status:** `Working`. Stories live in `stories/<app>/`; `npm run trace` reads them and their `.feature` files. Gherkin does not run by itself. See [US-001](../../stories/saucedemo/US-001-sign-in.md).
 > **Audience:** QE
 > **Time:** about 10 minutes
 
@@ -56,20 +56,25 @@ Scenario: Cart
 
 Why bad: it describes clicks, mixes several behaviours, names no criterion, and "works correctly" cannot be checked.
 
-## How a scenario maps to a test (illustration)
+## How a scenario maps to a test
+
+Each test carries the tag of its criterion, `@US-NNN-ACn`, and repeats the Given, When, Then lines as `test.step` names. This is from `tests/saucedemo/login.public.spec.ts`:
 
 ```ts
-test('removing an item updates the total @US-012', async ({ cartPage }) => {
-  await test.step('Given my cart holds a mug and a shirt', async () => {
-    // arrange
+test('a username is required', { tag: '@US-001-AC2' }, async ({ loginPage, page }) => {
+  await test.step('When I submit the form without a username', async () => {
+    await loginPage.submit();
   });
-  await test.step('When I remove the mug', async () => {
-    await cartPage.remove('Mug');
+
+  await test.step('Then I see the error "Username is required"', async () => {
+    await expect(loginPage.error).toBeVisible();
+    await expect(loginPage.error).toContainText('Username is required');
   });
-  await test.step('Then the total is 20.00', async () => {
-    await expect(cartPage.total).toHaveText('20.00');
+
+  await test.step('And I stay on the sign-in page', async () => {
+    await expect(page).toHaveURL(/\/$/);
   });
 });
 ```
 
-`cartPage` and the tag convention are illustrations; they do not exist yet.
+In each `.feature` scenario the tag `@US-NNN-ACn` stands on the line above `Scenario:`.

@@ -23,7 +23,7 @@ flowchart LR
 6. For a part that appears on several pages, extend `BaseComponent` and search inside `this.root`.
 7. Add an abstraction only at its second use. (review only)
 
-The only real page object today is `LoginPage` (`src/apps/saucedemo/pages/login.page.ts`). A `components/` folder does not exist yet; create it under the app pack when needed, so lint covers it.
+The only real page object today is `LoginPage` (`src/apps/saucedemo/pages/login.page.ts`). Register each new page object in `pages/index.ts`, so the healer checks its locators. Type passwords with `fillSecret` from `src/core/pages/secret-input.ts`, never with `fill`. A `components/` folder does not exist yet; create it under the app pack when needed, so lint covers it.
 
 ## Good
 

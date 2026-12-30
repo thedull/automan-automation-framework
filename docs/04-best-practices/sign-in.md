@@ -1,6 +1,6 @@
 # Sign-in: once per user, then reuse the session
 
-> **Status:** `Working` code; not run with credentials while writing. No signed-in test uses the session yet.
+> **Status:** `Working` code; not run with credentials while writing. Only the seed test (`tests/saucedemo/seed.spec.ts`) starts signed in.
 > **Audience:** Developer, Agent, QE
 > **Time:** about 7 minutes
 
@@ -33,15 +33,18 @@ Sessions are saved for `standard`, `problem`, `error`, `visual` and `performance
 
 ## Known risk: the password can reach the report
 
-Turning tracing off is **not enough**. Checked with Playwright 1.66.1 and a dummy value:
+With `locator.fill`, the typed value appears in the report step list (`Fill "..."`), even when the test passes. The repository reduces this risk in two ways:
 
-- The HTML report's step list shows typed text, for example `Fill "..."`. This happens even when the test passes.
-- The `error-context.md` file of a failed test contains a page snapshot, including the value of a password field.
+1. Type every secret with `fillSecret` from `src/core/pages/secret-input.ts`. The report shows the step as `Evaluate`, without the value. `LoginPage.signIn` does this.
+2. Scan reports, traces and results for password values. CI does this before it uploads the report. On a hit, the folders are deleted and the run fails.
 
-CI uploads `playwright-report` as an artifact. This confirms the open risk noted in [decision 0007](../decisions/0007-sign-in-by-setup-project.md). Until it is fixed (`Planned`):
+   ```bash
+   npm run scan:artifacts
+   ```
 
-- Use only practice credentials, such as the public demo ones.
-- Do not share reports or `test-results/` from signed-in runs.
+   **Expected** without password variables: `Artifact scan: no password variables are set, so nothing can have leaked.`
+
+The risk is not gone. Traces still record the values passed to a step, and a snapshot of a failed page can include a field value. Scan before you share files from a signed-in run, and use only practice credentials. Background: [decision 0007](../decisions/0007-sign-in-by-setup-project.md).
 
 ## Good
 

@@ -71,7 +71,7 @@ Get a working copy on your machine.
    **Expected:** no errors. The last lines are:
 
    ```text
-   Knowledge check for "saucedemo": 4 recorded state(s), test id coverage 100% (34/34).
+   Knowledge check for "saucedemo": 5 recorded state(s), test id coverage 100% (43/43).
    Knowledge check passed.
    ```
 

@@ -40,13 +40,12 @@ Prove that your machine works.
    **Expected** (times differ, and the order of lines can differ):
 
    ```text
-   Running 3 tests using 3 workers
+   Running 6 tests using 6 workers
 
-     ✓  1 [public] › tests/saucedemo/login.public.spec.ts:8:3 › Login page, without signing in › shows the sign-in form @smoke (576ms)
-     ✓  2 [public] › tests/saucedemo/login.public.spec.ts:15:3 › Login page, without signing in › refuses an empty form and says the username is required @smoke (625ms)
-     ✓  3 [public] › tests/saucedemo/login.public.spec.ts:21:3 › Login page, without signing in › a signed-out visitor cannot open the catalogue directly @smoke (1.2s)
+     ✓  6 [public] › tests/saucedemo/login.public.spec.ts:11:3 › US-001 Sign in to the shop, signed out › the sign-in form is offered @smoke @US-001-AC1 (352ms)
+     ...
 
-     3 passed (1.6s)
+     6 passed (880ms)
    ```
 
 3. Open the report. Press `Ctrl+C` in the terminal when you finish.
@@ -63,11 +62,11 @@ Prove that your machine works.
    npm test
    ```
 
-   **Expected:** 8 tests: 5 sign-ins (project `setup`) and 3 public tests, ending in `8 passed`. (This count comes from `npx playwright test --list`; the signed-in run was not executed while writing.) There are no tests yet that start signed in.
+   **Expected:** 12 tests: 5 sign-ins (project `setup`), 6 public tests and 1 test that starts signed in (project `chromium`), ending in `12 passed`. (This count comes from `npx playwright test --list`; the signed-in run was not executed while writing.)
 
 ## Check
 
-Step 2 ends in `3 passed`. After step 4, files exist in `playwright/.auth/`.
+Step 2 ends in `6 passed`. After step 4, files exist in `playwright/.auth/`.
 
 ```bash
 ls playwright/.auth
@@ -86,5 +85,6 @@ See [Troubleshooting](05-troubleshooting.md).
 
 ## Done when
 
-- `npm run test:public` shows `3 passed` and you opened the report.
-- With credentials, `npm test` shows `8 passed`.
+- `npm run test:public` shows `6 passed` and you opened the report.
+- With credentials, `npm test` shows `12 passed`.
+- Next: [the learning path](../02-onboarding/README.md).

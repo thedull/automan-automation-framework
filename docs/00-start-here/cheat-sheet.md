@@ -1,6 +1,6 @@
 # Cheat sheet: the commands you can use today
 
-> **Status:** `Working` (planned commands are listed separately)
+> **Status:** `Working` (commands not tried are marked)
 > **Audience:** Everyone
 > **Time:** about 2 minutes
 
@@ -17,6 +17,7 @@ flowchart LR
 |---|---|
 | `npm ci` | Install the exact package versions (after cloning or pulling) |
 | `npx playwright install chromium` | Download the browser the tests use |
+| `npm run doctor` | Is this machine ready? |
 | `npm run check` | Type check, lint, shell check and knowledge check |
 | `npm run typecheck` | Type check only |
 | `npm run lint` | Lint only |
@@ -28,6 +29,22 @@ flowchart LR
 | `npm test` | All projects, including sign-in (needs [credentials](../01-setup/03-credentials.md)) |
 | `npm run report` | Open the last HTML report |
 
+## Gates, evidence and repair
+
+| Command | What it is for |
+|---|---|
+| `npm run gates -- --story US-001` | All eight gates and the report `.automan/evidence.md` |
+| `npm run trace` | Do all criteria have a scenario and a test? |
+| `npm run test:faults` | Do the tests fail when the behaviour is broken? |
+| `npm run scan:artifacts` | Look for password values in reports and traces |
+| `npm run heal` | Check every locator and propose repairs |
+| `npm run heal -- --apply` | Write the proposed repairs into the page objects |
+| `npm run heal:record` | Record locator fingerprints again (only while locators work) |
+| `npm run test:heal` | Test the healer itself |
+| `npm run automate -- US-001 --dry-run` | Check that a story may be automated (the full run is `Planned`) |
+| `npm run new-app -- <name>` | Create a new app pack (not tried here) |
+| `npm run docs:check` | Check handbook links and diagrams |
+
 ## Useful options
 
 | Command | What it is for |
@@ -35,6 +52,8 @@ flowchart LR
 | `npx playwright test --list` | List tests without running them |
 | `npm run test:public -- --headed` | Watch the browser while tests run |
 | `npx playwright test --ui` | Interactive mode to step through tests |
+| `FAULT=sign-in-error-hidden npm run test:public` | Run the tests with one deliberate defect |
+| `npx playwright test --project=public --trace=on` | Record a trace for each test |
 | `ALL_BROWSERS=1 npm test` | Add Firefox and WebKit (install those browsers first) |
 | `APP=<app> npm test` | Run another app pack (only `saucedemo` exists today) |
 
@@ -46,10 +65,11 @@ flowchart LR
 | `playwright-report/` | HTML report of the last local run |
 | `test-results/` | Files for failed tests, such as `error-context.md` and screenshots |
 | `playwright/.auth/` | Saved sign-in sessions (secret, ignored by git) |
+| `.automan/` | Gate results: `evidence.md`, `trace.md`, `faults.md`, `heal-report.md` |
 | GitHub, Actions tab | CI runs; the `playwright-report` artifact is kept 14 days |
 
-**Careful:** reports and failure files can contain the typed password. Read [this risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report) before you share them.
+**Careful:** reports and failure files from signed-in runs can contain typed values. Read [this risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report) before you share them.
 
-## Planned, do not expect them to work
+## Not finished
 
-`npm run doctor` (listed in `package.json`, but its file is missing), and the story-to-pull-request, healing and porting commands.
+The full story-to-pull-request run (`npm run automate` without `--dry-run`) has not completed a story. A blind review tool and a cost command do not exist.

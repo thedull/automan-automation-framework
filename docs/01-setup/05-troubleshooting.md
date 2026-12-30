@@ -55,7 +55,7 @@ Run the failing command again. It passes.
 |---|---|---|
 | `browserType.launch: Executable doesn't exist at ...` with a box saying to run `npx playwright install` | The browser is not downloaded, or Playwright was updated | `npx playwright install chromium` |
 | `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for .../tools/shell-check.ts` | Node is too old (or type stripping is off) | Use Node 22.18 or newer: `nvm use` |
-| `Error: Cannot find module '.../tools/doctor.ts'` | `npm run doctor` is listed, but the tool is not written yet (Planned) | Do not use it. Check versions by hand ([machine setup](01-machine.md)) |
+| You are not sure what is missing | | Run `npm run doctor`; each `[FAIL]` line names its fix |
 | `No app pack "name": .../src/apps/name/app.profile.ts not found` | `APP` or `automan.config.json` names an app that does not exist | Unset `APP`, or use `saucedemo` |
 
 ### Credentials and sign-in
@@ -87,7 +87,7 @@ Run the failing command again. It passes.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Warning `Signed-in tests did not run` (from the workflow file) | The `SAUCE_PASSWORD` secret is not set. Forks do not receive secrets | [Credentials](03-credentials.md) step 6 |
+| Warning `Signed-in tests will not run` (from `tools/ci-env.ts`) | The `TEST_ENV` secret is missing or incomplete. Forks do not receive secrets | [Credentials](03-credentials.md) step 6 |
 | Passes locally, fails in CI | CI uses 2 workers, 1 retry and Linux | Download the `playwright-report` artifact and read it |
 
 ## Done when
