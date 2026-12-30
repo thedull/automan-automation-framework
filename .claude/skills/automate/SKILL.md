@@ -12,7 +12,8 @@ Goal: from an approved story to a pull request a QE can approve from evidence, w
 1. Read the story `stories/<app>/US-NNN-*.md` and its `.feature`.
 2. **Stop if `status` is not `approved`**, unless the person who started you said in this conversation to proceed with a provisional story. Then say so in the pull request.
 3. Read `docs/04-best-practices/`, `knowledge/<app>/` and the app's `fixtures`, `pages` and `faults.ts`.
-4. Create a branch `automate/US-NNN`. Record the start time in `.automan/runs/US-NNN.steps.json`.
+4. Check that the `playwright-test` tools are available to you. If they are not, the planner, generator and healer agents cannot open a browser: say so at once and point to `docs/01-setup/06-agent-tools.md`. Only the person can approve the tool server; never approve it or change settings to enable it yourself. You may continue from the recorded evidence in `knowledge/<app>/evidence/`, and then the plan and the pull request must say so.
+5. Create a branch `automate/US-NNN`. Record the start time in `.automan/runs/US-NNN.steps.json`.
 
 ## Steps
 

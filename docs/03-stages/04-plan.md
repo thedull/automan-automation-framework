@@ -1,6 +1,6 @@
 # Plan the tests: one section per criterion
 
-> **Status:** `Planned` (the planner agent and the skill step exist; no plan has been written for any story)
+> **Status:** `Partial` (one plan exists, `specs/saucedemo/US-005.md` in the US-005 pull request, written from recorded evidence because the planner agent had no browser; the planner agent itself has not run yet)
 > **Audience:** Agent | QE
 > **Time:** not measured yet
 
@@ -22,6 +22,7 @@ A written plan lets a person see gaps before any code exists.
 
 - An [approved story](03-approve.md).
 - The pages are [mapped](01-explore-and-map.md).
+- The agents' tool server is approved: [Give the agents their browser](../01-setup/06-agent-tools.md).
 
 ## Steps
 
@@ -37,6 +38,7 @@ Each criterion in the story has a section with steps and an expected result.
 | Symptom | Cause | Fix |
 |---|---|---|
 | The plan describes screens that are not in the map | The agent guessed | Explore first, then plan again |
+| The planner says its browser tools are missing | The tool server is not approved, or the session is older than the approval | [Give the agents their browser](../01-setup/06-agent-tools.md). Until then, plan from the recorded evidence and say so in the plan and the pull request |
 | A signed-in criterion cannot be planned | The state is not explored | Add [credentials](../01-setup/03-credentials.md), then [explore](01-explore-and-map.md) |
 
 ## Done when

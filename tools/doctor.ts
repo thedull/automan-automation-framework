@@ -4,7 +4,7 @@
  * Run: npm run doctor
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -60,6 +60,22 @@ for (const r of results) {
   const mark = r.ok ? 'ok  ' : r.required ? 'FAIL' : 'todo';
   console.log(`  [${mark}] ${r.name}: ${r.detail}${!r.ok && r.fix ? `\n         fix: ${r.fix}` : ''}`);
 }
+// Tool servers the agents need (.mcp.json). The agent asks its user to approve each one once;
+// until then the planner, generator and healer agents have no browser.
+const serversFile = path.join(repoRoot, '.mcp.json');
+if (existsSync(serversFile)) {
+  const servers = Object.keys((JSON.parse(readFileSync(serversFile, 'utf8')) as { mcpServers?: Record<string, unknown> }).mcpServers ?? {});
+  console.log('\nFor the agent pipeline (not needed to run tests):');
+  for (const server of servers) {
+    const status = run('claude', ['mcp', 'get', server]);
+    const fix = 'docs/01-setup/06-agent-tools.md';
+    if (status === undefined) console.log(`  [todo] Agent tool server "${server}": could not ask Claude Code\n         fix: ${fix}`);
+    else if (/pending approval/i.test(status)) console.log(`  [todo] Agent tool server "${server}": waiting for your approval\n         fix: ${fix}`);
+    else if (/connected/i.test(status)) console.log(`  [ok  ] Agent tool server "${server}": approved and connected`);
+    else console.log(`  [todo] Agent tool server "${server}": approved but not connected\n         fix: ${fix}`);
+  }
+}
+
 const failed = results.filter((r) => !r.ok && r.required).length;
 const todo = results.filter((r) => !r.ok && !r.required).length;
 console.log(`\n${failed === 0 ? 'Ready for public tests.' : `${failed} blocking problem(s).`}${todo > 0 ? ` ${todo} item(s) still needed for signed-in tests.` : ' Ready for signed-in tests.'}`);

@@ -36,6 +36,7 @@ flowchart LR
 | 16 | Client-side navigation fires no load event: 3 of the 22 states were first captured halfway through a page change. | general | Shell: `settle` in `tools/lib/states.ts` waits until two reads of the address and accessibility tree agree |
 | 17 | The practice app prints its shared password on the sign-in page, so a failed test there puts it in Playwright's error file and the artifact scan deletes the evidence. | app-only | Nothing changed: the scan is behaving correctly. Recorded in [known issues](known-issues.md) |
 | 18 | Playwright's page snapshot on failure includes password field values. | general | App pack only so far: `LoginPage.signIn` empties the field after the click. Stays partly prose: not yet in the shell |
+| 19 | The first pipeline run (US-005) had no planner or generator agent: their tool server in `.mcp.json` is used only after each person approves it once, and only by sessions started after that. Nothing said so until the planner stopped. | general | Shell: `npm run doctor` reports the tool server's state; the `automate` skill checks for the tools before it starts. Page: [Give the agents their browser](../01-setup/06-agent-tools.md) |
 
 ## Other notes
 

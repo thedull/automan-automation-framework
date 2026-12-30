@@ -19,3 +19,4 @@ No credentials yet? Skip page 3; public tests need none.
 | [3 Credentials](03-credentials.md) | Store test credentials safely |
 | [4 First green test](04-first-green-test.md) | Run tests and read the report |
 | [5 Troubleshooting](05-troubleshooting.md) | From the message to the fix |
+| [6 Give the agents their browser](06-agent-tools.md) | Approve the tool server the planner, generator and healer agents need. Not needed to run tests |
