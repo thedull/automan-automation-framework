@@ -139,6 +139,79 @@ export const faults: Fault[] = [
     apply: ignore('click', '[data-test="back-to-products"]'),
   },
   {
+    id: 'add-to-cart-ignored',
+    description: 'Add to cart does nothing: no count, no Remove button, nothing in the cart',
+    kills: ['@US-003-AC1', '@US-003-AC2', '@US-003-AC6'],
+    apply: ignore('click', '[data-test^="add-to-cart"]'),
+  },
+  {
+    id: 'cart-count-shows-wrong-number',
+    description: 'The count on the cart is not the number of products in it',
+    kills: ['@US-003-AC1', '@US-003-AC5', '@US-003-AC6'],
+    apply: overwrite('[data-test="shopping-cart-badge"]', '7'),
+  },
+  {
+    id: 'cart-shows-wrong-quantity',
+    description: 'The cart shows a quantity of 2 for a product added once',
+    kills: ['@US-003-AC2'],
+    apply: overwrite('[data-test="item-quantity"]', '2', 'cart'),
+  },
+  {
+    id: 'cart-shows-another-price',
+    description: 'The cart shows a price that differs from the catalogue',
+    kills: ['@US-003-AC2'],
+    apply: overwrite('[data-test="inventory-item-price"]', '$0.01', 'cart'),
+  },
+  {
+    id: 'remove-ignored',
+    description: 'Remove does nothing, in the cart and in the catalogue',
+    kills: ['@US-003-AC3', '@US-003-AC4'],
+    apply: ignore('click', '[data-test^="remove"]'),
+  },
+  {
+    id: 'cart-count-left-after-remove',
+    description: 'The product is removed but the cart still shows a count',
+    kills: ['@US-003-AC3', '@US-003-AC4'],
+    apply: async (context) => {
+      await context.addInitScript(() => {
+        window.addEventListener(
+          'click',
+          (e) => {
+            if (e.target instanceof Element && e.target.closest('[data-test^="remove"]')) sessionStorage.setItem('removed', 'yes');
+          },
+          true,
+        );
+        new MutationObserver(() => {
+          const link = document.querySelector('[data-test="shopping-cart-link"]');
+          if (sessionStorage.getItem('removed') !== 'yes' || !link || link.querySelector('[data-test="shopping-cart-badge"]')) return;
+          const badge = document.createElement('span');
+          badge.setAttribute('data-test', 'shopping-cart-badge');
+          badge.textContent = '1';
+          link.append(badge);
+        }).observe(document, { childList: true, subtree: true });
+      });
+    },
+  },
+  {
+    id: 'continue-shopping-ignored',
+    description: 'Continue Shopping does not leave the cart',
+    kills: ['@US-003-AC5'],
+    apply: ignore('click', '[data-test="continue-shopping"]'),
+  },
+  {
+    id: 'cart-lists-only-one-product',
+    description: 'The cart lists one product although two were added',
+    kills: ['@US-003-AC6'],
+    apply: async (context) => {
+      await context.addInitScript(() => {
+        new MutationObserver(() => {
+          if (!location.pathname.includes('cart')) return;
+          for (const item of [...document.querySelectorAll('[data-test="inventory-item"]')].slice(1)) item.remove();
+        }).observe(document, { childList: true, subtree: true });
+      });
+    },
+  },
+  {
     id: 'postal-code-field-missing',
     description: 'The details step does not ask for a postal code',
     kills: ['@US-004-AC1'],
@@ -208,6 +281,7 @@ export const faults: Fault[] = [
       '@US-002-AC4',
       '@US-002-AC5',
       '@US-002-AC6',
+      '@US-003-AC4',
       '@US-004-AC2',
       '@US-004-AC4',
       '@US-004-AC5',
@@ -219,12 +293,12 @@ export const faults: Fault[] = [
     id: 'error-user',
     description: 'Signed in as error_user: sorting, removing and checkout fail',
     user: 'error',
-    kills: ['@US-002-AC3', '@US-002-AC4', '@US-002-AC5', '@US-004-AC3', '@US-004-AC7'],
+    kills: ['@US-002-AC3', '@US-002-AC4', '@US-002-AC5', '@US-003-AC4', '@US-004-AC3', '@US-004-AC7'],
   },
   {
     id: 'visual-user',
     description: 'Signed in as visual_user: the catalogue shows wrong prices',
     user: 'visual',
-    kills: ['@US-002-AC4', '@US-002-AC5', '@US-002-AC6', '@US-004-AC5'],
+    kills: ['@US-002-AC4', '@US-002-AC5', '@US-002-AC6', '@US-003-AC2', '@US-004-AC5'],
   },
 ];
