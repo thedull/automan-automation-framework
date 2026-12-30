@@ -83,7 +83,8 @@ function protectedAssertions(): GateResult {
 
 console.log(`Gates for app "${profile.name}"${story ? `, story ${story}` : ''}${haveSession ? '' : ' (public tests only: no saved session)'}`);
 gate('Static checks', 'Types, lint, shell boundary and knowledge files are clean', 'npm', ['run', '-s', 'check'], (o) => lastLine(o, /Knowledge check/));
-gate('Tests', 'Every test passes', 'npx', ['playwright', 'test', ...scope, '--reporter=line'], (o) => lastLine(o, /\d+ (passed|failed|flaky)/));
+// This run also writes the HTML report; later gates use other reporters and leave it alone.
+gate('Tests', 'Every test passes', 'npx', ['playwright', 'test', ...scope, '--reporter=line,html'], (o) => lastLine(o, /\d+ (passed|failed|flaky)/));
 gate(
   'Stability',
   `${REPEAT} runs in a row with no retry`,
@@ -114,9 +115,15 @@ const report = [
   '',
   '## How to read this',
   '',
-  '- **Traceability** shows which test covers each acceptance criterion. A criterion marked pending has no test yet, with the reason.',
-  '- **Fault check** shows that each test fails when its behavior is deliberately broken. A test that survives a fault protects nothing.',
-  '- **Protected assertions** shows that no existing check was removed or switched off to get a pass.',
+  '- **Static checks:** the code compiles, follows the lint rules, the shell names no application, and the knowledge files match their evidence.',
+  '- **Tests:** one normal run of every test. The HTML report in `playwright-report/` is from this run.',
+  '- **Stability:** the same tests repeated with no retry. One failure in any repeat means the test is flaky.',
+  '- **Traceability:** which test covers each acceptance criterion. A criterion marked pending has no test yet, with the reason.',
+  '- **Fault check:** each test fails when its behavior is deliberately broken. A test that survives a fault protects nothing. Each fault runs only the tests of the criteria it names.',
+  '- **Protected assertions:** no existing check was removed or switched off to get a pass.',
+  '- **Locators:** every element the page objects look for is still found in the live application.',
+  '- **No secrets in artifacts:** reports and traces contain no password value. With no password set on this machine, there is nothing to search for.',
+  '- Tests tagged `@seed` are starting templates for generated tests. They run, but are not tied to a criterion and are left out of traceability and the fault check.',
   '',
   read('trace.md').replace(/^# /, '## '),
   read('faults.md').replace(/^# /, '## ').replace(/^## Unproven/m, '### Unproven'),

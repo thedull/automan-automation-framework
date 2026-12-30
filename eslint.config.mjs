@@ -2,7 +2,7 @@ import tseslint from 'typescript-eslint';
 import playwright from 'eslint-plugin-playwright';
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'playwright-report', 'test-results', 'blob-report', '.venv*', 'knowledge/**/evidence'] },
+  { ignores: ['node_modules', 'playwright-report', 'test-results', 'blob-report', '.venv*', 'knowledge/**/evidence', '**/*.cjs'] },
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },

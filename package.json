@@ -29,7 +29,13 @@
     "gates": "node tools/gates.ts",
     "diagrams": "node tools/diagrams.ts",
     "docs:check": "node tools/diagrams.ts --check && node tools/docs-check.ts",
-    "automate": "node tools/automate.ts"
+    "automate": "node tools/automate.ts",
+    "predoctor": "node tools/check-node.cjs",
+    "precheck": "node tools/check-node.cjs",
+    "pretest": "node tools/check-node.cjs",
+    "pretest:public": "node tools/check-node.cjs",
+    "pregates": "node tools/check-node.cjs",
+    "preexplore": "node tools/check-node.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
