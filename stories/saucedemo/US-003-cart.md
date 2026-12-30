@@ -1,7 +1,7 @@
 ---
 id: US-003
 title: Collect products in the cart
-status: provisional
+status: approved
 priority: high
 xray: ""
 rules: [BR-006, BR-007, BR-008]
