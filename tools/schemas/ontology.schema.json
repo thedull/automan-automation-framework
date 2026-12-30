@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Business domain ontology",
+  "type": "object",
+  "required": ["app", "concepts", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "app": { "type": "string" },
+    "concepts": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/concept" } },
+    "relations": { "type": "array", "items": { "$ref": "#/definitions/relation" } },
+    "rules": { "type": "array", "items": { "$ref": "#/definitions/rule" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "grounding": {
+      "properties": {
+        "status": { "enum": ["observed", "assumed"] },
+        "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "reason": { "type": "string" }
+      },
+      "required": ["status"],
+      "if": { "properties": { "status": { "const": "observed" } } },
+      "then": { "required": ["evidence"] },
+      "else": { "required": ["reason"] }
+    },
+    "concept": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/definitions/grounding" }],
+      "required": ["id", "name", "definition"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string" },
+        "definition": { "type": "string" },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "type": { "type": "string" }, "notes": { "type": "string" } }
+          }
+        },
+        "appearsOn": { "type": "array", "items": { "type": "string" }, "description": "Page ids from the app tree" }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/definitions/grounding" }],
+      "required": ["from", "type", "to"],
+      "properties": {
+        "from": { "type": "string" },
+        "type": { "type": "string" },
+        "to": { "type": "string" },
+        "cardinality": { "type": "string" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/definitions/grounding" }],
+      "required": ["id", "statement", "appliesTo"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^BR-[0-9]{3}$" },
+        "statement": { "type": "string" },
+        "appliesTo": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    }
+  }
+}

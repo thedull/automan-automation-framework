@@ -1,0 +1,57 @@
+{
+  "app": "saucedemo",
+  "states": [
+    {
+      "id": "login",
+      "description": "Sign-in page as a signed-out visitor",
+      "auth": "none",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "96a09a0f43a6fefa805174b0ca36f06b3bca764a404506de0de4ab026c03733e",
+      "elementCount": 7,
+      "blockedHosts": [
+        "events.backtrace.io",
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "login-error-empty",
+      "description": "Sign-in refused because the form is empty",
+      "auth": "none",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "4b2d03128023c2398cc4b2ab3a0c173802a34d8760dcf9d7aeb59a74f846d0fa",
+      "elementCount": 9,
+      "blockedHosts": [
+        "events.backtrace.io",
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "login-error-password-missing",
+      "description": "Sign-in refused because only a username was given",
+      "auth": "none",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "d587fc0a9ad546bbe781ac43c2688e4aa9f2cec2da7316f111c5783a4e1efb25",
+      "elementCount": 9,
+      "blockedHosts": [
+        "events.backtrace.io",
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "login-error-direct-access",
+      "description": "Signed-out visitor is sent back when opening the catalogue directly",
+      "auth": "none",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "bf89e322634f42fee3eac92daa1bbc4ff55dc4d677deec0a337ce8e81cbeb059",
+      "elementCount": 9,
+      "blockedHosts": [
+        "events.backtrace.io",
+        "fonts.googleapis.com"
+      ]
+    }
+  ]
+}

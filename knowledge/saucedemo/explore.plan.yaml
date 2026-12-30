@@ -1,0 +1,26 @@
+# Exploration plan: how to reach every known state of the app.
+# Found by agents exploring interactively, then written here so that
+# `npm run explore` can reproduce it and `npm run knowledge:drift` can detect change.
+states:
+  - id: login
+    description: Sign-in page as a signed-out visitor
+    auth: none
+    path: /
+
+  - id: login-error-empty
+    description: Sign-in refused because the form is empty
+    from: login
+    steps:
+      - click: { role: button, name: Login }
+
+  - id: login-error-password-missing
+    description: Sign-in refused because only a username was given
+    from: login
+    steps:
+      - fill: { role: textbox, name: Username, value: any_user }
+      - click: { role: button, name: Login }
+
+  - id: login-error-direct-access
+    description: Signed-out visitor is sent back when opening the catalogue directly
+    auth: none
+    path: /inventory.html

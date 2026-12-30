@@ -1,0 +1,51 @@
+[
+  {
+    "testId": "login-button",
+    "tag": "input",
+    "type": "submit",
+    "aria": "button \"Login\"",
+    "text": ""
+  },
+  {
+    "testId": "login-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "Accepted usernames are:standard_userlocked_out_userproblem_userperformance_glitc"
+  },
+  {
+    "testId": "login-credentials",
+    "tag": "div",
+    "type": null,
+    "aria": "heading \"Accepted usernames are:\" [level=4]",
+    "text": "Accepted usernames are:standard_userlocked_out_userproblem_userperformance_glitc"
+  },
+  {
+    "testId": "login-credentials-container",
+    "tag": "div",
+    "type": null,
+    "aria": "heading \"Accepted usernames are:\" [level=4]",
+    "text": "Accepted usernames are:standard_userlocked_out_userproblem_userperformance_glitc"
+  },
+  {
+    "testId": "login-password",
+    "tag": "div",
+    "type": null,
+    "aria": "heading \"Password for all users:\" [level=4]",
+    "text": "Password for all users:[REDACTED]"
+  },
+  {
+    "testId": "password",
+    "tag": "input",
+    "type": "password",
+    "aria": "textbox \"Password\"",
+    "text": ""
+  },
+  {
+    "testId": "username",
+    "tag": "input",
+    "type": "text",
+    "aria": "textbox \"Username\"",
+    "text": ""
+  }
+]

@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../../core/pages/base.page.ts';
+import { fillSecret } from '../../../core/pages/secret-input.ts';
 
 export class LoginPage extends BasePage {
   readonly path = '/';
@@ -18,7 +19,7 @@ export class LoginPage extends BasePage {
 
   async signIn(username: string, password: string): Promise<void> {
     await this.username.fill(username);
-    await this.password.fill(password);
+    await fillSecret(this.password, password);
     await this.loginButton.click();
   }
 

@@ -31,9 +31,6 @@ jobs:
     name: End-to-end tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
-      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -42,17 +39,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Tests that need no sign-in
+      - name: Load test credentials for the active app
+        id: credentials
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: node tools/ci-env.ts
+      - name: All tests
+        if: ${{ steps.credentials.outputs.ready == 'true' }}
+        run: npx playwright test
+      - name: Public tests only (credentials missing)
+        if: ${{ steps.credentials.outputs.ready != 'true' }}
         run: npx playwright test --project=public
-      - name: Signed-in tests
-        if: ${{ env.SAUCE_PASSWORD != '' }}
-        run: npx playwright test --project=chromium
-      - name: Warn when credentials are missing
-        if: ${{ env.SAUCE_PASSWORD == '' }}
-        run: echo "::warning title=Signed-in tests did not run::Repository secrets for the test users are not set. Only the public tests ran."
-      - name: Merge reports
+      - name: Build the HTML report
         if: ${{ !cancelled() }}
         run: npx playwright merge-reports --reporter html ./blob-report
+      - name: Refuse to publish artifacts that contain a secret
+        if: ${{ !cancelled() }}
+        run: npm run scan:artifacts
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

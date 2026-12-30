@@ -13,6 +13,8 @@ export default defineProfile({
   testIdAttribute: 'data-test',
   defaultUser: 'standard',
   signedInPath: '/inventory.html',
+  // The login page prints the shared demo password; keep it out of recorded evidence.
+  redactTestIds: ['login-password'],
   users: {
     standard: {
       description: 'Normal shopper; everything works',

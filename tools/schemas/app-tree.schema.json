@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Logical application tree",
+  "type": "object",
+  "required": ["app", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "app": { "type": "string" },
+    "components": { "type": "array", "items": { "$ref": "#/definitions/component" } },
+    "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/page" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "element": {
+      "type": "object",
+      "required": ["id", "kind", "purpose"],
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["testId"] }, { "required": ["testIdPattern"] }, { "required": ["role", "name"] }],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "kind": { "enum": ["input", "button", "link", "select", "text", "image", "container", "list", "alert"] },
+        "purpose": { "type": "string" },
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "testId": { "type": "string" },
+        "testIdPattern": { "type": "string", "description": "Regular expression for a family of test ids, one per data item" },
+        "repeats": { "type": "boolean", "description": "True when the element appears once per item in a list" }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["id", "description", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "description": { "type": "string" },
+        "evidence": { "type": "string" },
+        "elements": { "type": "array", "items": { "$ref": "#/definitions/element" } }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": ["id", "action", "to", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "action": { "type": "string" },
+        "via": { "type": "string", "description": "Element id that triggers the transition" },
+        "to": { "type": "string", "description": "Page id or state id" },
+        "status": { "enum": ["observed", "assumed"] },
+        "evidence": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "if": { "properties": { "status": { "const": "observed" } } },
+      "then": { "required": ["evidence"] },
+      "else": { "required": ["reason"] }
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "purpose", "evidence", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "purpose": { "type": "string" },
+        "evidence": { "type": "string" },
+        "elements": { "type": "array", "items": { "$ref": "#/definitions/element" } },
+        "states": { "type": "array", "items": { "$ref": "#/definitions/state" } },
+        "transitions": { "type": "array", "items": { "$ref": "#/definitions/transition" } }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["id", "path", "auth", "purpose", "evidence", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "title": { "type": "string" },
+        "path": { "type": "string" },
+        "auth": { "type": "string", "description": "none, or required" },
+        "purpose": { "type": "string" },
+        "evidence": { "type": "string" },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "elements": { "type": "array", "items": { "$ref": "#/definitions/element" } },
+        "ignoreTestIds": { "type": "array", "items": { "type": "string" }, "description": "Layout-only test ids, or regular expressions, that tests never need" },
+        "states": { "type": "array", "items": { "$ref": "#/definitions/state" } },
+        "transitions": { "type": "array", "items": { "$ref": "#/definitions/transition" } }
+      }
+    }
+  }
+}

@@ -46,6 +46,12 @@ export interface AppProfile {
   /** Path that shows a signed-in page, used to confirm sign-in worked. */
   signedInPath: string;
   faults: FaultProfile[];
+  /**
+   * Test ids of elements whose own text must never be stored in evidence,
+   * for example a panel that displays credentials or personal data.
+   * Values of password environment variables are always redacted as well.
+   */
+  redactTestIds?: string[];
 }
 
 export function defineProfile(profile: AppProfile): AppProfile {

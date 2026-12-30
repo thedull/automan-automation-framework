@@ -5,17 +5,21 @@
   "description": "Agentic Playwright test automation shell with per-app packs",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "shell:check": "node tools/shell-check.ts",
-    "check": "npm run typecheck && npm run lint && npm run shell:check",
+    "check": "npm run typecheck && npm run lint && npm run shell:check && npm run knowledge:check",
     "test": "playwright test",
     "test:public": "playwright test --project=public",
     "report": "playwright show-report",
-    "doctor": "node tools/doctor.ts"
+    "doctor": "node tools/doctor.ts",
+    "explore": "node tools/explore.ts",
+    "knowledge:drift": "node tools/explore.ts --check",
+    "knowledge:check": "node tools/knowledge-check.ts",
+    "scan:artifacts": "node tools/scan-artifacts.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

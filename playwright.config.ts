@@ -1,16 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
 import type { CoreOptions } from './src/core/fixtures/base.ts';
-import { authFile, loadEnvFiles, loadProfile } from './src/core/config/env.ts';
+import { authFile, loadEnvFiles, loadProfile, resolveBaseURL } from './src/core/config/env.ts';
 
 loadEnvFiles();
 const profile = await loadProfile();
+const baseURL = resolveBaseURL(profile);
 const isCI = Boolean(process.env.CI);
 const allBrowsers = Boolean(process.env.ALL_BROWSERS);
 const signedIn = { storageState: authFile(profile.name, profile.defaultUser) };
 
 /**
  * Projects:
- * - setup:   signs in once per user type and saves the session (no trace, so no password in artifacts)
+ * - setup:   signs in once per user type and saves the session (no trace or screenshots)
  * - public:  `*.public.spec.ts`, pages that need no sign-in; runs without credentials
  * - chromium (+ firefox, webkit with ALL_BROWSERS=1): everything else, starting signed in
  */
@@ -18,13 +19,15 @@ export default defineConfig<CoreOptions>({
   testDir: `./tests/${profile.name}`,
   fullyParallel: true,
   forbidOnly: isCI,
+  // A test that passes only on retry is flaky. CI keeps the retry for its trace, but still fails.
+  failOnFlakyTests: isCI,
   retries: isCI ? 1 : 0,
   ...(isCI ? { workers: 2 } : {}),
   timeout: 30_000,
   expect: { timeout: 5_000 },
   reporter: isCI ? [['blob'], ['github'], ['list']] : [['html', { open: 'never' }], ['list']],
   use: {
-    baseURL: profile.baseURL,
+    baseURL,
     testIdAttribute: profile.testIdAttribute,
     profile,
     trace: 'on-first-retry',

@@ -1,0 +1,52 @@
+# Business domain ontology for Sauce Demo.
+# `observed` entries cite recorded evidence. `assumed` entries say why they are not yet proven.
+# Checked by `npm run knowledge:check`.
+app: saucedemo
+
+concepts:
+  - id: visitor
+    name: Visitor
+    definition: A person using the shop who has not signed in.
+    status: observed
+    evidence: [login]
+    appearsOn: [login]
+
+  - id: user-account
+    name: User account
+    definition: A named account that can sign in with a username and password. The demo publishes six account names.
+    attributes:
+      - { name: username, type: text }
+      - { name: password, type: secret, notes: One shared password for all demo accounts }
+    status: observed
+    evidence: [login]
+    appearsOn: [login]
+
+  - id: sign-in-error
+    name: Sign-in error
+    definition: A message shown on the sign-in page when access is refused. It can be dismissed.
+    attributes:
+      - { name: message, type: text }
+    status: observed
+    evidence: [login-error-empty, login-error-password-missing, login-error-direct-access]
+    appearsOn: [login]
+
+relations:
+  - { from: visitor, type: signs in as, to: user-account, cardinality: "1 to 1", status: observed, evidence: [login] }
+  - { from: visitor, type: receives, to: sign-in-error, cardinality: "0 or 1 at a time", status: observed, evidence: [login-error-empty] }
+
+rules:
+  - id: BR-001
+    statement: A username is required to sign in.
+    appliesTo: [user-account, sign-in-error]
+    status: observed
+    evidence: [login-error-empty]
+  - id: BR-002
+    statement: A password is required to sign in.
+    appliesTo: [user-account, sign-in-error]
+    status: observed
+    evidence: [login-error-password-missing]
+  - id: BR-003
+    statement: Shop pages can only be opened after signing in. A signed-out visitor is sent to the sign-in page and told which page needs sign-in.
+    appliesTo: [visitor, sign-in-error]
+    status: observed
+    evidence: [login-error-direct-access]

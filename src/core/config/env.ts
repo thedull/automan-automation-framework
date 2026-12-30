@@ -15,11 +15,13 @@ export function loadEnvFiles(): string[] {
   for (const file of candidates) {
     if (!existsSync(file)) continue;
     for (const line of readFileSync(file, 'utf8').split('\n')) {
-      const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
+      const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/.exec(line);
       if (!match) continue;
       const [, key, raw] = match;
       if (key === undefined || raw === undefined) continue;
-      process.env[key] ??= raw.replace(/^(['"])(.*)\1$/, '$2');
+      const value = raw.trim().replace(/^(['"])(.*)\1$/, '$2');
+      // An empty value never hides a real one from another file or from CI.
+      if (value !== '' && !process.env[key]) process.env[key] = value;
     }
     loaded.push(file);
   }
@@ -40,6 +42,21 @@ export async function loadProfile(appName = activeAppName()): Promise<AppProfile
   if (!existsSync(file)) throw new Error(`No app pack "${appName}": ${file} not found`);
   const module = (await import(file)) as { default: AppProfile };
   return module.default;
+}
+
+/**
+ * The URL under test: `BASE_URL` when set (for example a freshly deployed
+ * environment), else the profile's. The host must be on the allow-list, so a
+ * typo or a production address cannot be tested by accident.
+ */
+export function resolveBaseURL(profile: AppProfile): string {
+  const override = process.env.BASE_URL;
+  if (!override) return profile.baseURL;
+  const host = new URL(override).host;
+  if (!profile.allowedHosts.includes(host)) {
+    throw new Error(`BASE_URL host "${host}" is not in allowedHosts of app "${profile.name}". Add it to the app profile first.`);
+  }
+  return override;
 }
 
 export interface Credentials {

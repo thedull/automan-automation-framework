@@ -1,0 +1,42 @@
+# Logical application tree for Sauce Demo.
+# Every page, state and element cites recorded evidence (knowledge/saucedemo/evidence).
+# Checked by `npm run knowledge:check`.
+app: saucedemo
+
+pages:
+  - id: login
+    title: Swag Labs
+    path: /
+    auth: none
+    purpose: Sign in to the shop. The only page a signed-out visitor can see.
+    evidence: login
+    ignoreTestIds: [login-container, login-credentials-container]
+    elements:
+      - { id: username, kind: input, role: textbox, name: Username, testId: username, purpose: Username field }
+      - { id: password, kind: input, role: textbox, name: Password, testId: password, purpose: Password field }
+      - { id: login-button, kind: button, role: button, name: Login, testId: login-button, purpose: Submit the sign-in form }
+      - { id: accepted-usernames, kind: text, testId: login-credentials, purpose: Demo-only list of user names that exist }
+      - { id: shared-password, kind: text, testId: login-password, purpose: Demo-only display of the shared password. Redacted in evidence. }
+    states:
+      - id: login-error-empty
+        description: Form submitted empty. An error says the username is required.
+        evidence: login-error-empty
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message for a refused sign-in }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+      - id: login-error-password-missing
+        description: Username given without a password. An error says the password is required.
+        evidence: login-error-password-missing
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message for a refused sign-in }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+      - id: login-error-direct-access
+        description: A signed-out visitor opened a shop page directly and was sent back here with an error.
+        evidence: login-error-direct-access
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message naming the page that needs sign-in }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+    transitions:
+      - { id: submit-empty, action: Submit the form with no username, via: login-button, to: login-error-empty, status: observed, evidence: login-error-empty }
+      - { id: submit-without-password, action: Submit a username with no password, via: login-button, to: login-error-password-missing, status: observed, evidence: login-error-password-missing }
+      - { id: open-shop-page-signed-out, action: Open a shop page without signing in, to: login-error-direct-access, status: observed, evidence: login-error-direct-access }
