@@ -7,16 +7,17 @@
 flowchart TD
   T["Push to main, pull request, or manual start"] --> C["Job: Static checks"]
   T --> E["Job: End-to-end tests"]
-  C --> C1["npm ci, then npm run check"]
-  E --> P["Tests that need no sign-in"]
-  P --> Q{"Password secret set?"}
-  Q -- "yes" --> S["chromium project (runs sign-in setup first)"]
-  Q -- "no" --> W["Warning: signed-in tests did not run"]
-  S --> R["Merge and upload report"]
-  W --> R
+  T --> G["Job: Quality gates"]
+  C --> C1["npm run check"]
+  E --> Q{"TEST_ENV complete?"}
+  Q -- "yes" --> S["All tests"]
+  Q -- "no" --> P["Public tests only, with a warning"]
+  S --> R["Build report, scan for secrets, upload"]
+  P --> R
+  G --> G1["trace, faults, drift, locators, healer proof, handbook"]
 ```
 
-**In short:** two jobs run side by side. Without the repository secrets, the run can be green while no signed-in step ran. Look for the warning.
+**In short:** three jobs run side by side. Without the `TEST_ENV` secret the run can be green while nothing signed in ran. Look for the warning.
 
 ## When it runs
 
@@ -24,42 +25,43 @@ Pushes to `main`, pull requests, and manual start (`workflow_dispatch`). A newer
 
 ## Job 1: Static checks
 
-Time limit 10 minutes. Node version from [`.nvmrc`](../../.nvmrc).
-
-1. Check out the code and set up Node.
-2. `npm ci`
-3. `npm run check`, which runs `typecheck`, `lint` and `shell:check`.
+Time limit 10 minutes. Node version from [`.nvmrc`](../../.nvmrc). Runs `npm ci` and `npm run check` (types, lint, shell border, knowledge files).
 
 ## Job 2: End-to-end tests
 
-Time limit 20 minutes. It does not wait for job 1. It reads the secrets `SAUCE_USERNAME` and `SAUCE_PASSWORD`.
+Time limit 20 minutes.
 
-1. Check out, set up Node, `npm ci`, and install Chromium.
-2. Run the `public` project: tests that need no sign-in.
-3. If `SAUCE_PASSWORD` is set, run the `chromium` project. It runs the `setup` project first. **Today there are no signed-in test files, so this step only signs in the five user types.**
-4. If `SAUCE_PASSWORD` is not set, print the warning "Signed-in tests did not run". The job still passes. Secrets are also absent for pull requests from forks (copies of the repository).
-5. Merge the reports and upload `playwright-report` for 14 days. These two steps run even after a failure.
+1. Set up Node, `npm ci`, install Chromium.
+2. [`ci-env.ts`](../../tools/ci-env.ts) reads the one secret `TEST_ENV`, see [decision 0016](../decisions/0016-one-secret-for-ci-credentials.md).
+3. If every variable is present, `npx playwright test` runs all projects in one command. Today that is the public tests, the sign-in setup and one signed-in seed test.
+4. If not, only the `public` project runs, with the warning `Signed-in tests will not run`. Pull requests from forks get no secrets.
+5. Merge the report.
+6. `npm run scan:artifacts` searches for password values. On a hit the folders are deleted and the job fails.
+7. Upload `playwright-report` for 14 days.
 
-If step 2 fails, steps 3 and 4 are skipped.
+Steps 5 to 7 also run after a failed test. In CI, Playwright uses 2 workers, retries a failed test once, fails the run if a test is flaky, and refuses `test.only`.
 
-In CI, Playwright uses 2 workers, retries a failed test once, and refuses `test.only` (a setting that runs a single test).
+## Job 3: Quality gates
+
+Time limit 20 minutes. Loads the credentials the same way, then runs in order: `npm run trace`, `test:faults`, `knowledge:drift`, `heal`, `test:heal`, `docs:check`. A failed step stops the later ones.
 
 ## Known gaps
 
-- **The merged report is probably incomplete.** Playwright's blob reporter empties `blob-report/` at the start of each run. So the second test step removes the results of the first. This was found by reading the code, not by watching a run.
-- Only the password is checked. If the username secret is missing, sign-in as the standard user fails.
-- The secret names belong to the practice app, inside a shared workflow.
+- The gates job never signs in, so it has no saved session. Signed-in tests are not fault-checked there and signed-in states are skipped, while the job can stay green.
+- The stability and protected-assertion [gates](../03-stages/07-gates.md) do not run in CI.
+- The gates job does not upload its `.automan/` reports.
 - The test steps call `npx playwright` directly, not an npm script.
-- The report may contain typed text from the sign-in steps, see [decision 0007](../decisions/0007-sign-in-by-setup-project.md).
 
 ## Check
 
-Open a run. Both jobs are green and there is no "Signed-in tests did not run" warning.
+Open a run. All three jobs are green and there is no `Signed-in tests will not run` warning.
 
 ## If it fails
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Warning "Signed-in tests did not run" | Repository secrets are not set | A repository administrator adds both secrets |
-| `Missing environment variable(s) SAUCE_USERNAME` | Username secret is missing | Add the secret |
+| Warning `Signed-in tests will not run` | `TEST_ENV` is missing or lacks a variable | A repository administrator [stores it](../01-setup/03-credentials.md) |
 | `Shell check failed` | A shell file names an app | Move the fact into the app pack or profile |
+| `Drift in N file(s):` | The live app changed | [Knowledge drift](../05-runbooks/knowledge-drift.md) |
+| `Fault check FAILED` | A weak or unproven test | [Survivor](../05-runbooks/fault-check-survivor.md) |
+| Run shows "action required" | GitHub held the workflow | [Blocked workflow](../05-runbooks/workflow-blocked-by-github.md) |

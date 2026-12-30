@@ -38,12 +38,12 @@ flowchart LR
 
 ## What exists today
 
-- `npm run check` runs types, lint and the shell border check. You run it by hand. Nothing runs it automatically before a push (Planned).
-- CI runs the static checks and the tests on pushes to `main`, on pull requests and on manual start.
+- `npm run check` runs types, lint, the shell border check and the knowledge check. You run it by hand. Nothing runs it automatically before a push (Planned).
+- CI runs three jobs on pushes to `main`, on pull requests and on manual start: static checks, tests, and quality gates.
 - One group of tests has the `@smoke` tag.
-- `npm run knowledge:drift` compares the live application with the recorded evidence. You run it by hand. CI does not run it.
+- CI runs drift, locator check, healer proof, fault check, traceability and the handbook check. The stability and protected-assertion gates run only in `npm run gates`, by hand.
 - The configuration adds Firefox and WebKit when `ALL_BROWSERS=1`. No scheduled run uses it yet.
-- Nightly runs, splitting across machines, scheduled drift, fault and stability checks, and production smoke are Planned.
+- Nightly or scheduled runs, splitting across machines, and production smoke are Planned.
 
 ## Rules
 

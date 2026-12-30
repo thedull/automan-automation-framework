@@ -58,7 +58,8 @@ function protectedAssertions(): GateResult {
   const diff = spawnSync('git', ['diff', '--unified=0', `${base}...HEAD`, '--', 'tests'], { cwd: repoRoot, encoding: 'utf8' });
   const working = spawnSync('git', ['diff', '--unified=0', 'HEAD', '--', 'tests'], { cwd: repoRoot, encoding: 'utf8' });
   if (diff.status !== 0) {
-    return { name: 'Protected assertions', rule: 'No assertion removed, no test skipped', passed: true, seconds: 0, summary: `no base "${base}" to compare with; nothing checked` };
+    // Locally a missing base is tolerated. In CI it means the gate did not run, so it fails.
+    return { name: 'Protected assertions', rule: 'No assertion removed, no test skipped', passed: !process.env.CI, seconds: 0, summary: `no base "${base}" to compare with; nothing checked` };
   }
   const findings: string[] = [];
   let file = '';
@@ -68,7 +69,7 @@ function protectedAssertions(): GateResult {
       file = line.split(' b/')[1] ?? '';
       isNew = false;
     } else if (line.startsWith('new file mode')) isNew = true;
-    else if (!isNew && /^-(?!--).*\bexpect\(/.test(line)) findings.push(`${file}: assertion removed or changed: ${line.slice(1).trim()}`);
+    else if (!isNew && /^-(?!--).*\bexpect(\.\w+)*\(/.test(line)) findings.push(`${file}: assertion removed or changed: ${line.slice(1).trim()}`);
     else if (/^\+(?!\+\+).*\b(test|it|describe)\.(skip|fixme|fail)\b/.test(line)) findings.push(`${file}: test switched off: ${line.slice(1).trim()}`);
   }
   return {

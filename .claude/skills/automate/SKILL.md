@@ -12,7 +12,7 @@ Goal: from an approved story to a pull request a QE can approve from evidence, w
 1. Read the story `stories/<app>/US-NNN-*.md` and its `.feature`.
 2. **Stop if `status` is not `approved`**, unless the person who started you said in this conversation to proceed with a provisional story. Then say so in the pull request.
 3. Read `docs/04-best-practices/`, `knowledge/<app>/` and the app's `fixtures`, `pages` and `faults.ts`.
-4. Create a branch `automate/US-NNN`. Record the start time in `.automan/runs/US-NNN.json`.
+4. Create a branch `automate/US-NNN`. Record the start time in `.automan/runs/US-NNN.steps.json`.
 
 ## Steps
 
@@ -27,9 +27,9 @@ Goal: from an approved story to a pull request a QE can approve from evidence, w
 5. **Faults.** For every criterion add at least one fault to `src/apps/<app>/faults.ts` that breaks it.
 6. **Fingerprints.** Run `npm run heal:record`.
 7. **Gates.** Run `npm run gates -- --story US-NNN`. Read `.automan/evidence.md`.
-8. **Repair, at most three rounds.** Use the `playwright-test-healer` agent or fix it yourself, then run the gates again.
+8. **Repair, at most three rounds.** Use the `playwright-test-healer` agent or fix it yourself, then run the gates again. The healer's own instructions allow `test.fixme()` and changed assertions; here they are forbidden, so tell it the rules below each time you start it.
 9. **Blind review.** Start a fresh subagent on a cheaper model. Give it only the story, the feature file and the diff. Ask whether each test truly proves its criterion and whether any rule in `docs/04-best-practices/` is broken. Fix real findings and run the gates again.
-10. **Pull request.** Commit, push the branch and open a pull request whose body is `.automan/evidence.md`, followed by the list of anything you could not do. Record the end time, repair rounds and review findings in `.automan/runs/US-NNN.json`. Never merge it.
+10. **Pull request.** Commit, push the branch and open a pull request whose body is `.automan/evidence.md`, followed by the list of anything you could not do. Record the end time, repair rounds and review findings in `.automan/runs/US-NNN.steps.json`. (`npm run automate` adds cost and duration in `US-NNN.run.json`.) Never merge it.
 
 ## Rules that are never broken
 

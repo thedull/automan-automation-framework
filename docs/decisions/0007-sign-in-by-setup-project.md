@@ -22,7 +22,9 @@ Most tests need a signed-in user. Signing in through the screen in every test is
 
 - Session files are ignored by git.
 - Tests named `*.public.spec.ts` run without credentials.
-- **Open risk, to verify:** tracing is off, but Playwright reports list each action and may include typed text. CI uploads the HTML report. Check this before any real password is used.
+- **Confirmed and fixed:** Playwright puts typed values in step titles (`Fill "value"`), so a password would reach the HTML report and CI logs even with tracing off. [`fillSecret`](../../src/core/pages/secret-input.ts) now types the password without that step title.
+- [`scan-artifacts.ts`](../../tools/scan-artifacts.ts) searches reports, results and traces for password values. On a hit it deletes the report folders and fails. CI runs it before uploading.
+- Limits: traces record call arguments, including those of `fillSecret`, so keep tracing off where secrets are typed. User names are still typed with `fill` and can appear in reports. A real password has not been run through this yet.
 
 ## How we will know it was wrong
 

@@ -1,6 +1,6 @@
 # 0004: The accessibility tree is the source of truth for exploration
 
-**Status:** Accepted. Partly built (explorer tool and first evidence; no application tree or ontology yet).
+**Status:** Accepted. Built for the sign-in page. Signed-in pages are not explored yet.
 
 ## Context
 
@@ -21,7 +21,8 @@ Explore with the accessibility tree. Record each state: snapshot, URL, action an
 ## Consequences
 
 - Built: [`explore.ts`](../../tools/explore.ts) replays an exploration plan and records accessibility snapshots. `npm run explore` records, `npm run knowledge:drift` compares. Evidence is in `knowledge/saucedemo/evidence/`.
-- Planned: the application tree and the ontology.
+- Built: the [application tree](../../knowledge/saucedemo/app-tree.yaml) and [ontology](../../knowledge/saucedemo/ontology.yaml), checked by `npm run knowledge:check`.
+- Planned: the signed-in pages.
 - Exploration done twice should give the same tree.
 - Elements with no accessible name need a test id, or a request to developers.
 

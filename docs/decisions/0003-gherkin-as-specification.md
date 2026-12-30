@@ -1,6 +1,6 @@
 # 0003: Gherkin is the specification, tests are native Playwright
 
-**Status:** Accepted. Planned (no stories or Gherkin files exist yet).
+**Status:** Accepted. Built. One story exists and is still provisional.
 
 ## Context
 
@@ -20,8 +20,8 @@ The `.feature` file is the approved specification. Tests are ordinary Playwright
 
 ## Consequences
 
-- The QE approves the Gherkin. Later stages must refuse unapproved stories (Planned).
-- A traceability gate (Planned) must map every criterion to a test and back, to limit drift.
+- The QE approves the Gherkin. [`npm run automate`](../../tools/automate.ts) refuses a story that is not approved. The `automate` skill allows it only when a person says so.
+- The traceability gate ([`trace.ts`](../../tools/trace.ts)) maps every criterion to a test and back, to limit drift. It links by tag; it does not compare the step text.
 
 ## How we will know it was wrong
 

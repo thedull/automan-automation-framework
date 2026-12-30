@@ -4,7 +4,8 @@ const hideError = `[data-test="error"] { display: none !important; }`;
 
 /**
  * Deliberate defects for this app. Each names the acceptance criteria it must break.
- * Faulty user types that the demo ships are listed in app.profile.ts and used here by `user`.
+ * The faulty user types the demo ships (see app.profile.ts) will be added here with `user`
+ * once signed-in stories exist; none is used yet.
  */
 export const faults: Fault[] = [
   {

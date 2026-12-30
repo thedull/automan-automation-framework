@@ -1,6 +1,6 @@
 # Cost model: estimate what a story costs and when automation pays off
 
-> **Status:** `Planned` (the formulas and prices are ready; nothing records real costs yet)
+> **Status:** `Planned` (formulas and prices are ready; `npm run automate` can record cost, but no run has been recorded)
 > **Audience:** Everyone
 
 ```mermaid
@@ -75,7 +75,9 @@ Same unit costs as above. EXAMPLE upkeep: 6 human minutes per story in the suite
 
 If the team pays for Claude Code per developer each month, use that fee instead of the $4.00 per story. Do not count both. The one-time cost of building and learning the framework is not included.
 
-## What will be recorded per story (Planned)
+## What gets recorded per story
+
+[`automate.ts`](../../tools/automate.ts) writes `.automan/runs/<story>.run.json` with estimated AI cost, minutes and turns (model steps), and sets a spending cap (default 5 US dollars). It has not completed a story. CI minutes, repair attempts and human minutes are not collected by any tool yet (Planned).
 
 | Record | Use |
 |---|---|
@@ -88,7 +90,7 @@ We also need the **baseline**: today's hours per story and per full regression. 
 
 ## Spending limits
 
-- Each unattended AI run gets a spending cap (Planned; the amount is not set).
+- `npm run automate` caps each run at 5 US dollars by default; `--budget` changes it.
 - The AWS trial has a $25 cap, see [AWS target setup](aws-to-be.md).
 
 ## Caution

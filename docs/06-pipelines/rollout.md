@@ -39,7 +39,7 @@ Terms: a **false alarm** is a failed run when the product was fine. A **flaky** 
 
 ## Rules for flaky tests
 
-- Retries never count as a fix. CI retries a failed test once today (see [`playwright.config.ts`](../../playwright.config.ts)). A test that passes on retry is reported as flaky and the run still passes, so someone must read the flaky list.
+- Retries never count as a fix. CI retries a failed test once, to record a trace, and `failOnFlakyTests` still fails the run (see [`playwright.config.ts`](../../playwright.config.ts)). See the [flaky test runbook](../05-runbooks/flaky-test.md).
 - Do not use `test.skip`. Lint rejects skipped tests. How quarantine is marked (for example with a tag) is Planned.
 
 ## Changed-only runs

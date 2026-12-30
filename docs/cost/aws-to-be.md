@@ -1,6 +1,6 @@
 # AWS target setup: what we would run in the cloud and how to try it
 
-> **Status:** `Planned` (nothing is built or running on AWS)
+> **Status:** `Planned` for AWS (nothing is built or running there). The first local step of the trial has run.
 > **Audience:** Developer | Agent
 > **Time:** not measured yet
 
@@ -46,6 +46,18 @@ These come from reading published information in December 2026. **None has been 
 
 OpenRouter (a service that offers many models through one API) does not list Fara or MagenticBrain. This was checked against its model list when the plan was written.
 
+## Measured locally
+
+From the [trial report](../lessons/local-vision-agents-trial.md): one laptop (24 GB Apple Silicon), compressed community models, the public sign-in page only.
+
+| Setup | Result | Time |
+|---|---|---|
+| `fara-cli` with Fara1.5-4B | Worked, 3 model calls | about 40 s (first call 15 s, then about 7 s) |
+| Magentic-UI, browser-only | Worked | under 1 minute |
+| Magentic-UI with both models | Failed: the orchestrator did not delegate | about 30 s |
+
+Both models and the sandbox left 18% of memory free. These numbers say nothing about AWS speed or cost, or about dense pages.
+
 ## Still to verify
 
 - SageMaker running a Qwen3.5 model.
@@ -66,9 +78,9 @@ Decide whether vision-based exploration adds enough over the accessibility tree.
 
 ## Steps
 
-No commands or scripts for this trial exist yet.
+No AWS or OpenRouter scripts exist yet.
 
-1. Run Magentic-UI on a local machine with compressed models.
+1. Run Magentic-UI on a local machine with compressed models. Done once; the two-model mode does not work yet.
 2. Run the same pages through OpenRouter with a comparable vision model (UI-TARS or Qwen3.5, the family Fara builds on). This shows the workflow, not Fara's quality.
 3. Run real Fara and MagenticBrain on AWS. Shut everything down after each session.
 4. Compare coverage, errors, time and cost.

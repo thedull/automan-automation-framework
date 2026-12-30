@@ -27,10 +27,10 @@ Run the right tests against a freshly deployed environment, from the application
 All of these are Planned or must be arranged by the team:
 
 - A reusable workflow in the test repository.
-- A way to set the environment URL. Today [`playwright.config.ts`](../../playwright.config.ts) takes the base URL from the app profile only, with no override.
+- The environment URL in `BASE_URL`. This part is built: [`playwright.config.ts`](../../playwright.config.ts) reads it and refuses a host that is not allowed. The explorer and healer read it too.
 - The environment's host is in the profile's `allowedHosts`, see [decision 0008](../decisions/0008-host-allow-list-guard.md).
 - The CI runner can reach the environment over the network.
-- Test user credentials stored as secrets.
+- Test credentials stored as one secret, `TEST_ENV`, see [decision 0016](../decisions/0016-one-secret-for-ci-credentials.md).
 - For a real application, the [data boundary decision](../decisions/0012-data-boundary.md).
 
 ## Steps
@@ -48,16 +48,13 @@ The files below show the intended shape. They are a sketch, not working code.
          suite: { type: string, required: true }      # for example "@smoke"
          blocking: { type: boolean, default: false }  # false means report-only
        secrets:
-         test-username: { required: true }
-         test-password: { required: true }
+         TEST_ENV: { required: true }
    jobs:
      e2e:
        runs-on: ubuntu-latest
        continue-on-error: ${{ !inputs.blocking }}
        env:
-         BASE_URL: ${{ inputs.environment-url }}      # Planned: the config does not read this yet
-         SAUCE_USERNAME: ${{ secrets.test-username }} # names come from the app profile
-         SAUCE_PASSWORD: ${{ secrets.test-password }}
+         BASE_URL: ${{ inputs.environment-url }}      # host must be in allowedHosts
        steps:
          - uses: actions/checkout@v7
            with:
@@ -67,9 +64,14 @@ The files below show the intended shape. They are a sketch, not working code.
            with: { node-version-file: .nvmrc, cache: npm }
          - run: npm ci
          - run: npx playwright install --with-deps chromium
+         - run: node tools/ci-env.ts
+           env:
+             TEST_ENV: ${{ secrets.TEST_ENV }}
          - run: npx playwright test --grep "$SUITE"
            env:
              SUITE: ${{ inputs.suite }}
+         - run: npm run scan:artifacts
+           if: ${{ !cancelled() }}
          - uses: actions/upload-artifact@v7
            if: ${{ !cancelled() }}
            with: { name: e2e-report, path: blob-report/ }
@@ -88,8 +90,7 @@ The files below show the intended shape. They are a sketch, not working code.
          environment-url: https://test.example.com
          suite: "@smoke"
        secrets:
-         test-username: ${{ secrets.TEST_USERNAME }}
-         test-password: ${{ secrets.TEST_PASSWORD }}
+         TEST_ENV: ${{ secrets.TEST_ENV }}
    ```
 
 ## Check

@@ -1,6 +1,6 @@
 # 0009: Self-healing in the open, deterministic repair before AI repair
 
-**Status:** Accepted. Planned.
+**Status:** Accepted. Deterministic repair is built and measured. Repair with AI is Planned.
 
 ## Context
 
@@ -18,15 +18,24 @@ Interface changes break locators. **Self-healing** means repairing a test automa
 
 1. Never heal silently. A failed run stays red.
 2. Classify the failure: product bug, interface change, data or environment, timing, or intended behaviour change. Only interface changes and timing may be healed. Report the others to a person.
-3. Repair without AI first: match the recorded role, name, test id, parent and position. One clear match becomes the patch.
+3. Repair without AI first: compare each element with the recorded test id, name, role, text, tag, type and parent. A clear match becomes the patch. If none is close enough, and exactly one element of the same kind is not used by another working locator, propose it as low confidence.
 4. Then repair with AI: at most three attempts, page objects only.
 5. Prove the repair with the same assertions, the stability gate and the fault check.
 6. An element healed three times creates a request to developers for a stable test id.
 
+## What is built
+
+- [`heal.ts`](../../tools/heal.ts) checks every recorded locator, proposes repairs, and writes them only with `--apply`.
+- [`heal-engine.ts`](../../tools/lib/heal-engine.ts) accepts a score of at least 0.6 with a lead of at least 0.15, else tries elimination, else refuses.
+- `npm run test:heal` changes a live page and plants bugs. Measured on the sign-in page: 8 of 9 interface changes repaired (89%), 0 repairs to a wrong element, 0 of 8 bugs "repaired" away. This is a very small sample.
+- Classification (step 2) is done by a person or agent, not by the tool. Step 6 (three heals) is not automated.
+
+See the [runbook](../05-runbooks/locator-broken-healing.md).
+
 ## Consequences
 
 - The first repair step is free and keeps data on the machine.
-- We must test the healer with changed pages and with planted real bugs. Targets: at least 80% of interface changes healed, and zero real bugs healed away.
+- The healer is tested with changed pages and planted bugs. Targets: at least 80% of interface changes healed, and zero real bugs healed away.
 
 ## How we will know it was wrong
 

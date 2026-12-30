@@ -66,9 +66,11 @@ jobs:
   gates:
     name: Quality gates
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -76,17 +78,20 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Load test credentials for the active app
+        id: credentials
         env:
           TEST_ENV: ${{ secrets.TEST_ENV }}
         run: node tools/ci-env.ts
-      - name: Traceability (every criterion has a scenario and a test)
-        run: npm run trace
-      - name: Fault check (every test fails when its behavior is broken)
-        run: npm run test:faults
+      - name: Sign in and save the sessions
+        if: ${{ steps.credentials.outputs.ready == 'true' }}
+        run: npx playwright test --project=setup
+      - name: All gates (tests, stability, traceability, fault check, protected assertions, locators, secrets)
+        run: npm run gates -- --base origin/${{ github.base_ref || 'main' }}
+      - name: Evidence report
+        if: ${{ !cancelled() }}
+        run: cat .automan/evidence.md >> "$GITHUB_STEP_SUMMARY"
       - name: Drift (the live app still matches the recorded knowledge)
         run: npm run knowledge:drift
-      - name: Locators (every page-object locator still finds its element)
-        run: npm run heal
       - name: Healer proof (repairs interface changes, never hides a bug)
         run: npm run test:heal
       - name: Handbook (links resolve, diagrams parse and match the data)
