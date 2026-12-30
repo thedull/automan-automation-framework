@@ -112,3 +112,5 @@ Use the draft-story skill for this idea: <your idea about the sign-in page>. Kee
 The second prompt creates files. A new story with no test makes `npm run trace` report a gap; that is expected.
 
 Next: [Traceability and evidence](05-traceability-and-evidence.md).
+
+**Related:** [stage: draft a story](../03-stages/02-draft-story.md), [stage: approve](../03-stages/03-approve.md).

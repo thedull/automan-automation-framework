@@ -31,7 +31,7 @@ Your approval puts your judgement on the record. A green colour alone is not evi
 1. Read the title and description. Which story and criteria?
 2. Open the checks. **CI** (a server that runs the checks automatically) has three jobs: "Static checks", "End-to-end tests" and "Quality gates". All must be green.
 3. Look for the warning `Signed-in tests will not run`. With it, green means only the public tests ran.
-4. Read the evidence report in the description, as in [stage 5](05-traceability-and-evidence.md). CI does not run the Stability and Protected assertions gates, so only the author's `npm run gates` report shows them.
+4. Read the evidence report in the description, as in [stage 5](05-traceability-and-evidence.md). CI also produces its own report: open the "Quality gates" job and read the job summary. It includes the Stability and Protected assertions gates.
 5. Compare the test names and step names with your criteria.
 6. Ask about every removed or changed check.
 7. Approve, or write what is missing. GitHub does not let you approve a pull request that you opened yourself.
@@ -79,13 +79,13 @@ This is an honest report. Ask how and when it will be verified. Approve only if 
 ## Quiz
 
 1. Name two things a green CI run does not prove.
-2. Which gates appear only in the local report?
+2. Where do you find the evidence report that CI produced?
 3. Who merges?
 
 <details><summary>Answers</summary>
 
 1. For example: that signed-in tests ran; that pending criteria are tested; that your criteria are the right ones.
-2. Stability and Protected assertions.
+2. In the job summary of the "Quality gates" job.
 3. A person.
 </details>
 
@@ -96,3 +96,5 @@ Review pull request <number> against stories/saucedemo/US-001-sign-in.md. For ea
 ```
 
 Next: [Change a page object yourself](10-change-a-page-object-yourself.md).
+
+**Related:** [stage: pull request](../03-stages/10-pull-request.md), [reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md).

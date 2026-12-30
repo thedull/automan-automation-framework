@@ -19,6 +19,8 @@ flowchart TD
 
 Fix the weakness, not the gate.
 
+The check looks only at the tests of the criteria that a fault names. The same fault can break other tests, and those are not reported ([known issues](../lessons/known-issues.md)).
+
 ## A real example
 
 A test asserted only the error's text (`toContainText`). The fault `sign-in-error-hidden` made the error invisible to the user, and the test still passed, because a text check does not require the element to be visible. The fix was a second assertion:
@@ -68,3 +70,5 @@ await expect(loginPage.error).toContainText('Username is required');
 ## Done when
 
 - No survivor and no unproven test.
+
+**Related:** [stage: faults](../03-stages/06-faults.md), [lesson: prove a test can fail](../02-onboarding/06-prove-a-test-can-fail.md), [assertions and waiting](../04-best-practices/assertions-and-waiting.md).

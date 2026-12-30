@@ -143,3 +143,5 @@ Run npm run heal and explain the proposal to me. Do not use --apply until I say 
 ```
 
 Next: [Automate a story with the agent](08-automate-a-story-with-the-agent.md).
+
+**Related:** [stage: repair](../03-stages/08-repair.md), [runbook: red build](../05-runbooks/red-build.md), [runbook: broken locator](../05-runbooks/locator-broken-healing.md).

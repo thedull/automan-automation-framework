@@ -56,3 +56,5 @@ if (await loginPage.error.isVisible()) {
 ```
 
 If a test needs longer, give that one assertion a longer timeout and write why.
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [lesson: read a test](../02-onboarding/02-read-a-test.md), [runbook: flaky test](../05-runbooks/flaky-test.md).

@@ -43,3 +43,5 @@ Each finding is fixed or answered in writing.
 ## Done when
 
 - No finding is open. The findings are listed in the pull request.
+
+**Related:** [lesson: automate with the agent](../02-onboarding/08-automate-a-story-with-the-agent.md), [reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md).

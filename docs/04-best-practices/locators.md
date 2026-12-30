@@ -57,3 +57,5 @@ await page.getByRole('button', { name: 'Continue' }).click();
 ```
 
 If a locator matches two elements, Playwright fails with a "strict mode violation". Make the locator more exact instead of adding `.first()`.
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [lesson: read a page object](../02-onboarding/03-read-a-page-object.md), [runbook: broken locator](../05-runbooks/locator-broken-healing.md).

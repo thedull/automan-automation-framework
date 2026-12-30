@@ -73,3 +73,5 @@ npm run knowledge:drift
 ## Done when
 
 - Every state the story touches is in the plan and the tree, and both checks above pass.
+
+**Related:** [runbook: knowledge drift](../05-runbooks/knowledge-drift.md), [porting: explore and map](../07-porting/04-explore-and-map.md).

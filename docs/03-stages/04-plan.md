@@ -42,3 +42,5 @@ Each criterion in the story has a section with steps and an expected result.
 ## Done when
 
 - Every criterion has a plan section, and nothing in it is invented.
+
+**Related:** [lesson: automate with the agent](../02-onboarding/08-automate-a-story-with-the-agent.md).

@@ -67,7 +67,7 @@ The team decides with facts whether to continue, and developers see what to fix.
    | Unstable environment | Red runs do not mean a defect | A stable test environment, known deploy times |
    | Third-party sign-in | Another host, often with a second factor | A test account or a test-only sign-in approved by the owner |
    | `sessionStorage`-based sessions | `storageState` does not save them | Cookie or local storage sessions in test, or extra setup code (`Planned`) |
-   | Application under a sub-path | Paths that start with `/` go to the host root | Record it; page paths need the full sub-path |
+   | Application under a sub-path | A base URL with a sub-path is not supported: paths that start with `/` go to the host root | Test it at a host root, or record it as a blocker (known issues in the handbook) |
 
 4. Ask the engineering lead to decide on the verdict.
 

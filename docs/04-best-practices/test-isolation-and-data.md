@@ -47,3 +47,5 @@ test('shows the order', async () => {
   await openOrder(orderNumber); // fails alone, in parallel, or after a retry
 });
 ```
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [runbook: flaky test](../05-runbooks/flaky-test.md).

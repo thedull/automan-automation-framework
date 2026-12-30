@@ -77,7 +77,7 @@ If the team pays for Claude Code per developer each month, use that fee instead 
 
 ## What gets recorded per story
 
-[`automate.ts`](../../tools/automate.ts) writes `.automan/runs/<story>.run.json` with estimated AI cost, minutes and turns (model steps), and sets a spending cap (default 5 US dollars). It has not completed a story. CI minutes, repair attempts and human minutes are not collected by any tool yet (Planned).
+[`automate.ts`](../../tools/automate.ts) writes `.automan/runs/<story>.run.json` with estimated AI cost, minutes and turns (model steps), and sets a spending cap (default 5 US dollars). The [`automate` skill](../../.claude/skills/automate/SKILL.md) is written to record start and end time, repair rounds and review findings in `.automan/runs/<story>.steps.json`. Neither has completed a story, so no time or cost per story has been measured. CI minutes, and human minutes are not collected by any tool yet (Planned).
 
 | Record | Use |
 |---|---|

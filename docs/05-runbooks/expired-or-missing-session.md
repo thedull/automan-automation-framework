@@ -65,4 +65,6 @@ Restore signed-in testing.
 
 - Signed-in tools run without the messages above.
 
-In CI, the `Quality gates` job does not sign in, so it has no session. See [CI today](../06-pipelines/ci-today.md).
+In CI, the `Quality gates` job signs in when the `TEST_ENV` secret is complete. Without it the job has no session and covers public tests only. See [CI today](../06-pipelines/ci-today.md).
+
+**Related:** [sign-in](../04-best-practices/sign-in.md), [setup: credentials](../01-setup/03-credentials.md), [porting: sign-in](../07-porting/03-sign-in.md).

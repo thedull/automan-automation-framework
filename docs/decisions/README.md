@@ -28,5 +28,5 @@ flowchart LR
 | [0013](0013-public-and-private-repositories.md) | Public repository for the practice app, private for a real app | Accepted. The private repository is Planned. |
 | [0014](0014-typescript-6.md) | TypeScript pinned to 6.0 | Accepted. Built. |
 | [0015](0015-model-tiering.md) | Model tiering for agent work | Accepted. A working practice; not enforced by code. |
-| [0016](0016-one-secret-for-ci-credentials.md) | One secret for CI credentials | Accepted. Built. |
-| [0017](0017-fault-injection-as-a-gate.md) | Fault injection as a gate | Accepted. Built. |
+| [0016](0016-one-secret-for-ci-credentials.md) | One secret holds the CI test credentials | Accepted. Built. |
+| [0017](0017-fault-injection-as-a-gate.md) | Fault injection is a quality gate | Accepted. Built. |

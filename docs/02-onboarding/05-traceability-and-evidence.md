@@ -141,3 +141,5 @@ For each pending criterion in npm run trace, tell me what is needed to automate 
 ```
 
 Next: [Prove a test can fail](06-prove-a-test-can-fail.md).
+
+**Related:** [stage: gates](../03-stages/07-gates.md), [reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md).

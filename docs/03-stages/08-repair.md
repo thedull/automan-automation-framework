@@ -54,3 +54,5 @@ The diff changes page objects or new code only, and all gates pass.
 ## Done when
 
 - All gates pass with no weakened check, or a clear red report exists.
+
+**Related:** [lesson: when something breaks](../02-onboarding/07-when-something-breaks.md), [runbook: broken locator](../05-runbooks/locator-broken-healing.md), [locators](../04-best-practices/locators.md).

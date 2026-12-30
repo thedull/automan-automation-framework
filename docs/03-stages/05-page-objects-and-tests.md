@@ -63,3 +63,5 @@ npm run test:public
 ## Done when
 
 - Checks and tests pass, and every new locator has a fingerprint.
+
+**Related:** [lesson: read a test](../02-onboarding/02-read-a-test.md), [lesson: read a page object](../02-onboarding/03-read-a-page-object.md), [lesson: change a page object](../02-onboarding/10-change-a-page-object-yourself.md), [page objects](../04-best-practices/page-objects.md), [locators](../04-best-practices/locators.md), [assertions and waiting](../04-best-practices/assertions-and-waiting.md).

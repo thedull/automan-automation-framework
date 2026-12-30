@@ -34,4 +34,5 @@ flowchart LR
 
 ## Other notes
 
+- [Known issues: open problems and workarounds](known-issues.md)
 - [Trial: Fara and Magentic-UI on one laptop](local-vision-agents-trial.md)

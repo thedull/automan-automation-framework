@@ -44,7 +44,7 @@ With `locator.fill`, the typed value appears in the report step list (`Fill "...
 
    **Expected** without password variables: `Artifact scan: no password variables are set, so nothing can have leaked.`
 
-The risk is not gone. Traces still record the values passed to a step, and a snapshot of a failed page can include a field value. Scan before you share files from a signed-in run, and use only practice credentials. Background: [decision 0007](../decisions/0007-sign-in-by-setup-project.md).
+The risk is not gone. User names are typed with `fill`, and the scan does not search for them ([known issues](../lessons/known-issues.md)). Traces still record the values passed to a step, and a snapshot of a failed page can include a field value. Scan before you share files from a signed-in run, and use only practice credentials. Background: [decision 0007](../decisions/0007-sign-in-by-setup-project.md).
 
 ## Good
 
@@ -70,3 +70,5 @@ test('shows the catalogue', async ({ loginPage }) => {
   await loginPage.signIn('some-user', 'a-password-in-code'); // secret in git, and slow
 });
 ```
+
+**Related:** [setup: credentials](../01-setup/03-credentials.md), [porting: sign-in](../07-porting/03-sign-in.md), [runbook: session](../05-runbooks/expired-or-missing-session.md), [runbook: secret found](../05-runbooks/secret-found-in-artifacts.md).

@@ -93,7 +93,7 @@ npm run knowledge:drift
 | `skipped NAME: no saved session for user "standard" (run the tests once to sign in)` | No session | Do [Sign-in](03-sign-in.md) |
 | `skipped NAME: failed: ...` | A step did not find its target | Fix the step in the plan |
 
-The explorer opens the profile's `baseURL`. It does not read the `BASE_URL` variable.
+The explorer opens the profile's `baseURL`, or `BASE_URL` when that variable is set. Its host must be in `allowedHosts`.
 
 ## Done when
 

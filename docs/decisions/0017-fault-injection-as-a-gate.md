@@ -22,7 +22,7 @@ Each app pack lists faults in `faults.ts`, each naming the criteria it must brea
 
 - Every criterion needs at least one fault.
 - A weak fault can give false comfort: it proves the test notices that defect only.
-- Signed-in tests are checked only where a saved session exists. The CI gates job has none today.
+- Signed-in tests are checked only where a saved session exists. The CI gates job has one only when the `TEST_ENV` secret is complete.
 - The run takes longer: about 25 seconds for 5 tests here.
 
 ## How we will know it was wrong

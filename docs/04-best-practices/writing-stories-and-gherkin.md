@@ -78,3 +78,5 @@ test('a username is required', { tag: '@US-001-AC2' }, async ({ loginPage, page 
 ```
 
 In each `.feature` scenario the tag `@US-NNN-ACn` stands on the line above `Scenario:`.
+
+**Related:** [stage: draft a story](../03-stages/02-draft-story.md), [stage: approve](../03-stages/03-approve.md), [lesson: write a story](../02-onboarding/04-write-a-story-and-gherkin.md).

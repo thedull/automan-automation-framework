@@ -105,7 +105,7 @@ Excerpts from `.automan/heal-proof.md`:
 | LoginPage.password | bug-element-removed | bug | refused | No element is similar enough (best 0.43, need 0.6). The element may have been removed: treat as a possible product bug. |
 ```
 
-These numbers come from one small page. Do not expect the same rate on a large application.
+These numbers cover 4 locators on one small page. The healer opens `BASE_URL` when it is set. `npm run heal` ignores `FAULT`. Do not expect the same rate on a large application.
 
 ## If it fails
 
@@ -119,3 +119,5 @@ These numbers come from one small page. Do not expect the same rate on a large a
 ## Done when
 
 - The repair is reviewed and merged, or the failure is reported as a bug. The same element healed three times gets a request to developers for a stable test id.
+
+**Related:** [stage: repair](../03-stages/08-repair.md), [lesson: when something breaks](../02-onboarding/07-when-something-breaks.md), [locators](../04-best-practices/locators.md).

@@ -39,6 +39,8 @@ The agent can produce tests quickly. Quickly produced tests can look right and c
 5. Ask a fresh agent to review the change without seeing the first agent's reasoning.
 6. Open a pull request with the evidence. It never merges.
 
+The skill writes its run record to `.automan/runs/US-NNN.steps.json`. `npm run automate` writes cost and duration to `.automan/runs/US-NNN.run.json`. Neither file exists yet, because no story has been run.
+
 ## What you can run today
 
 This checks the conditions and starts nothing.
@@ -99,3 +101,5 @@ Read .claude/skills/automate/SKILL.md. Explain it to me as a checklist, and mark
 ```
 
 See also [stages](../03-stages/README.md). Next: [Review a pull request](09-review-and-approve-a-pull-request.md).
+
+**Related:** [stage: plan](../03-stages/04-plan.md), [stage: blind review](../03-stages/09-blind-review.md), [stage: pull request](../03-stages/10-pull-request.md).

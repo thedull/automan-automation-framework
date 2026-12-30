@@ -136,13 +136,13 @@ See [faults](06-faults.md).
 |---|---|
 | Rule | No assertion removed, no test skipped |
 | Why | The easiest way to get green is to weaken the test |
-| Fails when | Compared with `origin/main`, an `expect(` line is removed or changed in an existing test file, or `skip`, `fixme` or `fail` is added |
+| Fails when | Compared with `origin/main`, a line with `expect(`, `expect.soft(` or `expect.poll(` is removed or changed in an existing test file, or `skip`, `fixme` or `fail` is added |
 
 ```text
 | Protected assertions | No assertion removed, no test skipped | passed | no assertion weakened compared with origin/main | 0s |
 ```
 
-A finding looks like `file: assertion removed or changed: ...` (from the code). A deliberate change also fails here; a person decides. Limits: if the base branch does not exist, the gate passes and says `nothing checked`. It matches `expect(` only, so removed `expect.soft(` or `expect.poll(` lines are not seen.
+A finding looks like `file: assertion removed or changed: ...` (from the code). A deliberate change also fails here; a person decides. If the base branch does not exist, the gate says `nothing checked`: it passes on your machine and fails in CI. Limit: it looks only at files under `tests/`.
 
 ### Gate 7: Locators
 
@@ -181,10 +181,12 @@ The command ends with `All gates passed.` and exit code 0.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `At least one gate FAILED.` | See the table in the report | [Red build](../05-runbooks/red-build.md) |
-| The report shows tables for another app | Another command wrote to `.automan/` during the run | Run the gates again, alone |
+| The report shows tables for another app | Another command wrote to `.automan/` during the run; all app packs share that folder ([known issues](../lessons/known-issues.md)) | Run the gates again, alone |
 
 ## Done when
 
 - The verdict is "all gates passed", and you have read the warnings and pending criteria.
 
-**CI runs a different set.** The CI "Quality gates" job does not run Stability or Protected assertions, see [CI today](../06-pipelines/ci-today.md).
+**CI runs the same gates.** The CI "Quality gates" job runs `npm run gates` and publishes the report as its job summary, see [CI today](../06-pipelines/ci-today.md).
+
+**Related:** [lesson: evidence](../02-onboarding/05-traceability-and-evidence.md), [runbook: red build](../05-runbooks/red-build.md), [runbook: flaky test](../05-runbooks/flaky-test.md), [runbook: secret found](../05-runbooks/secret-found-in-artifacts.md).

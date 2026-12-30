@@ -151,3 +151,5 @@ Teach me one more small, safe change in this repository. Show me how to verify i
 ```
 
 You finished the path. Try the [practical assessment](../08-train-the-trainer/assessment.md).
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [page objects](../04-best-practices/page-objects.md).

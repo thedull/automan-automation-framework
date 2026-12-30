@@ -142,3 +142,5 @@ For criterion AC2 of US-001, what could be wrong on the page while the test stil
 ```
 
 Next: [Read a page object](03-read-a-page-object.md).
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [assertions and waiting](../04-best-practices/assertions-and-waiting.md).

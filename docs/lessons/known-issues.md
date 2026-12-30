@@ -1,0 +1,29 @@
+# Known issues: open problems and how to work around them
+
+> **Status:** `Working` for the list. Every proposed fix in it is `Planned`: none is built.
+> **Audience:** Everyone
+
+```mermaid
+flowchart LR
+  P["Problem seen"] --> R["Row in this table"] --> W["Use the workaround"] --> F["Fix built: remove the row"]
+```
+
+**In short:** these problems are open today. Read them before you trust a green result.
+
+| Issue | Effect | Workaround | Proposed fix |
+|---|---|---|---|
+| The `.automan/` folder is shared by all app packs | Two apps run at the same time mix their reports | Run one command at a time in one folder | Write to one folder per app |
+| "No secrets in artifacts" reports passed when no password variable is set | Nothing was searched, but the gate is green | Read the detail column; run the scan where the credentials are loaded | Report "not checked" instead of passed |
+| User names are typed with `fill` and the secret scan does not search for them | A private user name can appear in reports and traces | Check reports from signed-in runs before you share them | Treat private user names like passwords: type and scan them the same way |
+| A fault can break more tests than the criteria it names | Collateral failures are not reported by the fault check | Run `FAULT=<id> npm run test:public` to see every failing public test | List failures outside the named criteria in the fault report |
+| `npm run heal` ignores `FAULT` | You cannot use a fault to try the healer on a broken page | Use `npm run test:heal`, or change a locator by hand and undo it | Apply the fault when the healer opens a page, or refuse the variable |
+| A base URL with a sub-path is not supported | Paths that start with `/` go to the host root | Use an environment at a host root | Join page paths to the base path |
+| The saved session does not include `sessionStorage` | An app that keeps its session there is signed out in later tests | Record it as a porting blocker | Save and restore `sessionStorage` in the setup and fixtures |
+| The generated Playwright healer agent's own instructions allow `test.fixme()` and changed assertions | An agent following them breaks the project rules | State the project rules each time you start it, and review its changes; the Protected assertions gate is the backstop | Add the rules to the agent file again after each regeneration, with a check |
+| On a push to `main`, CI compares `main` with itself | The Protected assertions gate has nothing to compare there | Make changes through pull requests | Use the commit before the push as the base |
+| Magentic-UI with two models does not delegate | The two-model mode is not usable; see the [trial notes](local-vision-agents-trial.md) | Use the browser-only mode | Diagnose the orchestrator's tool-call format and thinking mode |
+| Time and cost per story are not measured | No figure for savings can be given | Use the [cost model](../cost/cost-model.md) examples only as examples | Run approved stories through the pipeline and keep the run records |
+
+## Related
+
+[Lessons](README.md), [run the gates](../03-stages/07-gates.md), [CI today](../06-pipelines/ci-today.md).

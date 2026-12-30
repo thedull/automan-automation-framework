@@ -1,6 +1,6 @@
 # Map of the system: what exists, who does what, what to read
 
-> **Status:** `Working` for the checks, the public tests and the gates. The agent pipeline from story to pull request is `Planned`. See the status table below.
+> **Status:** `Working` for the checks, the public tests, the tools and the gates. The agent pipeline from story to pull request is `Planned`: it has not been run on a story. See the status table below.
 > **Audience:** Everyone
 > **Time:** about 5 minutes
 
@@ -64,7 +64,7 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 
 ## Status of each part
 
-`Working` means it was run while this page was written. `Built, not verified` means the code exists but was not run. `Planned` means it does not exist yet.
+`Working` means it has been run. `Built, not verified` means the code exists but was not run. `Planned` means it does not exist yet or has never been used for its purpose.
 
 | Part | Status | Notes |
 |---|---|---|
@@ -72,14 +72,34 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 | Public tests (no sign-in) | Working | 5 tests for story US-001 and 1 seed test |
 | HTML report (`npm run report`) | Working | |
 | Machine check (`npm run doctor`) | Working | |
-| Host guard and fault injection | Working | Fixtures that run in every test |
+| Host guard and fault injection | Working | The guard runs in every test; a fault is on only when `FAULT` is set |
 | Traceability, fault check, gates and evidence report | Working | Without a saved session they cover public tests only |
-| Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | |
-| Knowledge files, drift check | Working | Sign-in page only |
+| Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | The proof covers 4 locators on one page |
+| Explorer, knowledge files, drift check, `npm run diagrams` | Working | Sign-in page only; signed-in pages not explored |
+| Handbook check (`npm run docs:check`) | Working | |
 | Story US-001 and its `.feature` file | Working | Status `provisional`; AC6 and AC7 are pending |
 | Sign-in setup, `signedInAs` fixture, signed-in seed test | Built, not verified | Needs credentials |
 | Signed-in pages (catalogue, cart, checkout) | Planned | Not explored or automated |
-| CI workflow (`.github/workflows/ci.yml`) | Built, not verified | Three jobs; not observed while writing |
-| Story-to-pull-request pipeline (`npm run automate`, `automate` skill) | Planned | Only the dry run was tried |
+| CI workflow (`.github/workflows/ci.yml`) | Working | Three jobs; see the [run report](overnight-report.md). A run of the current quality gates steps was not observed by this page |
+| Story-to-pull-request pipeline (`npm run automate`, `automate` skill) | Planned | Both exist; only the dry run was tried, no story has been run |
 | Blind review gate, cost report command | Planned | |
-| Creating a new app pack (`npm run new-app`) | Built, not verified | See [porting](../07-porting/README.md) |
+| Creating a new app pack (`npm run new-app`) | Working | Tried with a throwaway pack, not with a second real application; see [porting](../07-porting/README.md) |
+
+## All parts of the handbook
+
+| Part | Start at |
+|---|---|
+| Handbook index | [docs/README.md](../README.md) |
+| Start here | This page, [glossary](glossary.md), [cheat sheet](cheat-sheet.md), [run report](overnight-report.md) |
+| Setup | [Machine](../01-setup/01-machine.md), then the numbered pages to [troubleshooting](../01-setup/05-troubleshooting.md) |
+| Onboarding | [Learning path](../02-onboarding/README.md) |
+| Stages | [Stages](../03-stages/README.md) |
+| Best practices | [Best practices](../04-best-practices/README.md) |
+| Runbooks | [Runbooks](../05-runbooks/README.md) |
+| Pipelines | [CI today](../06-pipelines/ci-today.md), [when to run what](../06-pipelines/when-to-run-what.md), [join a build](../06-pipelines/joining-an-existing-build.md), [rollout](../06-pipelines/rollout.md) |
+| Porting | [Porting](../07-porting/README.md) |
+| Train the trainer | [Train the trainer](../08-train-the-trainer/README.md) |
+| Decisions | [Decisions](../decisions/README.md) |
+| Cost | [Cost model](../cost/cost-model.md), [AWS target setup](../cost/aws-to-be.md) |
+| Lessons | [Lessons](../lessons/README.md), [known issues](../lessons/known-issues.md) |
+| Generated | [Application tree](../generated/saucedemo/app-tree.md), [ontology](../generated/saucedemo/ontology.md) |

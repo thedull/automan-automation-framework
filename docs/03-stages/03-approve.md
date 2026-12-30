@@ -51,3 +51,5 @@ The `automate` skill, used inside an agent session, may continue with a provisio
 ## Done when
 
 - The story file says `status: approved`, set by a person.
+
+**Related:** [lesson: write a story](../02-onboarding/04-write-a-story-and-gherkin.md), [writing stories and Gherkin](../04-best-practices/writing-stories-and-gherkin.md).

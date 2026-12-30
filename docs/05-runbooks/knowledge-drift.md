@@ -86,3 +86,5 @@ npm run knowledge:drift
 ## Done when
 
 - No drift, and the change to the evidence was reviewed by a person.
+
+**Related:** [stage: explore and map](../03-stages/01-explore-and-map.md), [porting: explore and map](../07-porting/04-explore-and-map.md).

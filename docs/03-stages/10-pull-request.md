@@ -37,6 +37,8 @@ See [decision 0011](../decisions/0011-qe-approves-a-bot-authors.md) and [reviewi
 
 3. The QE checks: verdict, warnings, pending criteria, the fault table, and that all CI jobs are green.
 
+In the pipeline, the `automate` skill records the end time, repair rounds and review findings in `.automan/runs/US-NNN.steps.json`; `npm run automate` adds cost and duration in `.automan/runs/US-NNN.run.json`. Neither has happened yet.
+
 ## Check
 
 The pull request shows the evidence and the CI results. Nobody has merged it without reading them.
@@ -51,3 +53,5 @@ The pull request shows the evidence and the CI results. Nobody has merged it wit
 ## Done when
 
 - A person has merged it or sent it back.
+
+**Related:** [lesson: review a pull request](../02-onboarding/09-review-and-approve-a-pull-request.md), [reviewing a pull request](../04-best-practices/reviewing-a-pull-request.md), [runbook: blocked workflow](../05-runbooks/workflow-blocked-by-github.md).

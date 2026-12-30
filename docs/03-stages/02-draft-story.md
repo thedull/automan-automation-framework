@@ -59,3 +59,5 @@ In the table that `trace` prints, every criterion shows at least 1 under Scenari
 ## Done when
 
 - Every criterion has a scenario, open questions are written down, and the QE has been asked to approve.
+
+**Related:** [lesson: write a story](../02-onboarding/04-write-a-story-and-gherkin.md), [writing stories and Gherkin](../04-best-practices/writing-stories-and-gherkin.md).

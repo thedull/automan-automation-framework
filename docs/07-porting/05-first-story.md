@@ -23,7 +23,7 @@ One finished story shows whether the shell works for this application.
 
 1. Draft the story with the [`draft-story` skill](../../.claude/skills/draft-story/SKILL.md), or copy `tools/templates/story.md` and `story.feature` to `stories/scratch-shop/US-001-short-name.md` and `.feature`.
 2. Ask a person to set `status: approved`. An agent never does this.
-3. Write the tests in `tests/scratch-shop/`. Import `test` and `expect` from the app's fixtures. Put locators in page objects. Tag each test `@US-001-ACn`. The [`automate` skill](../../.claude/skills/automate/SKILL.md) does this work.
+3. Write the tests in `tests/scratch-shop/`. Import `test` and `expect` from the app's fixtures. Put locators in page objects. Tag each test `@US-001-ACn`. The [`automate` skill](../../.claude/skills/automate/SKILL.md) is written to do this work, but it has not been run on a story yet.
 4. Add at least one fault in `src/apps/scratch-shop/faults.ts` for each criterion.
 5. Check that every criterion has a scenario and a test.
 

@@ -61,7 +61,7 @@ In one private file outside the repository, which you create yourself. Never int
 
 ### Can a report leak a password?
 
-It can. Passwords are typed with a helper that keeps them out of the report's step list, and CI scans the files before uploading them. Traces and failure snapshots can still hold typed values, so do not share files from signed-in runs without a scan.
+It can. Passwords are typed with a helper that keeps them out of the report's step list, and CI scans the files before uploading them. Traces and failure snapshots can still hold typed values, and the scan does not search for user names, so check files from signed-in runs before you share them.
 
 ### Why Gherkin, if it does not run?
 

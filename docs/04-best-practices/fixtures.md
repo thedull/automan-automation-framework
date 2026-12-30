@@ -76,3 +76,5 @@ test.beforeEach(async ({ page }) => {
 ```
 
 Why bad: importing Playwright's `test` directly skips the shell's fixtures, so nothing blocks other hosts.
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [lesson: read a test](../02-onboarding/02-read-a-test.md).

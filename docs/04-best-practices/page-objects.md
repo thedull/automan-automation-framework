@@ -64,3 +64,5 @@ export class CartPage {
 ```
 
 Why bad: a test that wants to check a refused checkout cannot reuse an action that always expects success.
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [lesson: read a page object](../02-onboarding/03-read-a-page-object.md), [lesson: change a page object](../02-onboarding/10-change-a-page-object-yourself.md).

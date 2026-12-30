@@ -121,7 +121,7 @@ npm run typecheck
 | Symptom | Cause | Fix |
 |---|---|---|
 | `new-app: "Bad" is not a valid name: ...` | Capital letters or other characters | Use lowercase letters, digits and hyphens |
-| `new-app: the name "home" already appears in src/core/config/env.ts, so shell:check would fail. ...` | The name is a word the shell already uses | Choose a more specific name |
+| `new-app: the name "home" already appears in src/core/config/env.ts, so shell:check would fail. ...` | The shell text already contains that name. `new-app` refuses it even inside a longer word; `npm run shell:check` itself matches whole names only | Choose a more specific name |
 | `new-app: src/apps/scratch-shop already exists` | A pack with this name exists | Use another name. The tool never overwrites |
 | `BASE_URL host "other.example.org" is not in allowedHosts of app "scratch-shop". Add it to the app profile first.` | The `BASE_URL` variable points elsewhere | Unset it, or add the host to `allowedHosts` |
 | The page does not load, or parts are missing | A redirect or an asset uses a host that is not allowed | Add the host to `allowedHosts`. The test report attaches `blocked-hosts` |

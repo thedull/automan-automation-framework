@@ -170,3 +170,5 @@ Run FAULT=sign-in-error-wrong-text npm run test:public. Turn one failure into a 
 ```
 
 Next: [Read a test](02-read-a-test.md).
+
+**Related:** [setup: first green test](../01-setup/04-first-green-test.md), [troubleshooting](../01-setup/05-troubleshooting.md).

@@ -1,6 +1,6 @@
 # When to run what: know which tests run at each moment
 
-> **Status:** `Planned` (today only one CI workflow exists, see [CI today](ci-today.md))
+> **Status:** `Planned` for the schedule below. The parts listed under "What exists today" are `Working`; only one CI workflow exists, see [CI today](ci-today.md).
 > **Audience:** Everyone
 
 ```mermaid
@@ -41,7 +41,7 @@ flowchart LR
 - `npm run check` runs types, lint, the shell border check and the knowledge check. You run it by hand. Nothing runs it automatically before a push (Planned).
 - CI runs three jobs on pushes to `main`, on pull requests and on manual start: static checks, tests, and quality gates.
 - One group of tests has the `@smoke` tag.
-- CI runs drift, locator check, healer proof, fault check, traceability and the handbook check. The stability and protected-assertion gates run only in `npm run gates`, by hand.
+- The CI quality gates job runs `npm run gates` (all eight gates, including Stability and Protected assertions), then drift, the healer proof and the handbook check.
 - The configuration adds Firefox and WebKit when `ALL_BROWSERS=1`. No scheduled run uses it yet.
 - Nightly or scheduled runs, splitting across machines, and production smoke are Planned.
 

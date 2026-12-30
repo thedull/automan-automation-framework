@@ -27,7 +27,7 @@ Interface changes break locators. **Self-healing** means repairing a test automa
 
 - [`heal.ts`](../../tools/heal.ts) checks every recorded locator, proposes repairs, and writes them only with `--apply`.
 - [`heal-engine.ts`](../../tools/lib/heal-engine.ts) accepts a score of at least 0.6 with a lead of at least 0.15, else tries elimination, else refuses.
-- `npm run test:heal` changes a live page and plants bugs. Measured on the sign-in page: 8 of 9 interface changes repaired (89%), 0 repairs to a wrong element, 0 of 8 bugs "repaired" away. This is a very small sample.
+- `npm run test:heal` changes a live page and plants bugs. Measured on the sign-in page: 8 of 9 interface changes repaired (89%), 0 repairs to a wrong element, 0 of 8 bugs "repaired" away. This covers 4 locators, a very small sample.
 - Classification (step 2) is done by a person or agent, not by the tool. Step 6 (three heals) is not automated.
 
 See the [runbook](../05-runbooks/locator-broken-healing.md).

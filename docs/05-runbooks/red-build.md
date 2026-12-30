@@ -74,3 +74,5 @@ The command that failed now passes, or a bug report exists.
 ## Done when
 
 - The build is green for a true reason, or the red result has an owner.
+
+**Related:** [stage: gates](../03-stages/07-gates.md), [lesson: when something breaks](../02-onboarding/07-when-something-breaks.md).

@@ -1,6 +1,6 @@
 # 0002: Shell and app pack, joined by an app profile
 
-**Status:** Accepted. Partly built.
+**Status:** Accepted. Built; not yet proven on a second application.
 
 ## Context
 
@@ -25,7 +25,7 @@ The **shell** is the reusable part. An **app pack** is everything made for one a
 
 ## Consequences
 
-- Built: `npm run shell:check` fails if shell files name an app, and lint stops `src/core` importing from app packs.
+- Built: `npm run shell:check` fails if shell files name an app (whole names only), and lint stops `src/core` importing from app packs.
 - Built: the Sauce Demo pack has a profile, fixtures, one page object and first tests. It also has knowledge files and one provisional story, US-001. `specs` is still empty.
 - Built: `npm run new-app` creates an app pack from [templates](../../tools/templates/). Planned: automating stories on a second application.
 - Fixed: the CI workflow no longer names variables of the practice app. It reads one secret, see [0016](0016-one-secret-for-ci-credentials.md).

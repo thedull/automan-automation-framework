@@ -64,3 +64,5 @@ All three jobs start by themselves.
 ## Done when
 
 - The workflow runs, and no step receives more secrets than it needs.
+
+**Related:** [CI today](../06-pipelines/ci-today.md), [stage: pull request](../03-stages/10-pull-request.md), [setup: credentials](../01-setup/03-credentials.md).

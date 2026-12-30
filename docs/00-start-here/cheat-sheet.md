@@ -21,7 +21,7 @@ flowchart LR
 | `npm run check` | Type check, lint, shell check and knowledge check |
 | `npm run typecheck` | Type check only |
 | `npm run lint` | Lint only |
-| `npm run shell:check` | Fail if the shell names an application |
+| `npm run shell:check` | Fail if the shell names an application (whole names only) |
 | `npm run knowledge:check` | Check the knowledge files against the recorded evidence |
 | `npm run explore` | Record the app's pages again (changes files under `knowledge/`) |
 | `npm run knowledge:drift` | Compare the live app with the recorded evidence |
@@ -42,8 +42,9 @@ flowchart LR
 | `npm run heal:record` | Record locator fingerprints again (only while locators work) |
 | `npm run test:heal` | Test the healer itself |
 | `npm run automate -- US-001 --dry-run` | Check that a story may be automated (the full run is `Planned`) |
-| `npm run new-app -- <name>` | Create a new app pack (not tried here) |
-| `npm run docs:check` | Check handbook links and diagrams |
+| `npm run new-app -- <name>` | Create a new app pack (tried with a throwaway pack) |
+| `npm run diagrams` | Redraw `docs/generated/` from the knowledge files |
+| `npm run docs:check` | Check handbook links and diagrams, and that the generated files are current |
 
 ## Useful options
 
@@ -65,11 +66,11 @@ flowchart LR
 | `playwright-report/` | HTML report of the last local run |
 | `test-results/` | Files for failed tests, such as `error-context.md` and screenshots |
 | `playwright/.auth/` | Saved sign-in sessions (secret, ignored by git) |
-| `.automan/` | Gate results: `evidence.md`, `trace.md`, `faults.md`, `heal-report.md` |
+| `.automan/` | Gate results: `evidence.md`, `trace.md`, `faults.md`, `heal-report.md`, `heal-proof.md`; all app packs share this folder |
 | GitHub, Actions tab | CI runs; the `playwright-report` artifact is kept 14 days |
 
 **Careful:** reports and failure files from signed-in runs can contain typed values. Read [this risk](../04-best-practices/sign-in.md#known-risk-the-password-can-reach-the-report) before you share them.
 
 ## Not finished
 
-The full story-to-pull-request run (`npm run automate` without `--dry-run`) has not completed a story. A blind review tool and a cost command do not exist.
+The full story-to-pull-request run (`npm run automate` without `--dry-run`) has not completed a story. A blind review tool and a cost command do not exist. See [known issues](../lessons/known-issues.md).

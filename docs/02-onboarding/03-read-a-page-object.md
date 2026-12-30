@@ -138,3 +138,5 @@ Explain each locator in login.page.ts in words a manual tester understands, and 
 ```
 
 Next: [Write a story and Gherkin](04-write-a-story-and-gherkin.md).
+
+**Related:** [stage: page objects and tests](../03-stages/05-page-objects-and-tests.md), [page objects](../04-best-practices/page-objects.md), [locators](../04-best-practices/locators.md).

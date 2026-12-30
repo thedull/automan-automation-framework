@@ -60,3 +60,5 @@ The same table is written to `.automan/faults.md`.
 ## Done when
 
 - Every test is proven able to fail, and no test is left unchecked without a stated reason.
+
+**Related:** [lesson: prove a test can fail](../02-onboarding/06-prove-a-test-can-fail.md), [runbook: fault-check survivor](../05-runbooks/fault-check-survivor.md).

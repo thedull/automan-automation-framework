@@ -131,3 +131,5 @@ For US-001, propose three more realistic defects that our tests should catch. Do
 ```
 
 More: [fault-check survivor runbook](../05-runbooks/fault-check-survivor.md). Next: [When something breaks](07-when-something-breaks.md).
+
+**Related:** [stage: faults](../03-stages/06-faults.md), [runbook: fault-check survivor](../05-runbooks/fault-check-survivor.md).

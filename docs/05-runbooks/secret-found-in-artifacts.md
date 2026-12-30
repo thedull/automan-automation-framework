@@ -59,8 +59,10 @@ The scan passes and says how many files it checked.
 | `no password variables are set, so nothing can have leaked` | Nothing was checked | Run it where the credentials are loaded |
 | The hit is in a `.zip` file | A trace | Check that the typing happens with tracing off, or do not keep that trace |
 
-The scan checks passwords only, as plain text or Base64, in `playwright-report/`, `test-results/` and `blob-report/`. It does not look at user names, session files or CI logs.
+The scan checks passwords only, as plain text or Base64, in `playwright-report/`, `test-results/` and `blob-report/`. It does not look at user names, session files or CI logs. When no password variable is set, it reports passed ([known issues](../lessons/known-issues.md)).
 
 ## Done when
 
 - The scan passes, and any exposed password has been changed.
+
+**Related:** [stage: gates](../03-stages/07-gates.md), [sign-in](../04-best-practices/sign-in.md).

@@ -20,12 +20,12 @@ Generated tests can look right and check nothing. A **gate** is an automatic che
 |---|---|---|---|
 | Static checks | Types, lint, shell border, knowledge files | Built | Yes |
 | Tests | Every test passes | Built | Yes |
-| Stability | 10 passes in a row, with no retries | Built | No |
+| Stability | 10 passes in a row, with no retries | Built | Yes |
 | Traceability | Every criterion maps to a test and back | Built | Yes |
-| Fault check | Each test fails when its behaviour is broken ([0017](0017-fault-injection-as-a-gate.md)) | Built | Yes, public tests only |
-| Protected assertions | A removed assertion or a switched-off test fails | Built | No |
+| Fault check | Each test fails when its behaviour is broken ([0017](0017-fault-injection-as-a-gate.md)) | Built | Yes; signed-in tests only when `TEST_ENV` is complete |
+| Protected assertions | A removed assertion or a switched-off test fails | Built | Yes; compares something only on pull requests |
 | Locators | Every recorded locator finds its element | Built | Yes |
-| No secrets in artifacts | Reports hold no password value | Built | Yes, in the end-to-end job |
+| No secrets in artifacts | Reports hold no password value | Built | Yes, in the end-to-end and quality gates jobs |
 | Blind review | A fresh AI reviewer sees only the story and the change | Planned | No |
 
 [`npm run gates`](../../tools/gates.ts) runs the built gates and writes the evidence report.
