@@ -26,7 +26,8 @@ flowchart LR
 | `npm run explore` | Record the app's pages again (changes files under `knowledge/`) |
 | `npm run knowledge:drift` | Compare the live app with the recorded evidence |
 | `npm run test:public` | Tests that need no sign-in and no credentials |
-| `npm test` | All projects, including sign-in (needs [credentials](../01-setup/03-credentials.md)) |
+| `npm test` | All projects, including sign-in: 34 tests (needs [credentials](../01-setup/03-credentials.md)) |
+| `npx playwright test --project=setup` | Sign in again; the practice session lasts 10 minutes |
 | `npm run report` | Open the last HTML report |
 
 ## Gates, evidence and repair

@@ -51,9 +51,9 @@ A test that passes and fails with no change. Running again hides the problem. Se
 
 No. `npm run heal` proposes a change. `npm run heal -- --apply` writes it into a page object. A person reviews it. Checks and stories are not changed.
 
-### Why are there no tests for the catalogue or checkout?
+### Are the catalogue and checkout tested?
 
-Signed-in pages have not been explored or automated yet. They are `Planned`.
+Yes. The catalogue, cart and checkout are automated (stories US-002 to US-004) and need the credentials file. Sign-out (US-005) is not automated yet: it is held for the first run of the agent pipeline, after a person approves the story. The lessons themselves use only the sign-in page, so no password is needed.
 
 ### Where do passwords go?
 

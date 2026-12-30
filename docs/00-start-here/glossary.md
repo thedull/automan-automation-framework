@@ -71,6 +71,8 @@ flowchart LR
 | Traceability | The links between criteria, scenarios and tests. |
 | Evidence report | `.automan/evidence.md`: the gate results in one page for the reviewer. |
 | Fingerprint | What was recorded about an element while its locator worked; used for healing. |
+| Baseline (healing) | The list of all elements that were on a page when its locators worked. None of them can be proposed as a repair for another element. |
+| State fixture | A fixture that brings the application to a starting point, such as a cart with one product. |
 | `fillSecret` | A helper that types a password without the value showing in the report step list. |
 | Skill | A written procedure that an AI agent follows. |
 | Self-healing | Proposing a fix when a locator no longer matches, as a change a person reviews. |

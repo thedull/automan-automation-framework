@@ -15,13 +15,13 @@ flowchart LR
 
 Default idea: "A shopper can close the sign-in error message." The close button exists on the page and no test checks it today. The assessor may choose another behaviour of the sign-in page. Do not use signed-in pages.
 
-1. Draft a new story with its own number, its criteria and a `.feature` file. See [stage 4](../02-onboarding/04-write-a-story-and-gherkin.md).
+1. Draft a new story with its own number (US-001 to US-005 are taken; the example below uses US-006), its criteria and a `.feature` file. See [stage 4](../02-onboarding/04-write-a-story-and-gherkin.md).
 2. Present it. The assessor questions it. The learner sets `status: approved` themselves.
 3. Work on a new branch. Automate it, with the agent or by hand. The change needs: page object entries, tests with tags, and at least one fault for each criterion.
 4. Run the gates.
 
    ```bash
-   npm run gates -- --story US-002
+   npm run gates -- --story US-006
    ```
 
 5. Open a pull request with the evidence report and a list of what was not verified.

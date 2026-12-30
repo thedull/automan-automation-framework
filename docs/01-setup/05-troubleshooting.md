@@ -67,6 +67,7 @@ Run the failing command again. It passes.
 | The same for another user type, naming only `SAUCE_PASSWORD` | Those user types get their name from the app profile, so only the password is missing | [Credentials](03-credentials.md) |
 | `Incomplete credentials for "name"` (from code) | A value is empty, or the profile has no user name for that user | Check names and lengths as in [Credentials](03-credentials.md) |
 | Credentials are in your home file but still "missing" or wrong | A `.env` in the repository folder, or a variable in your terminal, wins | Remove that `.env`, or `unset` the variable |
+| Signed-in tools land on the sign-in page after some minutes | The saved session expired (10 minutes for the practice app) | [Session runbook](../05-runbooks/expired-or-missing-session.md) |
 | `expect(page).toHaveURL(expected) failed` in `auth.setup.ts` | Sign-in was refused (wrong value, for example a trailing space) or the app is slow | Check the file; open the report. Do not share it |
 
 ### Checks (lint and shell check)

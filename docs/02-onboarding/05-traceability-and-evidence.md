@@ -34,12 +34,12 @@ This is your coverage report and your sign-off record. It is where you find what
    **Expected:** a table with one row per criterion, then:
 
    ```text
-   1 story(ies), 7 criteria, 2 pending, 0 gap(s).
+   5 story(ies), 30 criteria, 3 pending, 0 gap(s).
    ```
 
    `covered` means a test carries the tag. `pending` means no test yet, with the reason. A **gap** is a problem. `covered` does not say the test is strong; [stage 6](06-prove-a-test-can-fail.md) does.
 
-2. Run all gates. It takes under a minute for this small suite.
+2. Run all gates. Without a saved session it takes under a minute. With one, it runs the whole suite and takes several minutes.
 
    ```bash
    npm run gates -- --story US-001
@@ -53,7 +53,7 @@ This is your coverage report and your sign-off record. It is where you find what
    - Tests ... passed (1s)
    - Stability ... passed (7s)
    - Traceability ... passed (1s)
-   - Fault check ... passed (26s)
+   - Fault check ... passed (25s)
    - Protected assertions ... passed
    - Locators ... passed (1s)
    - No secrets in artifacts ... passed (0s)
@@ -105,7 +105,7 @@ The eight gates are explained in [run the gates](../03-stages/07-gates.md).
 
 <details><summary>Solution</summary>
 
-AC6 (a valid account opens the catalogue) and AC7 (a locked-out account is refused). Both are pending, because they need the credentials file and have not been explored.
+The three criteria of US-005 (sign-out) are pending: they are held for the first pipeline run. Also, without the credentials file, the signed-in tests of US-001 to US-004 do not run. The traceability table still calls them `covered`; the warning under the verdict tells you they did not run.
 </details>
 
 2. Add a criterion with no scenario. In the story file, add the line `- **AC8**: The error message can be closed.` under AC7. Run the trace check. Undo.
@@ -116,7 +116,7 @@ AC6 (a valid account opens the catalogue) and AC7 (a locked-out account is refus
 npm run trace
 ```
 
-**Expected:** a row ending `NO SCENARIO`, then `8 criteria, 2 pending, 1 gap(s).` and `gap: @US-001-AC8 has no Gherkin scenario`. Undo:
+**Expected:** a row ending `NO SCENARIO`, then `5 story(ies), 31 criteria, 3 pending, 1 gap(s).` and `gap: @US-001-AC8 has no Gherkin scenario`. Undo:
 
 ```bash
 git restore stories/saucedemo/US-001-sign-in.md

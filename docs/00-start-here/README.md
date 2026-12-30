@@ -1,6 +1,6 @@
 # Map of the system: what exists, who does what, what to read
 
-> **Status:** `Working` for the checks, the public tests, the tools and the gates. The agent pipeline from story to pull request is `Planned`: it has not been run on a story. See the status table below.
+> **Status:** `Working` for the checks, the tests (public and signed-in), the tools and the gates. The agent pipeline from story to pull request is `Planned`: it has not been run on a story. See the status table below.
 > **Audience:** Everyone
 > **Time:** about 5 minutes
 
@@ -72,16 +72,18 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 |---|---|---|
 | Static checks (`npm run check`) | Working | |
 | Public tests (no sign-in) | Working | 5 tests for story US-001 and 1 seed test |
+| Signed-in tests | Working | 22 tests for US-001 to US-004 and 1 seed test; 5 sign-ins run first. They need credentials |
 | HTML report (`npm run report`) | Working | |
 | Machine check (`npm run doctor`) | Working | |
 | Host guard and fault injection | Working | The guard runs in every test; a fault is on only when `FAULT` is set |
 | Traceability, fault check, gates and evidence report | Working | Without a saved session they cover public tests only |
-| Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | The proof covers 4 locators on one page |
-| Explorer, knowledge files, drift check, `npm run diagrams` | Working | Sign-in page only; signed-in pages not explored |
+| Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | 30 locators; the proof repairs 83% of locatable changes with 0 wrong repairs |
+| Explorer, knowledge files, drift check, `npm run diagrams` | Working | 22 states; 7 pages in the application tree; rules BR-001 to BR-016, three assumed |
 | Handbook check (`npm run docs:check`) | Working | |
-| Story US-001 and its `.feature` file | Working | Status `provisional`; AC6 and AC7 are pending |
-| Sign-in setup, `signedInAs` fixture, signed-in seed test | Built, not verified | Needs credentials |
-| Signed-in pages (catalogue, cart, checkout) | Planned | Not explored or automated |
+| Stories US-001 to US-005 and their `.feature` files | Working | All `provisional`. 30 criteria; the 3 of US-005 are pending, held for the first pipeline run |
+| Sign-in setup, saved sessions, seed test | Working | The practice session lasts 10 minutes; tools sign in again after 8 |
+| `signedInAs` fixture | Built, not verified | No test uses it |
+| Signed-in pages (catalogue, cart, checkout) | Working | Explored and automated. Sign-out is explored, not automated |
 | CI workflow (`.github/workflows/ci.yml`) | Working | Three jobs; see the [run report](overnight-report.md). A run of the current quality gates steps was not observed by this page |
 | Story-to-pull-request pipeline (`npm run automate`, `automate` skill) | Planned | Both exist; only the dry run was tried, no story has been run |
 | Blind review gate, cost report command | Planned | |

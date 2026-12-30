@@ -35,6 +35,7 @@ Reports and traces can be read by others.
 
 2. If a report was shared or uploaded earlier, delete it there and have the owner change the password.
 3. Find the source. Usual causes: `locator.fill` with a secret (the value appears in the step title `Fill "..."`), a value printed to the log, or a page that shows it (a failed test saves a page snapshot). **Traces** also record the arguments of calls, including those of `fillSecret`, so keep tracing off where secrets are typed.
+   For the practice app there is one more cause: the sign-in page itself prints the shared password, so any failed test on that page triggers the scan. That is correct behaviour, and the failure files are deleted with it ([known issues](../lessons/known-issues.md)).
 4. Use [`fillSecret`](../../src/core/pages/secret-input.ts) for secret fields.
 5. Run the tests, then scan again. The scan needs the reports to exist.
 

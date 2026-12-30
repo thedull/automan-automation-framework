@@ -2,7 +2,7 @@
 
 **No credentials yet? Skip to [04-first-green-test](04-first-green-test.md); public tests need none.**
 
-> **Status:** `Working` (the file loading is in `src/core/config/env.ts`; signing in with it was not run while writing)
+> **Status:** `Working` (the file loading is in `src/core/config/env.ts`; signing in with the practice credentials has been run)
 > **Audience:** QE and Developer
 > **Time:** about 10 minutes
 

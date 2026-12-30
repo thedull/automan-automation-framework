@@ -53,12 +53,16 @@ async function loadRegistry(profile: AppProfile): Promise<PageObjectEntry[]> {
   return ((await import(file)) as { pageObjects: PageObjectEntry[] }).pageObjects;
 }
 
+/** States that could not be opened in this run, so their locators were not checked. */
+const skippedStates = new Set<string>();
+
 async function withState<T>(browser: Browser, profile: AppProfile, plan: Map<string, StatePlan>, state: string, run: (page: Page) => Promise<T>): Promise<T | undefined> {
   let open;
   try {
     open = await openState(browser, profile, plan, state);
   } catch (error) {
     if (error instanceof NoSessionError) {
+      skippedStates.add(state);
       console.warn(`  skipped state ${state}: ${error.message}`);
       return undefined;
     }
@@ -391,8 +395,13 @@ try {
       const apply = process.argv.includes('--apply');
       const applied = apply ? applyRepairs(findings) : 0;
       writeFileSync(path.join(outDir, 'heal-report.md'), report(findings, apply));
+      const unchecked = recorded.filter((r) => skippedStates.has(r.state)).length;
       if (findings.length === 0) {
-        console.log(`All ${recorded.length} locator(s) still find their element.`);
+        console.log(
+          unchecked === 0
+            ? `All ${recorded.length} locator(s) still find their element.`
+            : `${recorded.length - unchecked} of ${recorded.length} locator(s) still find their element. ${unchecked} locator(s) NOT checked: no saved session.`,
+        );
       } else {
         console.log(report(findings, apply));
         if (apply) console.log(`Applied ${applied} repair(s). Run the gates, then open a pull request with .automan/heal-report.md.`);

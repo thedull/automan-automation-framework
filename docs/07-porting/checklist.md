@@ -20,6 +20,7 @@
 
 - [ ] `sign-in.page.ts` has real locators; `auth.setup.ts` proves a signed-in state
 - [ ] Session saved
+- [ ] How long does a session last? `sessionMaxAgeMinutes` set if it can expire within a working day
 - [ ] `npm run explore` twice, no change the second time
 - [ ] App tree and ontology have no placeholders; `npm run knowledge:check` passes
 

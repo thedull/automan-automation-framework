@@ -3,6 +3,29 @@
 > **Status:** `Working` for everything listed under "What works". Written at the end of the first unattended run.
 > **Audience:** Engineering lead
 
+## Update, 30 December
+
+The text below this section is the record of the first night and is left as it was written. Since then, on the same day:
+
+| Done | Detail |
+|---|---|
+| Signed-in work | 22 states explored; application tree with 7 pages including sign-in; ontology rules BR-001 to BR-016, three marked assumed |
+| Stories | US-001 to US-005 exist, all `provisional`. US-001 to US-004 are automated: 34 tests including sign-in set-up and seeds. 30 acceptance criteria, 3 pending (US-005) |
+| Gates and fault check | All 8 gates pass; 27 of 27 tests proven able to fail; stability is 10 repeats |
+| Self-healing | Failed its own proof at 30 locators, then fixed: 55 of 66 (83%) repaired, 15 refused as nothing to locate by, 0 wrong, 0 of 60 bugs hidden. See [decision 0009](../decisions/0009-self-healing-in-the-open.md) |
+| Expiring sessions | The session lasts 10 minutes. New profile field `sessionMaxAgeMinutes`; tools sign in again |
+
+Still open:
+
+- US-005 through the `automate` pipeline. It is held on purpose for the first run, and needs a person to approve the story.
+- Rehearsal on a second application.
+- OpenRouter and AWS trials.
+- Magentic-UI two-model delegation.
+- Measured time and cost per story.
+- The [compliance decision on data](../decisions/0012-data-boundary.md).
+
+## The first night
+
 ```mermaid
 flowchart LR
   subgraph Done["Done and verified"]

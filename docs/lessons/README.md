@@ -25,12 +25,17 @@ flowchart LR
 | 5 | Tools that open their own browser ignored the app's test-id attribute, so `getByTestId` silently found nothing. | general | `openState` in `tools/lib/states.ts` sets it from the profile |
 | 6 | The lint tooling does not support TypeScript 7 yet. | general | TypeScript pinned to 6.0; decision 0014 |
 | 7 | Playwright's blob reporter empties its folder on every run, so two test steps in CI lost the first step's results. | general | CI runs the tests in one command |
-| 8 | When both the test id and the label of an element change, similarity alone cannot recognise it. | general | Repair "by elimination" in `tools/lib/heal-engine.ts`, marked low confidence for review |
+| 8 | When both the test id and the label of an element change, similarity alone cannot recognise it. | general | Repair "by elimination" in `tools/lib/heal-engine.ts`, marked low confidence for review (tightened by lesson 14) |
 | 9 | Handbook pages written while the code was still moving became wrong within the hour. | general | `npm run docs:check` for links and diagrams; diagrams of the app generated from data by `npm run diagrams`; a refresh pass at the end of each phase |
 | 10 | A research prototype (Magentic-UI) broke against a newer release of one of its dependencies. | general | Pin by release date, recorded in `local-vision-agents-trial.md`. Stays prose until the trial is scripted. |
 | 11 | An agent's first design read every repository secret in CI to stay app-neutral. Portability must not weaken security. | general | Decision 0016 |
 | 12 | The practice app's session is a plain cookie holding the user name. | app-only | Used as the fault `shop-open-to-signed-out-visitors` |
 | 13 | The practice app calls a font host and an error-reporting host. Blocking both changed nothing visible. | app-only | Left blocked by the host allow-list |
+| 14 | A healer proof that passed on 4 locators of one simple page did not hold on richer pages: at 30 locators it repaired 49%, made 34 wrong repairs and "repaired" 20 of 60 real bugs away (noted during development; that report is not kept). A similar neighbour is not the lost element. | general | Shell: per-state baselines in `fingerprints.json` (`tools/lib/fingerprint.ts`), content repair and stricter elimination (`tools/lib/heal-engine.ts`), proof reports unlocatable cases separately (`tools/heal.ts`). Amendment to decision 0009 |
+| 15 | Saved sessions expire. The practice app's session lasts 10 minutes, so tools that reuse it failed later in the day. | general | Shell: optional `sessionMaxAgeMinutes` in `src/core/app-profile.ts`; `tools/lib/states.ts` signs in again when the file is older. The value (8) is app-only |
+| 16 | Client-side navigation fires no load event: 3 of the 22 states were first captured halfway through a page change. | general | Shell: `settle` in `tools/lib/states.ts` waits until two reads of the address and accessibility tree agree |
+| 17 | The practice app prints its shared password on the sign-in page, so a failed test there puts it in Playwright's error file and the artifact scan deletes the evidence. | app-only | Nothing changed: the scan is behaving correctly. Recorded in [known issues](known-issues.md) |
+| 18 | Playwright's page snapshot on failure includes password field values. | general | App pack only so far: `LoginPage.signIn` empties the field after the click. Stays partly prose: not yet in the shell |
 
 ## Other notes
 

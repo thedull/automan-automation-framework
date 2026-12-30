@@ -32,4 +32,4 @@ flowchart LR
 
 Lint rules are in `eslint.config.mjs` and run with `npm run check`. Where a page names a rule, lint stops the mistake. Where it says "review only", a person or agent must look.
 
-`Good` examples follow these rules. `Bad` examples break them on purpose. Names such as `CartPage` are illustrations and do not exist in the repository.
+`Good` examples follow these rules. `Bad` examples break them on purpose. Some examples are illustrations; where an example names a file, that file exists.

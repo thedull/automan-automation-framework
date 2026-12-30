@@ -3,7 +3,7 @@
 > **Status:** `Planned`. The [`automate` skill](../../.claude/skills/automate/SKILL.md) and `npm run automate` exist, but no story has been completed with them.
 > **Audience:** QE
 > **Time:** about 30 minutes to study (estimate)
-> **Needs the credentials file:** No for stories about the sign-in page. Yes for signed-in pages, which are not explored yet; until then, stay on the sign-in page.
+> **Needs the credentials file:** No for stories about the sign-in page. Yes for signed-in pages.
 
 ```mermaid
 sequenceDiagram
@@ -40,6 +40,8 @@ The agent can produce tests quickly. Quickly produced tests can look right and c
 6. Open a pull request with the evidence. It never merges.
 
 The skill writes its run record to `.automan/runs/US-NNN.steps.json`. `npm run automate` writes cost and duration to `.automan/runs/US-NNN.run.json`. Neither file exists yet, because no story has been run.
+
+Story [US-005](../../stories/saucedemo/US-005-sign-out.md) (sign-out) is kept without tests so that the first pipeline run has a real story. It starts when a person approves it.
 
 ## What you can run today
 

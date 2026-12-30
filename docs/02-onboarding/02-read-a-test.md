@@ -79,6 +79,8 @@ test.describe('US-001 Sign in to the shop, signed out', { tag: '@smoke' }, () =>
 - `toBeVisible()`: the user can see it. `toContainText(...)`: it includes these words.
 - `toHaveURL(/\/$/)`: the address ends with `/`, so we are still on the first page. The text between `/` marks is a text pattern.
 
+Two more tests for this story, a valid account and a locked-out account, are in [`login.spec.ts`](../../tests/saucedemo/login.spec.ts). They type real credentials, so they run only with the credentials file, start signed out, and switch trace and screenshots off.
+
 The step names repeat the Given, When, Then lines of the [`.feature` file](../../stories/saucedemo/US-001-sign-in.feature). Compare them side by side.
 
 **The other checks you will see.** `toBeEditable()`: you can type in the field. `toBeEnabled()`: you can press the button. `username.fill(...)` types into a field. `signIn(...)` types both fields and clicks Login. `profile` holds facts about the application, such as the address of the catalogue page.

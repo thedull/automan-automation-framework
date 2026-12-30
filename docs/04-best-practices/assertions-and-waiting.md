@@ -40,6 +40,24 @@ test('refuses an empty sign-in form', async ({ loginPage, page }) => {
 });
 ```
 
+## Good: checking an order
+
+Sorting is a result that arrives after the action. Read the values first, work out the expected order, then assert with something that retries. From `tests/saucedemo/catalogue.spec.ts`:
+
+```ts
+const expected = (await shownPrices(inventoryPage)).sort(byAmount);
+
+await test.step('When I choose the order "Price (low to high)"', async () => {
+  await inventoryPage.sortBy('Price (low to high)');
+});
+
+await test.step('Then the products are ordered from the cheapest to the most expensive', async () => {
+  await expect.poll(() => inventoryPage.productPrices()).toEqual(expected);
+});
+```
+
+`expect.poll` repeats the reading until it matches or the time is up. For names, `await expect(inventoryPage.names).toHaveText(expected)` checks the whole list in order. `shownPrices` first asserts that there are at least two different prices, because a list of equal values is "sorted" in every order.
+
 ## Bad
 
 ```ts

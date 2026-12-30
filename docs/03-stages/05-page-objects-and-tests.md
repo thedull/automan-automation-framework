@@ -1,6 +1,6 @@
 # Write page objects and tests: turn the plan into code
 
-> **Status:** `Working` for the rules and the checks. `Planned` for generation by the `automate` skill: the existing page object and tests were not produced by a pipeline run.
+> **Status:** `Working` for the rules and the checks. `Planned` for generation by the `automate` skill: the existing page objects and tests were not produced by a pipeline run.
 > **Audience:** Agent | Developer
 > **Time:** not measured yet
 
@@ -26,7 +26,7 @@ One place to repair when the interface changes, and checks that stay visible, se
 
 ## Steps
 
-1. Add or extend the page object, as in [`login.page.ts`](../../src/apps/saucedemo/pages/login.page.ts). Use `fillSecret` for secret fields.
+1. Add or extend the page object, as in [`login.page.ts`](../../src/apps/saucedemo/pages/login.page.ts). Use `fillSecret` for secret fields. For a part that repeats, write a component, as in [`product-row.component.ts`](../../src/apps/saucedemo/components/product-row.component.ts).
 2. Register it in [`pages/index.ts`](../../src/apps/saucedemo/pages/index.ts) with the states where its elements exist, and expose it in the [fixtures](../../src/apps/saucedemo/fixtures/index.ts).
 3. Write tests, as in [`login.public.spec.ts`](../../tests/saucedemo/login.public.spec.ts): import from the app fixtures, tag each test `@US-NNN-ACn`, mirror Given, When, Then with `test.step`.
 4. Run the static checks.
@@ -43,7 +43,7 @@ One place to repair when the interface changes, and checks that stay visible, se
    npm run heal:record
    ```
 
-   **Expected:** `Recorded 4 locator fingerprint(s) into knowledge/saucedemo/fingerprints.json` today (message from the code; not run while writing).
+   **Expected:** `Recorded 30 locator fingerprint(s) into knowledge/saucedemo/fingerprints.json` today (message from the code; not run while writing).
 
 ## Check
 
@@ -51,7 +51,7 @@ One place to repair when the interface changes, and checks that stay visible, se
 npm run test:public
 ```
 
-**Expected:** `6 passed`
+**Expected:** `6 passed`. With credentials, `npm test` shows `34 passed`.
 
 ## If it fails
 

@@ -1,6 +1,6 @@
 # Explore and map: record what the application shows
 
-> **Status:** `Working` for the sign-in page and its four error states. Signed-in pages are `Planned`: they have not been explored, because no credentials file existed.
+> **Status:** `Working`. The practice app has 22 recorded states, on signed-out and signed-in pages.
 > **Audience:** Agent | QE
 > **Time:** not measured yet
 
@@ -34,7 +34,9 @@ Tests must be written from what the application really shows, not from guesses. 
    npm run explore
    ```
 
-   **Expected:** `Recorded 5 of 5 state(s) into knowledge/saucedemo/evidence` (the message comes from the code; not run while writing). A state that needs a missing session is listed as `skipped`.
+   **Expected:** `Recorded 22 of 22 state(s) into knowledge/saucedemo/evidence` (the message comes from the code; not run while writing). A state that needs a missing session is listed as `skipped`.
+
+   The explorer waits for the page to **settle** before it records: two reads of the address and the accessibility tree must agree. A page that changes in the browser fires no load event, and 3 of the 22 states were first captured halfway through a change. A saved session older than the profile's `sessionMaxAgeMinutes` is renewed first.
 
 3. Update [`app-tree.yaml`](../../knowledge/saucedemo/app-tree.yaml) and [`ontology.yaml`](../../knowledge/saucedemo/ontology.yaml). Mark a rule `assumed` if you did not see it.
 
@@ -44,7 +46,7 @@ Tests must be written from what the application really shows, not from guesses. 
    npm run knowledge:check
    ```
 
-   **Expected:** `Knowledge check for "saucedemo": 5 recorded state(s), test id coverage 100% (43/43).` then `Knowledge check passed.`
+   **Expected:** `Knowledge check for "saucedemo": 22 recorded state(s), test id coverage 100% (553/553).` then `Knowledge check passed.`
 
 5. Redraw the diagrams from the data. They are in [docs/generated](../generated/saucedemo/app-tree.md).
 
@@ -60,7 +62,7 @@ Tests must be written from what the application really shows, not from guesses. 
 npm run knowledge:drift
 ```
 
-**Expected:** `No drift: 5 state(s) match the committed evidence.`
+**Expected:** `No drift: 22 state(s) match the committed evidence.`
 
 ## If it fails
 

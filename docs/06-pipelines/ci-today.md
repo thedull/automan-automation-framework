@@ -33,7 +33,7 @@ Time limit 20 minutes.
 
 1. Set up Node, `npm ci`, install Chromium.
 2. [`ci-env.ts`](../../tools/ci-env.ts) reads the one secret `TEST_ENV`, see [decision 0016](../decisions/0016-one-secret-for-ci-credentials.md).
-3. If every variable is present, `npx playwright test` runs all projects in one command. Today that is the public tests, the sign-in setup and one signed-in seed test.
+3. If every variable is present, `npx playwright test` runs all projects in one command. Today that is 34 tests: 5 sign-ins, 6 public tests and 23 signed-in tests.
 4. If not, only the `public` project runs, with the warning `Signed-in tests will not run`. Pull requests from forks get no secrets.
 5. Merge the report.
 6. `npm run scan:artifacts` searches for password values. On a hit the folders are deleted and the job fails.

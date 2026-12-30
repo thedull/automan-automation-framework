@@ -1,6 +1,6 @@
 # Draft a story: turn an idea into testable criteria
 
-> **Status:** `Working` (templates, one story and the trace check exist). The one story, US-001, is still `provisional`.
+> **Status:** `Working` (templates, five stories and the trace check exist). All five stories are still `provisional`.
 > **Audience:** QE | Agent
 > **Time:** not measured yet
 
@@ -36,10 +36,10 @@ The story and its `.feature` file are the specification. Tests are written to ma
    npm run trace
    ```
 
-   **Expected** for the existing story:
+   **Expected** for the existing stories:
 
    ```text
-   1 story(ies), 7 criteria, 2 pending, 0 gap(s).
+   5 story(ies), 30 criteria, 3 pending, 0 gap(s).
    ```
 
    For a new story, `gap: @US-NNN-AC1 has no test` is expected at this stage.

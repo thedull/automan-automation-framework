@@ -1,6 +1,6 @@
 # Record the application and write its map
 
-> **Status:** `Working` for one public page. Signed-in states were not run while writing.
+> **Status:** `Working`. The steps here were run on one public page of a new pack; signed-in states were run on the practice app (22 states).
 > **Audience:** QE and Agent
 > **Time:** about 1 to 3 hours (estimate, not measured)
 
@@ -38,6 +38,8 @@ The map stops agents and people from inventing behavior, and shows when the appl
    ```
 
    **Expected:** `Recorded 1 of 1 state(s) into knowledge/scratch-shop/evidence`
+
+   The explorer waits until the page stops changing before it records. A page that never settles fails with `Page did not settle within 10000 ms`.
 
 3. Read the files in `knowledge/scratch-shop/evidence/`: the accessibility snapshot (`.aria.yml`) and the elements with test ids (`.elements.json`). Check that they hold no secret or personal data.
 

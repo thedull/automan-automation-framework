@@ -1,6 +1,6 @@
 # Run your first green test and read the report
 
-> **Status:** `Working` for the public tests. The sign-in part was not run with credentials while writing.
+> **Status:** `Working`
 > **Audience:** Everyone
 > **Time:** about 10 minutes
 
@@ -62,7 +62,7 @@ Prove that your machine works.
    npm test
    ```
 
-   **Expected:** 12 tests: 5 sign-ins (project `setup`), 6 public tests and 1 test that starts signed in (project `chromium`), ending in `12 passed`. (This count comes from `npx playwright test --list`; the signed-in run was not executed while writing.)
+   **Expected:** 34 tests: 5 sign-ins (project `setup`), 6 public tests and 23 signed-in tests (project `chromium`), ending in `34 passed`.
 
 ## Check
 
@@ -86,5 +86,5 @@ See [Troubleshooting](05-troubleshooting.md).
 ## Done when
 
 - `npm run test:public` shows `6 passed` and you opened the report.
-- With credentials, `npm test` shows `12 passed`.
+- With credentials, `npm test` shows `34 passed`.
 - Next: [the learning path](../02-onboarding/README.md).

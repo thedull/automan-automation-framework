@@ -42,7 +42,10 @@ export class LoginPage extends BasePage {
     await this.username.fill(username);
     await fillSecret(this.password, password);
     await this.loginButton.click();
+    await this.forgetPassword();
   }
+
+  // forgetPassword() empties the password field; see the file for its code.
 
   async submit(): Promise<void> {
     await this.loginButton.click();
@@ -55,6 +58,7 @@ export class LoginPage extends BasePage {
 - The four names at the top are the elements a test may use.
 - `signIn` and `submit` are **actions**, named for what a user does.
 - `fillSecret` types a password without the value appearing in the report's step list.
+- `forgetPassword` empties the password field after the click, so that a snapshot of a failed page does not hold it.
 - There is no `expect` here. Checks belong in tests. A rule enforces this.
 
 ## How locators are chosen
@@ -68,6 +72,8 @@ flowchart TD
 ```
 
 A **role** says what an element is (button, textbox). The **name** is what a screen reader reads. A **test id** is a hidden label added for testing; here it is the `data-test` attribute. The error message has no fixed user-facing name, because its text changes, so it uses the test id. Full rules: [locators](../04-best-practices/locators.md).
+
+A part that appears on several pages gets its own file, a **component**. For example, [`product-row.component.ts`](../../src/apps/saucedemo/components/product-row.component.ts) describes one product in the catalogue, the cart and the order overview. See [page objects](../04-best-practices/page-objects.md).
 
 ## Exercises
 

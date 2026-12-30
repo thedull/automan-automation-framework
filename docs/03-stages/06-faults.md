@@ -2,7 +2,7 @@
 
 > **Status:** `Working`
 > **Audience:** Agent | QE
-> **Time:** the check ran in about 25 seconds for 5 tests
+> **Time:** about three minutes for the 27 tests of the practice app
 
 ```mermaid
 flowchart LR
@@ -31,20 +31,25 @@ See [decision 0017](../decisions/0017-fault-injection-as-a-gate.md).
    npm run test:faults
    ```
 
-   **Expected:**
+   **Expected** with a saved session (shortened):
 
    ```text
-   Tests proven able to fail: 5 of 5.
+   Tests proven able to fail: 27 of 27.
 
    | Fault | Tests targeted | Tests that failed | Result |
    |---|---|---|---|
-   | sign-in-error-hidden | 4 | 4 | all failed, as they must |
-   | sign-in-error-wrong-text | 4 | 4 | all failed, as they must |
-   | shop-open-to-signed-out-visitors | 1 | 1 | all failed, as they must |
-   | sign-in-button-missing | 1 | 1 | all failed, as they must |
+   | sign-in-error-hidden | 8 | 8 | all failed, as they must |
+   | sort-choice-ignored | 3 | 3 | all failed, as they must |
+   | total-does-not-add-up | 1 | 1 | all failed, as they must |
+   | problem-user | 10 | 10 | all failed, as they must |
+   | error-user | 6 | 6 | all failed, as they must |
+   | visual-user | 5 | 5 | all failed, as they must |
+   ...
 
    Fault check passed.
    ```
+
+   The last three faults run the tests as one of the demo's deliberately broken users. Without a saved session the report says `Not checked: 22 signed-in test(s), no saved session.`
 
 ## Check
 

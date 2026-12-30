@@ -27,7 +27,7 @@ See [decision 0009](../decisions/0009-self-healing-in-the-open.md).
 ## Steps
 
 1. Read the failed row and decide the cause, using the diagram.
-2. For a broken locator, follow [locator broken](../05-runbooks/locator-broken-healing.md).
+2. For a broken locator, follow [locator broken](../05-runbooks/locator-broken-healing.md). `--apply` does not rewrite locators scoped to a component or written in a shared base class; edit those by hand.
 3. For other causes, follow [red build](../05-runbooks/red-build.md).
 4. Run the gates again.
 

@@ -1,6 +1,6 @@
 # Test isolation and data: every test works alone
 
-> **Status:** `Working` (data helpers and data reset are `Planned`)
+> **Status:** `Working` (state fixtures and a test data file exist; data reset on a server is `Planned`)
 > **Audience:** Developer, Agent, QE
 > **Time:** about 5 minutes
 
@@ -13,7 +13,7 @@ flowchart LR
 
 ## Rules
 
-1. Each test creates or selects its own starting state. (review only)
+1. Each test creates or selects its own starting state, for example with a [state fixture](fixtures.md) such as `cartWithOneProduct`. Put made-up data in one file, such as `src/apps/saucedemo/data/buyer.ts`. (review only)
 2. Never rely on the order of tests. (review only)
 3. No shared variables that one test writes and another reads. (review only)
 4. No `test.only` or `test.skip` left in. Lint: `playwright/no-focused-test`, `playwright/no-skipped-test`. CI also refuses `test.only` (`forbidOnly`).

@@ -62,6 +62,7 @@ Every application starts from the same files, so nobody copies another applicati
    | `testIdAttribute` | The attribute that `getByTestId` reads |
    | `defaultUser` | The user most tests run as. Must be a key of `users` |
    | `signedInPath` | A page only a signed-in user sees. Sign-in uses it to prove success |
+   | `sessionMaxAgeMinutes` | How long a saved session stays valid. Optional. Set it a little below the real lifetime; tools sign in again when the saved file is older |
    | `redactTestIds` | Elements whose text must not be stored in evidence (credentials, personal data) |
    | `users` | User types. Each has a `description`, `usernameEnv` or `username`, `passwordEnv`, and optionally `canSignIn: false` |
    | `faults` | Faulty user types, if the application ships them. Usually empty |

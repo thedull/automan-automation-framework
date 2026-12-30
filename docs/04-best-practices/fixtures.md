@@ -7,7 +7,7 @@
 ```mermaid
 flowchart LR
   PW["Playwright test: page, context"] --> Core["src/core/fixtures/base.ts: profile, hostGuard"]
-  Core --> AppF["src/apps/saucedemo/fixtures: loginPage"]
+  Core --> AppF["src/apps/saucedemo/fixtures: page objects and states"]
   AppF --> Spec["test file"]
   Cfg["playwright.config.ts"] -->|"sets profile"| Core
 ```
@@ -32,11 +32,39 @@ A short `beforeEach` that only opens the start page is fine, as in `login.public
   - `hostGuard`, an **auto fixture** (`auto: true`). It runs for every test without being asked, and blocks hosts not in `allowedHosts`.
   - `faultInjection`, an auto fixture. When `FAULT` names a defect from the app's `faults.ts`, it switches that defect on.
   - `signedInAs`, a fixture that opens a page already signed in as another user type, from the saved session: `const page = await signedInAs('problem')`. Built, not verified: it needs credentials.
-- `src/apps/saucedemo/fixtures/index.ts` extends that `test` with `loginPage`.
+- `src/apps/saucedemo/fixtures/index.ts` extends that `test` with one fixture per page object (`loginPage`, `inventoryPage`, `cartPage` and so on) and two **state fixtures**, `cartWithOneProduct` and `onCheckoutDetails`.
 - Specs import `test` and `expect` from the app's fixtures only. Lint: `no-restricted-imports`.
 - The shell never imports app packs. Lint: `no-restricted-imports` for `src/core`.
 
 Combining several fixture files with `mergeTests` is `Planned`; today each layer uses `extend`.
+
+## State fixtures: reach a starting state by name
+
+A state fixture brings the application to the point where a test starts, and hands the test what it needs to check later. From the app's fixtures:
+
+```ts
+cartWithOneProduct: async ({ inventoryPage }, use) => {
+  const product = await base.step('Given I added a product to the cart', async () => {
+    await inventoryPage.goto();
+    const first = await inventoryPage.productAt(0);
+    await inventoryPage.item(first.name).addToCart();
+    return first;
+  });
+  await use(product);
+},
+onCheckoutDetails: async ({ cartWithOneProduct, inventoryPage, cartPage }, use) => {
+  await base.step('And I chose Checkout in the cart', async () => {
+    await inventoryPage.header.openCart();
+    await cartPage.checkout();
+  });
+  await use(cartWithOneProduct);
+},
+```
+
+- One state builds on another, so the steps are written once.
+- The steps carry the Given and And lines, so the report reads like the story.
+- The fixture gives back the product's name and price. The test compares with that, not with a value typed into the test.
+- There is no `expect` in the fixture. The test still asserts.
 
 ## Good: adding a page object fixture (illustration)
 

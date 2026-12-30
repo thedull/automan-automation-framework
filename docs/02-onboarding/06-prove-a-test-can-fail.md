@@ -36,7 +36,7 @@ Run the fault check, read its table, and recognise a weak test.
    ```text
    # Fault check: saucedemo
 
-   Tests proven able to fail: 5 of 5.
+   Tests proven able to fail: 5 of 5. Not checked: 22 signed-in test(s), no saved session.
 
    | Fault | Tests targeted | Tests that failed | Result |
    |---|---|---|---|
@@ -44,9 +44,12 @@ Run the fault check, read its table, and recognise a weak test.
    | sign-in-error-wrong-text | 4 | 4 | all failed, as they must |
    | shop-open-to-signed-out-visitors | 1 | 1 | all failed, as they must |
    | sign-in-button-missing | 1 | 1 | all failed, as they must |
+   ...
 
    Fault check passed.
    ```
+
+   The `...` stands for the faults of signed-in pages. Without a saved session they show `no runnable test carries ...` or `skipped`. With the credentials file, all 27 tests of the app are checked and it takes about three minutes.
 
 2. Read the faults in [`faults.ts`](../../src/apps/saucedemo/faults.ts). Each has a `description` in plain words and a `kills` list: the criteria whose tests must fail.
 

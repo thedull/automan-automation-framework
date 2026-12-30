@@ -1,6 +1,6 @@
 # Approve a story: decide what will be automated
 
-> **Status:** `Working` (approval is a line a person edits; `npm run automate` refuses a story without it). No story is approved yet.
+> **Status:** `Working` (approval is a line a person edits; `npm run automate` refuses a story without it). No story is approved yet. US-005 (sign-out) is waiting: it is held for the first run of the `automate` pipeline after a person approves it.
 > **Audience:** QE
 > **Time:** not measured yet
 

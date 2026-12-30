@@ -1,6 +1,6 @@
 # Stages: follow a story from idea to pull request
 
-> **Status:** `Working` for the tools and gates. The end-to-end `automate` skill has not been run on a story yet (`Planned`). Signed-in pages have not been explored.
+> **Status:** `Working` for the tools and gates. The end-to-end `automate` skill has not been run on a story yet (`Planned`).
 > **Audience:** Everyone
 
 ```mermaid
@@ -24,8 +24,8 @@ flowchart TD
 
 | Stage | Input | Output | Owner | Gate | Command | Status |
 |---|---|---|---|---|---|---|
-| [1 Explore and map](01-explore-and-map.md) | Running app | `knowledge/<app>/` | Agent | Knowledge check, drift | `npm run explore` | `Working` for the sign-in page. Signed-in pages `Planned` |
-| [2 Draft the story](02-draft-story.md) | Idea or manual test case | Story and `.feature` file | QE, agent helps | Traceability | `npm run trace` | `Working` (one provisional story exists) |
+| [1 Explore and map](01-explore-and-map.md) | Running app | `knowledge/<app>/` | Agent | Knowledge check, drift | `npm run explore` | `Working` (22 states, sign-in and signed-in pages) |
+| [2 Draft the story](02-draft-story.md) | Idea or manual test case | Story and `.feature` file | QE, agent helps | Traceability | `npm run trace` | `Working` (five provisional stories exist) |
 | [3 Approve](03-approve.md) | Draft story | `status: approved` | QE only | `automate` refuses unapproved | `npm run automate -- US-NNN --dry-run` | `Working` |
 | [4 Plan](04-plan.md) | Approved story | `specs/<app>/US-NNN.md` | Agent | None | agent step | `Planned` (no plan file yet) |
 | [5 Page objects and tests](05-page-objects-and-tests.md) | Plan | `src/apps/<app>/`, `tests/<app>/` | Agent | Static checks | `npm run check` | Rules `Working`. Generation from a plan `Planned` |

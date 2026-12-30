@@ -36,7 +36,7 @@ flowchart TD
 | [9 Review a pull request](09-review-and-approve-a-pull-request.md) | Accept or send back a change | 30 min | No |
 | [10 Change a page object](10-change-a-page-object-yourself.md) | Make a small code change safely | 45 min | No |
 
-**About signed-in pages.** The catalogue, cart and checkout have not been explored or automated. No lesson uses them.
+**About signed-in pages.** The catalogue, cart and checkout are automated (`tests/saucedemo/`), but they need the credentials file. No lesson needs them, so every exercise works without a password. Outputs shown in the lessons are those of a machine with no saved session.
 
 ## Before you start
 

@@ -73,7 +73,7 @@ flowchart LR
 | 30 | [Stage 5](../02-onboarding/05-traceability-and-evidence.md) |
 | 10 | Quiz |
 
-**Demo script:** show US-001. Run `npm run trace` and point at the two pending rows. Run `npm run gates -- --story US-001` and open `.automan/evidence.md`. Ask: "Is everything tested?" Wait for the answer "no".
+**Demo script:** show US-001. Run `npm run trace` and point at the three pending rows (US-005). Run `npm run gates -- --story US-001` and open `.automan/evidence.md`. Ask: "Is everything tested?" Wait for the answer "no".
 
 **Exercises:** stage 4 exercises 1 and 2; stage 5 exercises 2 and 3.
 

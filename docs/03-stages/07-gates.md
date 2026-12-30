@@ -1,8 +1,8 @@
 # Run the gates: read the evidence report
 
-> **Status:** `Working` ([`gates.ts`](../../tools/gates.ts)). Without a saved session, only public tests are covered.
+> **Status:** `Working` ([`gates.ts`](../../tools/gates.ts)). Without a saved session, only public tests are covered. All eight pass for the practice app.
 > **Audience:** QE | Agent
-> **Time:** under a minute for the current small suite
+> **Time:** about four minutes with a saved session, under a minute without
 
 ```mermaid
 flowchart LR
@@ -22,27 +22,29 @@ The QE judges a change from evidence, without reading code, see [decision 0010](
 
 ## Steps
 
-1. Run the gates. `--story` limits only the stability runs to that story.
+1. Run the gates. `--story` limits only the stability runs to one story.
 
    ```bash
-   npm run gates -- --story US-001
+   npm run gates
    ```
 
-   **Expected:**
+   **Expected** (with a saved session; times differ):
 
    ```text
-   Gates for app "saucedemo", story US-001 (public tests only: no saved session)
+   Gates for app "saucedemo"
    - Static checks ... passed (3s)
-   - Tests ... passed (1s)
-   - Stability ... passed (7s)
+   - Tests ... passed (6s)
+   - Stability ... passed (38s)
    - Traceability ... passed (1s)
-   - Fault check ... passed (25s)
+   - Fault check ... passed (178s)
    - Protected assertions ... passed
-   - Locators ... passed (1s)
+   - Locators ... passed (7s)
    - No secrets in artifacts ... passed (0s)
 
    All gates passed. Evidence report: .automan/evidence.md
    ```
+
+   Without a saved session the first line ends `(public tests only: no saved session)`.
 
    The run also writes the HTML report from its normal "Tests" run, so `npm run report` afterwards shows that run.
 
@@ -50,9 +52,9 @@ The QE judges a change from evidence, without reading code, see [decision 0010](
 
 2. Open `.automan/evidence.md`. Read the verdict line, then any warning under it, then the gate table.
 
-   > **Verdict: all gates passed.** Commit `b28eb13`.
-   >
-   > Signed-in tests were not run: no saved session on this machine. Only tests of public pages are covered below.
+   > **Verdict: all gates passed.** Commit `46431e0`.
+
+   Without a saved session a warning follows: `Signed-in tests were not run: no saved session on this machine.`
 
 ### Gate 1: Static checks
 
@@ -83,7 +85,7 @@ A real failing run, while another file in the repository had a lint error:
 | Fails when | Any test fails |
 
 ```text
-| Tests | Every test passes | passed | 6 passed (969ms) | 1s |
+| Tests | Every test passes | passed | 34 passed (5.2s) | 6s |
 ```
 
 ### Gate 3: Stability
@@ -95,10 +97,10 @@ A real failing run, while another file in the repository had a lint error:
 | Fails when | One of the repeated runs fails |
 
 ```text
-| Stability | 10 runs in a row with no retry | passed | 50 passed (6.2s) | 7s |
+| Stability | 10 runs in a row with no retry | passed | 295 passed (37.4s) | 38s |
 ```
 
-50 is the 5 tests tagged for US-001, 10 times each. See [flaky test](../05-runbooks/flaky-test.md).
+295 is 29 tests (27 for stories and 2 seeds) 10 times each, plus the 5 sign-ins once. See [flaky test](../05-runbooks/flaky-test.md).
 
 ### Gate 4: Traceability
 
@@ -109,13 +111,13 @@ A real failing run, while another file in the repository had a lint error:
 | Fails when | A criterion has no scenario or no test (unless marked `pending`), or a test has no valid tag |
 
 ```text
-| Traceability | Every criterion has a scenario and a test | passed | 1 story(ies), 7 criteria, 2 pending, 0 gap(s). | 1s |
+| Traceability | Every criterion has a scenario and a test | passed | 5 story(ies), 30 criteria, 3 pending, 0 gap(s). | 1s |
 ```
 
 Further down, the report shows each criterion. **Read the pending rows: they are not tested.**
 
 ```text
-| US-001 (provisional) | AC6: A valid username and password open the product catalogue. | 1 | - | pending: needs the saved session and credentials file; not explored yet |
+| US-005 (provisional) | AC1: The menu offers Logout. | 1 | - | pending: reserved for the first run of the automate pipeline, after a person approves the story |
 ```
 
 A pending criterion does not fail the gate.
@@ -131,10 +133,10 @@ Tests tagged `@seed` are exempt. They are starting templates for generated tests
 | Fails when | A test survives its fault, or no fault targets a test |
 
 ```text
-| Fault check | Every test fails when its behavior is broken | passed | Tests proven able to fail: 5 of 5. | 25s |
+| Fault check | Every test fails when its behavior is broken | passed | Tests proven able to fail: 27 of 27. | 178s |
 ```
 
-**Why "5 of 5" when there are 6 public tests?** The sixth public test is tagged `@seed`. It is a template, so the fault check leaves it out. It still runs in the Tests gate.
+**Why "27 of 27" when there are 34 tests?** Five are the sign-ins of the setup project. Two are tagged `@seed`: templates, which the fault check leaves out. It still runs in the Tests gate.
 
 Each fault runs only the tests tagged with the criteria it names. So a fault can list 1 targeted test although it would break more tests.
 
@@ -163,10 +165,10 @@ A finding looks like `file: assertion removed or changed: ...` (from the code). 
 | Fails when | A recorded locator no longer finds exactly one element |
 
 ```text
-| Locators | Every page-object locator finds its element | passed | All 4 locator(s) still find their element. | 1s |
+| Locators | Every page-object locator finds its element | passed | All 30 locator(s) still find their element. | 7s |
 ```
 
-Only locators with a recorded fingerprint are checked. See [broken locator](../05-runbooks/locator-broken-healing.md).
+Only locators with a recorded fingerprint are checked. Without a saved session the signed-in ones are skipped, yet the detail still counts them ([known issues](../lessons/known-issues.md)). See [broken locator](../05-runbooks/locator-broken-healing.md).
 
 ### Gate 8: No secrets in artifacts
 

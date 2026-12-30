@@ -1,6 +1,6 @@
 # 0003: Gherkin is the specification, tests are native Playwright
 
-**Status:** Accepted. Built. One story exists and is still provisional.
+**Status:** Accepted. Built. Five stories exist and are still provisional (updated 30 December 2026).
 
 ## Context
 

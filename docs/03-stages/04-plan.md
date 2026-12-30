@@ -37,7 +37,7 @@ Each criterion in the story has a section with steps and an expected result.
 | Symptom | Cause | Fix |
 |---|---|---|
 | The plan describes screens that are not in the map | The agent guessed | Explore first, then plan again |
-| A signed-in criterion cannot be planned | Signed-in pages are not explored | Add [credentials](../01-setup/03-credentials.md), then [explore](01-explore-and-map.md) |
+| A signed-in criterion cannot be planned | The state is not explored | Add [credentials](../01-setup/03-credentials.md), then [explore](01-explore-and-map.md) |
 
 ## Done when
 

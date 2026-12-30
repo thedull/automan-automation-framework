@@ -46,8 +46,12 @@ Triage is your strongest skill. The tool cannot decide whether a change is a bug
    **Expected** when healthy:
 
    ```text
-   All 4 locator(s) still find their element.
+     skipped state inventory: no saved session for user "standard" (run the tests once to sign in)
+   ...
+   All 30 locator(s) still find their element.
    ```
+
+   Read the `skipped state` lines: without a saved session the locators of signed-in pages were **not** checked, although the last line counts them ([known issues](../lessons/known-issues.md)). The examples here are on the sign-in page, which is checked.
 
    When one is broken you get a report with `Before`, `After`, `Method` and `Confidence`, also saved to `.automan/heal-report.md`. The command then ends as failed. That is intended: the run stays red until a person reviews the repair.
 
@@ -80,7 +84,7 @@ Locators broken: 1. Repairs proposed: 1. Refused: 0.
 - After: `page.getByRole('button', { name: 'Login' })`
 - Method: similarity
 - What changed in the app: element unchanged; locator expression was wrong
-- Confidence: score 1.00, lead over the next element 0.81
+- Confidence: score 1.00, lead over the next element 1.00
 ```
 
 The report says the application did not change: the locator was wrong. `score` is how similar the found element is to the recorded one (0 to 1). `lead` is how far ahead it is of the next candidate. Undo:

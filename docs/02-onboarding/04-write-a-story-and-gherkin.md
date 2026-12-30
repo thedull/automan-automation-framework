@@ -3,7 +3,7 @@
 > **Status:** `Working` for the templates, the existing story and `npm run trace`. The `draft-story` skill was not run while writing this page.
 > **Audience:** QE
 > **Time:** about 45 minutes (estimate)
-> **Needs the credentials file:** No. Criteria AC6 and AC7 of US-001 need it to be automated; you can still read and write criteria.
+> **Needs the credentials file:** No. Signed-in criteria need it to run; you can still read and write criteria.
 
 ```mermaid
 stateDiagram-v2
@@ -28,7 +28,7 @@ Open [US-001](../../stories/saucedemo/US-001-sign-in.md) and its [scenarios](../
 
 - `status: provisional` means no person has approved it yet.
 - `rules:` names business rules from the [ontology](../generated/saucedemo/ontology.md), the written list of facts about the shop.
-- `pending:` gives the reason why AC6 and AC7 have no test.
+- A story can have `pending:`, the reason why a criterion has no test. US-001 has none. See [US-005](../../stories/saucedemo/US-005-sign-out.md), where all three criteria are pending.
 - Each scenario has a tag such as `@US-001-AC2`.
 
 ## Quality criteria
@@ -79,11 +79,11 @@ Scenario: The error message can be closed
 The button was seen in the recorded evidence. That the message disappears is assumed until someone observes it, so write it under Notes.
 </details>
 
-3. Read AC7. What is uncertain in it, and how does the story tell you?
+3. Read [US-005](../../stories/saucedemo/US-005-sign-out.md). Why is nothing tested, and how does the story tell you?
 
 <details><summary>Solution</summary>
 
-The exact message for a locked-out account has not been observed. The story says so under `pending:` and under Notes.
+All three criteria are reserved for the first run of the agent pipeline, after a person approves the story. The story says so under `pending:`.
 </details>
 
 ## Quiz

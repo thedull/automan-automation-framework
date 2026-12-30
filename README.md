@@ -17,9 +17,10 @@ flowchart LR
 
 | Part | State |
 |---|---|
-| Tests of the public sign-in page, gates, traceability, fault check, locator healing, explorer, app scaffold, CI | Working |
-| Healing proof | Covers 4 locators on one page |
-| Signed-in pages (catalogue, cart, checkout) | Not explored |
+| Gates, traceability, fault check, locator healing, explorer, app scaffold, CI | Working |
+| Practice app: sign-in, catalogue, cart and checkout (stories US-001 to US-004) | Automated: 34 tests including sign-in set-up and seeds |
+| Sign-out (story US-005) | Explored, not automated: held for the first pipeline run |
+| Healing proof | 83% of locatable interface changes repaired, 0 wrong, 0 planted bugs hidden (30 locators, one practice app) |
 | Story-to-pull-request run (`automate` skill, `npm run automate`) | Planned: the code exists, no story has been run |
 
 See [known issues](docs/lessons/known-issues.md) for open problems.
