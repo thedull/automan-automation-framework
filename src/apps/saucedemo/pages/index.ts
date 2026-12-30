@@ -19,7 +19,7 @@ export const pageObjects: PageObjectEntry[] = [
   {
     name: 'HeaderComponent',
     file: 'src/apps/saucedemo/components/header.component.ts',
-    states: ['inventory-item-added'],
+    states: ['inventory-item-added', 'menu-open'],
     create: (page) => new HeaderComponent(page),
   },
   {

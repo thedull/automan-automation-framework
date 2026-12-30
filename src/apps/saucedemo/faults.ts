@@ -49,7 +49,7 @@ const overwrite =
     );
   };
 
-const errorFaultKills = ['@US-001-AC2', '@US-001-AC3', '@US-001-AC4', '@US-001-AC5', '@US-001-AC7', '@US-004-AC2', '@US-004-AC3', '@US-004-AC4'];
+const errorFaultKills = ['@US-001-AC2', '@US-001-AC3', '@US-001-AC4', '@US-001-AC5', '@US-001-AC7', '@US-004-AC2', '@US-004-AC3', '@US-004-AC4', '@US-005-AC3'];
 
 /**
  * Deliberate defects for this app. Each names the acceptance criteria it must break.
@@ -225,6 +225,57 @@ export const faults: Fault[] = [
         new MutationObserver(() => {
           if (!location.pathname.includes('cart') || sessionStorage.getItem('cancelled') !== 'yes') return;
           for (const item of document.querySelectorAll('[data-test="inventory-item"]')) item.remove();
+        }).observe(document, { childList: true, subtree: true });
+      });
+    },
+  },
+  {
+    id: 'menu-does-not-open',
+    description: 'The menu button does nothing, so Logout never comes on screen',
+    kills: ['@US-005-AC1', '@US-005-AC2', '@US-005-AC3'],
+    apply: ignore('click', '#react-burger-menu-btn'),
+  },
+  {
+    id: 'logout-missing',
+    description: 'The menu opens but does not offer Logout',
+    kills: ['@US-005-AC1', '@US-005-AC2', '@US-005-AC3'],
+    apply: restyle('[data-test="logout-sidebar-link"] { display: none !important; }'),
+  },
+  {
+    id: 'logout-does-nothing',
+    description: 'Choosing Logout does nothing: the shopper stays signed in on the same page',
+    kills: ['@US-005-AC2', '@US-005-AC3'],
+    apply: ignore('click', '[data-test="logout-sidebar-link"]'),
+  },
+  {
+    id: 'logout-keeps-session',
+    description: 'Logout shows the sign-in page but the session is still alive, so shop pages stay open',
+    kills: ['@US-005-AC3'],
+    apply: async (context) => {
+      await context.addInitScript(() => {
+        window.addEventListener(
+          'click',
+          (e) => {
+            if (e.target instanceof Element && e.target.closest('[data-test="logout-sidebar-link"]')) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+              location.assign('/');
+            }
+          },
+          true,
+        );
+      });
+    },
+  },
+  {
+    id: 'sign-in-form-prefilled',
+    description: 'The sign-in page shows a username that was not typed, as if the last shopper were remembered',
+    kills: ['@US-005-AC2'],
+    apply: async (context) => {
+      await context.addInitScript(() => {
+        new MutationObserver(() => {
+          const field = document.querySelector<HTMLInputElement>('[data-test="username"]');
+          if (field && field.value === '') field.value = 'previous_shopper';
         }).observe(document, { childList: true, subtree: true });
       });
     },
