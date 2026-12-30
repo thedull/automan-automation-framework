@@ -98,6 +98,7 @@ test.describe('US-003 Collect products in the cart', () => {
       await test.step('And I opened the cart', async () => {
         await inventoryPage.header.openCart();
         await expect(cartPage.title).toHaveText('Your Cart');
+        await expect(cartPage.item(cartWithOneProduct.name).name).toBeVisible();
       });
 
       await test.step('When I choose "Continue Shopping"', async () => {
@@ -112,6 +113,11 @@ test.describe('US-003 Collect products in the cart', () => {
       await test.step('And the cart shows a count of 1', async () => {
         await expect(inventoryPage.header.cartCount).toHaveText('1');
         await expect(inventoryPage.item(cartWithOneProduct.name).removeButton).toBeVisible();
+        // Reopen the cart to prove the product is still in it.
+        await inventoryPage.header.openCart();
+        await expect(cartPage.title).toHaveText('Your Cart');
+        await expect(cartPage.items).toHaveCount(1);
+        await expect(cartPage.item(cartWithOneProduct.name).name).toHaveText(cartWithOneProduct.name);
       });
     },
   );

@@ -145,6 +145,38 @@ export const faults: Fault[] = [
     apply: ignore('click', '[data-test^="add-to-cart"]'),
   },
   {
+    id: 'added-product-still-offers-add-to-cart',
+    description: 'The count goes up, but the added product still reads Add to cart',
+    kills: ['@US-003-AC1'],
+    apply: overwrite('[data-test^="remove"]', 'Add to cart', 'inventory'),
+  },
+  {
+    id: 'cart-shows-another-name',
+    description: 'The cart lists a product under a name that was not added',
+    kills: ['@US-003-AC2'],
+    apply: overwrite('[data-test="inventory-item-name"]', 'Another product', 'cart'),
+  },
+  {
+    id: 'continue-shopping-loses-the-products',
+    description: 'After Continue Shopping the count stays, but the cart no longer lists the product',
+    kills: ['@US-003-AC5'],
+    apply: async (context) => {
+      await context.addInitScript(() => {
+        window.addEventListener(
+          'click',
+          (e) => {
+            if (e.target instanceof Element && e.target.closest('[data-test="continue-shopping"]')) sessionStorage.setItem('continued', 'yes');
+          },
+          true,
+        );
+        new MutationObserver(() => {
+          if (!location.pathname.includes('cart') || sessionStorage.getItem('continued') !== 'yes') return;
+          for (const item of document.querySelectorAll('[data-test="inventory-item"]')) item.remove();
+        }).observe(document, { childList: true, subtree: true });
+      });
+    },
+  },
+  {
     id: 'cart-count-shows-wrong-number',
     description: 'The count on the cart is not the number of products in it',
     kills: ['@US-003-AC1', '@US-003-AC5', '@US-003-AC6'],
