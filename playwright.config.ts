@@ -1,0 +1,59 @@
+import { defineConfig, devices } from '@playwright/test';
+import type { CoreOptions } from './src/core/fixtures/base.ts';
+import { authFile, loadEnvFiles, loadProfile } from './src/core/config/env.ts';
+
+loadEnvFiles();
+const profile = await loadProfile();
+const isCI = Boolean(process.env.CI);
+const allBrowsers = Boolean(process.env.ALL_BROWSERS);
+const signedIn = { storageState: authFile(profile.name, profile.defaultUser) };
+
+/**
+ * Projects:
+ * - setup:   signs in once per user type and saves the session (no trace, so no password in artifacts)
+ * - public:  `*.public.spec.ts`, pages that need no sign-in; runs without credentials
+ * - chromium (+ firefox, webkit with ALL_BROWSERS=1): everything else, starting signed in
+ */
+export default defineConfig<CoreOptions>({
+  testDir: `./tests/${profile.name}`,
+  fullyParallel: true,
+  forbidOnly: isCI,
+  retries: isCI ? 1 : 0,
+  ...(isCI ? { workers: 2 } : {}),
+  timeout: 30_000,
+  expect: { timeout: 5_000 },
+  reporter: isCI ? [['blob'], ['github'], ['list']] : [['html', { open: 'never' }], ['list']],
+  use: {
+    baseURL: profile.baseURL,
+    testIdAttribute: profile.testIdAttribute,
+    profile,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
+  projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/, use: { trace: 'off', screenshot: 'off' } },
+    { name: 'public', testMatch: /.*\.public\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      testIgnore: /.*\.public\.spec\.ts/,
+      dependencies: ['setup'],
+      use: { ...devices['Desktop Chrome'], ...signedIn },
+    },
+    ...(allBrowsers
+      ? [
+          {
+            name: 'firefox',
+            testIgnore: /.*\.public\.spec\.ts/,
+            dependencies: ['setup'],
+            use: { ...devices['Desktop Firefox'], ...signedIn },
+          },
+          {
+            name: 'webkit',
+            testIgnore: /.*\.public\.spec\.ts/,
+            dependencies: ['setup'],
+            use: { ...devices['Desktop Safari'], ...signedIn },
+          },
+        ]
+      : []),
+  ],
+});

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+playwright/.auth/
+test-results/
+playwright-report/
+blob-report/
+.playwright-cli/
+.playwright-mcp/
+.venv*/
+models/
+*.gguf
+.DS_Store
+.automan/runs/
