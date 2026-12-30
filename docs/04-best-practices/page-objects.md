@@ -34,7 +34,7 @@ Register each new page object in `pages/index.ts`, so the healer checks its loca
 |---|---|
 | `pages/` | Seven pages: login, inventory (the catalogue), item detail, cart, checkout information, checkout overview, checkout complete |
 | `pages/product-list.page.ts` | Shared base for the three pages that show product rows |
-| `components/header.component.ts` | The cart link and count on every signed-in page |
+| `components/header.component.ts` | The menu button, Logout, the cart link and count on every signed-in page |
 | `components/product-row.component.ts` | One product in a list |
 | `data/buyer.ts` | An invented buyer for checkout |
 

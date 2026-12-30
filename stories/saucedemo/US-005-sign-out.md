@@ -1,14 +1,10 @@
 ---
 id: US-005
 title: Sign out of the shop
-status: provisional
+status: approved
 priority: medium
 xray: ""
 rules: [BR-015, BR-016]
-pending:
-  AC1: reserved for the first run of the automate pipeline, after a person approves the story
-  AC2: reserved for the first run of the automate pipeline, after a person approves the story
-  AC3: reserved for the first run of the automate pipeline, after a person approves the story
 ---
 
 # US-005 Sign out of the shop
