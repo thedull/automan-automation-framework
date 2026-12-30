@@ -21,6 +21,18 @@ export class LoginPage extends BasePage {
     await this.username.fill(username);
     await fillSecret(this.password, password);
     await this.loginButton.click();
+    await this.forgetPassword();
+  }
+
+  /**
+   * Empty the password field if the page is still showing it. A test that fails on the
+   * sign-in page saves a snapshot of the page, field values included. No events are
+   * fired, and it does nothing when sign-in has already left the page.
+   */
+  private async forgetPassword(): Promise<void> {
+    await this.page.locator('input[type="password"]').evaluateAll((fields) => {
+      for (const field of fields) (field as HTMLInputElement).value = '';
+    });
   }
 
   async submit(): Promise<void> {

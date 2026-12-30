@@ -66,6 +66,210 @@
         "events.backtrace.io",
         "fonts.googleapis.com"
       ]
+    },
+    {
+      "id": "inventory",
+      "description": "Catalogue as the standard user, default order",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "9359e8c0810b517a66a3fe954dcd6f93dd95ff0407e40b42d21dfc53c352a5c6",
+      "elementCount": 75,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-sorted-name-desc",
+      "description": "Catalogue ordered by name, Z to A",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "9b7f5719d6e5aae54ce1b990b4d93dd0fe592a631bef5350e1c03f430de0c6bb",
+      "elementCount": 75,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-sorted-price-asc",
+      "description": "Catalogue ordered by price, low to high",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "dd9def349f046f6d4a2fd77fc07d74a75ef1e15d9f7a63d119a1bb8e187d813f",
+      "elementCount": 75,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-sorted-price-desc",
+      "description": "Catalogue ordered by price, high to low",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "a3d55d839dc146448b7b96e6a46d0fa8df6fe3b8a9b16e8f59d9046d2a184d5b",
+      "elementCount": 75,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-item-added",
+      "description": "Catalogue after one product was added to the cart",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "264c259d1c56d543e273980ec382a772b8c22cce1c064c31711fea9cb3fdac7e",
+      "elementCount": 76,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "item-detail",
+      "description": "Detail page of one product",
+      "auth": "standard",
+      "url": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "ariaSha256": "44833500dc5a11606b200d48a625d09555da9785bf68473a77c03cf849674c59",
+      "elementCount": 18,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "menu-open",
+      "description": "Catalogue with the side menu open",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "8d30e6faa54c1dd6d8ce9c28a01ec3f86ed94efd85ed547178c4f8683fd84dea",
+      "elementCount": 75,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "cart-empty",
+      "description": "Cart with nothing in it",
+      "auth": "standard",
+      "url": "/cart.html",
+      "title": "Swag Labs",
+      "ariaSha256": "a174aeb6cb1976b94cd212c950e72f708c9951f5ca6e1f49467d24306d1eb6e5",
+      "elementCount": 23,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "cart-with-item",
+      "description": "Cart holding one product",
+      "auth": "standard",
+      "url": "/cart.html",
+      "title": "Swag Labs",
+      "ariaSha256": "1211b7d041432c792bc45972f069a839bd5fcc0a14655b089777521559494012",
+      "elementCount": 25,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-information",
+      "description": "Checkout step one, the buyer's details",
+      "auth": "standard",
+      "url": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "ariaSha256": "39d22b2761dae72307352e9da3d5147dfd365cb79a11be8a26e28e2adefe3fb2",
+      "elementCount": 18,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-information-error-empty",
+      "description": "Checkout refused because the buyer's details are empty",
+      "auth": "standard",
+      "url": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "ariaSha256": "86fcf021206ea88975b9589e2816d613845a517361506feac28901ebbec3f7a8",
+      "elementCount": 20,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-information-error-last-name",
+      "description": "Checkout refused because the last name is missing",
+      "auth": "standard",
+      "url": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "ariaSha256": "e17d4f48bc83b7bd146a5e65190bdae4081a136e6165bada0554a667fff56bdd",
+      "elementCount": 20,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-information-error-postal-code",
+      "description": "Checkout refused because the postal code is missing",
+      "auth": "standard",
+      "url": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "ariaSha256": "adb7281e1904690ab9f84cf9357ebbf35d842aa3a114fea059399a6df0fd94e3",
+      "elementCount": 20,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-overview",
+      "description": "Checkout step two, the order summary",
+      "auth": "standard",
+      "url": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "ariaSha256": "ddf2bacca9295e3647a1d1bd9a215dca4fb30886c81906ccab1dae375df814d1",
+      "elementCount": 32,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-complete",
+      "description": "Order confirmation",
+      "auth": "standard",
+      "url": "/checkout-complete.html",
+      "title": "Swag Labs",
+      "ariaSha256": "087ab7ba78821c6f11d6a162536dfb567e46b95fbb774ba9ad5c85a34c237251",
+      "elementCount": 17,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "signed-out",
+      "description": "Sign-in page right after signing out from the menu",
+      "auth": "standard",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "96a09a0f43a6fefa805174b0ca36f06b3bca764a404506de0de4ab026c03733e",
+      "elementCount": 7,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-after-sign-out",
+      "description": "Catalogue opened directly after signing out",
+      "auth": "standard",
+      "url": "/",
+      "title": "Swag Labs",
+      "ariaSha256": "bf89e322634f42fee3eac92daa1bbc4ff55dc4d677deec0a337ce8e81cbeb059",
+      "elementCount": 9,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
     }
   ]
 }

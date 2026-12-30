@@ -32,3 +32,111 @@ states:
     description: Signed-out visitor is sent back when opening the catalogue directly
     auth: none
     path: /inventory.html
+
+  # ---- Signed in as the standard user ----
+
+  - id: inventory
+    description: Catalogue as the standard user, default order
+    auth: standard
+    path: /inventory.html
+
+  - id: inventory-sorted-name-desc
+    description: Catalogue ordered by name, Z to A
+    from: inventory
+    steps:
+      - select: { testId: product-sort-container, option: za }
+
+  - id: inventory-sorted-price-asc
+    description: Catalogue ordered by price, low to high
+    from: inventory
+    steps:
+      - select: { testId: product-sort-container, option: lohi }
+
+  - id: inventory-sorted-price-desc
+    description: Catalogue ordered by price, high to low
+    from: inventory
+    steps:
+      - select: { testId: product-sort-container, option: hilo }
+
+  - id: inventory-item-added
+    description: Catalogue after one product was added to the cart
+    from: inventory
+    steps:
+      - click: { testId: add-to-cart-sauce-labs-backpack }
+
+  - id: item-detail
+    description: Detail page of one product
+    from: inventory
+    steps:
+      - click: { testId: item-4-title-link }
+
+  - id: menu-open
+    description: Catalogue with the side menu open
+    from: inventory
+    steps:
+      - click: { role: button, name: Open Menu }
+
+  - id: cart-empty
+    description: Cart with nothing in it
+    auth: standard
+    path: /cart.html
+
+  - id: cart-with-item
+    description: Cart holding one product
+    from: inventory-item-added
+    steps:
+      - click: { testId: shopping-cart-link }
+
+  - id: checkout-information
+    description: Checkout step one, the buyer's details
+    from: cart-with-item
+    steps:
+      - click: { testId: checkout }
+
+  - id: checkout-information-error-empty
+    description: Checkout refused because the buyer's details are empty
+    from: checkout-information
+    steps:
+      - click: { testId: continue }
+
+  - id: checkout-information-error-last-name
+    description: Checkout refused because the last name is missing
+    from: checkout-information
+    steps:
+      - fill: { testId: firstName, value: Test }
+      - click: { testId: continue }
+
+  - id: checkout-information-error-postal-code
+    description: Checkout refused because the postal code is missing
+    from: checkout-information
+    steps:
+      - fill: { testId: firstName, value: Test }
+      - fill: { testId: lastName, value: Buyer }
+      - click: { testId: continue }
+
+  - id: checkout-overview
+    description: Checkout step two, the order summary
+    from: checkout-information
+    steps:
+      - fill: { testId: firstName, value: Test }
+      - fill: { testId: lastName, value: Buyer }
+      - fill: { testId: postalCode, value: "12345" }
+      - click: { testId: continue }
+
+  - id: checkout-complete
+    description: Order confirmation
+    from: checkout-overview
+    steps:
+      - click: { testId: finish }
+
+  - id: signed-out
+    description: Sign-in page right after signing out from the menu
+    from: menu-open
+    steps:
+      - click: { testId: logout-sidebar-link }
+
+  - id: inventory-after-sign-out
+    description: Catalogue opened directly after signing out
+    from: signed-out
+    steps:
+      - goto: /inventory.html

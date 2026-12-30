@@ -1,0 +1,121 @@
+[
+  {
+    "testId": "back-to-products",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Back Home\"",
+    "text": "Back Home"
+  },
+  {
+    "testId": "checkout-complete-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "Thank you for your order!Your order has been dispatched, and will arrive just as"
+  },
+  {
+    "testId": "complete-header",
+    "tag": "h2",
+    "type": null,
+    "aria": "heading \"Thank you for your order!\" [level=2]",
+    "text": "Thank you for your order!"
+  },
+  {
+    "testId": "complete-text",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Your order has been dispatched, and will arrive just as fast as the pony can get there!",
+    "text": "Your order has been dispatched, and will arrive just as fast as the pony can get"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "generate-pdf-order",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Generate PDF order\"",
+    "text": "Generate PDF order"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsCh"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "pony-express",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Pony Express\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Checkout: Complete!\"",
+    "text": "Checkout: Complete!"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"Checkout: Complete!\"",
+    "text": "Checkout: Complete!"
+  }
+]

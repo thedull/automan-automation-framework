@@ -1,0 +1,177 @@
+[
+  {
+    "testId": "cart-contents-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "QTYDescription1Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlin"
+  },
+  {
+    "testId": "cart-desc-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Description",
+    "text": "Description"
+  },
+  {
+    "testId": "cart-list",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY Description 1",
+    "text": "QTYDescription1Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlin"
+  },
+  {
+    "testId": "cart-quantity-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY",
+    "text": "QTY"
+  },
+  {
+    "testId": "checkout",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Checkout\"",
+    "text": "Checkout"
+  },
+  {
+    "testId": "continue-shopping",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Continue Shopping\"",
+    "text": "Continue Shopping"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1Y"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"1\"",
+    "text": "1Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack th"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+    "text": "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $29.99",
+    "text": "$29.99"
+  },
+  {
+    "testId": "item-4-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\": Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "item-quantity",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1"
+  },
+  {
+    "testId": "remove-sauce-labs-backpack",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Remove\"",
+    "text": "Remove"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Your Cart",
+    "text": "Your Cart"
+  },
+  {
+    "testId": "shopping-cart-badge",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, 1 items\": \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Your Cart",
+    "text": "Your Cart"
+  }
+]

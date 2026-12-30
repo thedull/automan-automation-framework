@@ -1,0 +1,22 @@
+- banner:
+  - button "Open Menu"
+  - img "Open Menu"
+  - text: Swag Labs
+  - button "Cart, empty"
+  - button "Back to products"
+- main:
+  - img "Sauce Labs Backpack"
+  - text: Sauce Labs Backpack carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+  - button "Add to cart"
+- contentinfo:
+  - list:
+    - listitem:
+      - link "X":
+        - /url: https://x.com/saucelabs
+    - listitem:
+      - link "Facebook":
+        - /url: https://www.facebook.com/saucelabs
+    - listitem:
+      - link "LinkedIn":
+        - /url: https://www.linkedin.com/company/sauce-labs/
+  - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy

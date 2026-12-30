@@ -1,0 +1,163 @@
+[
+  {
+    "testId": "about-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "About"
+  },
+  {
+    "testId": "cart-contents-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "QTYDescriptionContinue ShoppingCheckout"
+  },
+  {
+    "testId": "cart-desc-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Description",
+    "text": "Description"
+  },
+  {
+    "testId": "cart-list",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY Description",
+    "text": "QTYDescription"
+  },
+  {
+    "testId": "cart-quantity-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY",
+    "text": "QTY"
+  },
+  {
+    "testId": "checkout",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Checkout\"",
+    "text": "Checkout"
+  },
+  {
+    "testId": "close-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "",
+    "text": ""
+  },
+  {
+    "testId": "continue-shopping",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Continue Shopping\"",
+    "text": "Continue Shopping"
+  },
+  {
+    "testId": "dynamic-catalog-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Dynamic Catalog"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsYo"
+  },
+  {
+    "testId": "inventory-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "All Items"
+  },
+  {
+    "testId": "logout-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Logout"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "reset-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Reset App State"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Your Cart",
+    "text": "Your Cart"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Your Cart",
+    "text": "Your Cart"
+  }
+]

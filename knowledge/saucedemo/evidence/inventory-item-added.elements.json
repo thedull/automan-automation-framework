@@ -1,0 +1,534 @@
+[
+  {
+    "testId": "about-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "About"
+  },
+  {
+    "testId": "active-option",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Name (A to Z)",
+    "text": "Name (A to Z)"
+  },
+  {
+    "testId": "add-to-cart-sauce-labs-bike-light",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Add to cart\"",
+    "text": "Add to cart"
+  },
+  {
+    "testId": "add-to-cart-sauce-labs-bolt-t-shirt",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Add to cart\"",
+    "text": "Add to cart"
+  },
+  {
+    "testId": "add-to-cart-sauce-labs-fleece-jacket",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Add to cart\"",
+    "text": "Add to cart"
+  },
+  {
+    "testId": "add-to-cart-sauce-labs-onesie",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Add to cart\"",
+    "text": "Add to cart"
+  },
+  {
+    "testId": "add-to-cart-test.allthethings()-t-shirt-(red)",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Add to cart\"",
+    "text": "Add to cart"
+  },
+  {
+    "testId": "close-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Dynamic Catalog"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1P"
+  },
+  {
+    "testId": "inventory-container",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike LightA red light isn't the desired state in testing but it sure "
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bolt T-Shirt\"",
+    "text": "Sauce Labs Bolt T-ShirtGet your testing superhero on with the Sauce Labs bolt T-"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Fleece Jacket\"",
+    "text": "Sauce Labs Fleece JacketIt's not every day that you come across a midweight quar"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Onesie\"",
+    "text": "Sauce Labs OnesieRib snap infant onesie for the junior automation engineer in de"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Test.allTheThings() T-Shirt (Red)\"",
+    "text": "Test.allTheThings() T-Shirt (Red)This classic Sauce Labs t-shirt is perfect to w"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.",
+    "text": "A red light isn't the desired state in testing but it sure helps when riding you"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+    "text": "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.",
+    "text": "Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Ap"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+    "text": "It's not every day that you come across a midweight quarter-zip fleece jacket ca"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.",
+    "text": "Rib snap infant onesie for the junior automation engineer in development. Reinfo"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.",
+    "text": "This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keybo"
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\": Sauce Labs Backpack",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bike Light\": Sauce Labs Bike Light",
+    "text": "Sauce Labs Bike LightA red light isn't the desired state in testing but it sure "
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bolt T-Shirt\": Sauce Labs Bolt T-Shirt",
+    "text": "Sauce Labs Bolt T-ShirtGet your testing superhero on with the Sauce Labs bolt T-"
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Fleece Jacket\": Sauce Labs Fleece Jacket",
+    "text": "Sauce Labs Fleece JacketIt's not every day that you come across a midweight quar"
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Onesie\": Sauce Labs Onesie",
+    "text": "Sauce Labs OnesieRib snap infant onesie for the junior automation engineer in de"
+  },
+  {
+    "testId": "inventory-item-description",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Test.allTheThings() T-Shirt (Red)\": Test.allTheThings() T-Shirt (Red)",
+    "text": "Test.allTheThings() T-Shirt (Red)This classic Sauce Labs t-shirt is perfect to w"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bike Light",
+    "text": "Sauce Labs Bike Light"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bolt T-Shirt",
+    "text": "Sauce Labs Bolt T-Shirt"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Fleece Jacket",
+    "text": "Sauce Labs Fleece Jacket"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Onesie",
+    "text": "Sauce Labs Onesie"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Test.allTheThings() T-Shirt (Red)",
+    "text": "Test.allTheThings() T-Shirt (Red)"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $29.99",
+    "text": "$29.99"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $49.99",
+    "text": "$49.99"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $7.99",
+    "text": "$7.99"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $9.99",
+    "text": "$9.99"
+  },
+  {
+    "testId": "inventory-item-sauce-labs-backpack-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-item-sauce-labs-bike-light-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-item-sauce-labs-bolt-t-shirt-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-item-sauce-labs-fleece-jacket-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-item-sauce-labs-onesie-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Onesie\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-item-test.allthethings()-t-shirt-(red)-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Test.allTheThings() T-Shirt (Red)\"",
+    "text": ""
+  },
+  {
+    "testId": "inventory-list",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "All Items"
+  },
+  {
+    "testId": "item-0-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "item-0-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bike Light\": Sauce Labs Bike Light",
+    "text": "Sauce Labs Bike Light"
+  },
+  {
+    "testId": "item-1-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bolt T-Shirt\"",
+    "text": ""
+  },
+  {
+    "testId": "item-1-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Bolt T-Shirt\": Sauce Labs Bolt T-Shirt",
+    "text": "Sauce Labs Bolt T-Shirt"
+  },
+  {
+    "testId": "item-2-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Onesie\"",
+    "text": ""
+  },
+  {
+    "testId": "item-2-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Onesie\": Sauce Labs Onesie",
+    "text": "Sauce Labs Onesie"
+  },
+  {
+    "testId": "item-3-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Test.allTheThings() T-Shirt (Red)\"",
+    "text": ""
+  },
+  {
+    "testId": "item-3-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Test.allTheThings() T-Shirt (Red)\": Test.allTheThings() T-Shirt (Red)",
+    "text": "Test.allTheThings() T-Shirt (Red)"
+  },
+  {
+    "testId": "item-4-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "item-4-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Backpack\": Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "item-5-img-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Fleece Jacket\"",
+    "text": ""
+  },
+  {
+    "testId": "item-5-title-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"View details for Sauce Labs Fleece Jacket\": Sauce Labs Fleece Jacket",
+    "text": "Sauce Labs Fleece Jacket"
+  },
+  {
+    "testId": "logout-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Logout"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1"
+  },
+  {
+    "testId": "product-sort-container",
+    "tag": "select",
+    "type": null,
+    "aria": "combobox \"Sort products\"",
+    "text": "Name (A to Z)Name (Z to A)Price (low to high)Price (high to low)"
+  },
+  {
+    "testId": "remove-sauce-labs-backpack",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Remove\"",
+    "text": "Remove"
+  },
+  {
+    "testId": "reset-sidebar-link",
+    "tag": "a",
+    "type": null,
+    "aria": "",
+    "text": "Reset App State"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Products Name (A to Z)",
+    "text": "ProductsName (A to Z)Name (A to Z)Name (Z to A)Price (low to high)Price (high to"
+  },
+  {
+    "testId": "shopping-cart-badge",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, 1 items\": \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Products",
+    "text": "Products"
+  }
+]

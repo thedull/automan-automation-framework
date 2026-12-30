@@ -30,9 +30,122 @@ concepts:
     evidence: [login-error-empty, login-error-password-missing, login-error-wrong-credentials, login-error-direct-access]
     appearsOn: [login]
 
+  - id: shopper
+    name: Shopper
+    definition: A person signed in to the shop. Only the standard account has been explored.
+    status: observed
+    evidence: [inventory, menu-open]
+    appearsOn: [inventory, item-detail, cart, checkout-information, checkout-overview, checkout-complete]
+
+  - id: product
+    name: Product
+    definition: Something the shop offers for sale.
+    attributes:
+      - { name: name, type: text }
+      - { name: description, type: text }
+      - { name: price, type: money, notes: Shown in dollars }
+      - { name: picture, type: image }
+    status: observed
+    evidence: [inventory, item-detail]
+    appearsOn: [inventory, item-detail, cart, checkout-overview]
+
+  - id: catalogue
+    name: Catalogue
+    definition: The list of products. Six are listed, in an order the shopper chooses.
+    attributes:
+      - { name: sort order, type: choice, notes: "Name A to Z, name Z to A, price low to high, price high to low" }
+    status: observed
+    evidence: [inventory, inventory-sorted-price-asc]
+    appearsOn: [inventory]
+
+  - id: cart
+    name: Cart
+    definition: The products the shopper has chosen and not yet ordered.
+    attributes:
+      - { name: count, type: number, notes: Shown on the cart link when not empty }
+    status: observed
+    evidence: [cart-empty, cart-with-item]
+    appearsOn: [cart, inventory, item-detail]
+
+  - id: cart-item
+    name: Cart item
+    definition: One product in the cart, with a quantity.
+    attributes:
+      - { name: quantity, type: number }
+    status: observed
+    evidence: [cart-with-item]
+    appearsOn: [cart, checkout-overview]
+
+  - id: buyer-details
+    name: Buyer details
+    definition: What the shopper gives about themselves at checkout.
+    attributes:
+      - { name: first name, type: text }
+      - { name: last name, type: text }
+      - { name: postal code, type: text }
+    status: observed
+    evidence: [checkout-information]
+    appearsOn: [checkout-information]
+
+  - id: buyer-details-error
+    name: Buyer details error
+    definition: A message shown when checkout details are refused. It has a dismiss button.
+    attributes:
+      - { name: message, type: text }
+    status: observed
+    evidence: [checkout-information-error-empty, checkout-information-error-last-name, checkout-information-error-postal-code]
+    appearsOn: [checkout-information]
+
+  - id: order
+    name: Order
+    definition: The purchase reviewed on the overview and placed with Finish.
+    status: observed
+    evidence: [checkout-overview, checkout-complete]
+    appearsOn: [checkout-overview, checkout-complete]
+
+  - id: payment-information
+    name: Payment information
+    definition: The payment method named on the order overview.
+    attributes:
+      - { name: description, type: text, notes: "Seen once as SauceCard #31337" }
+    status: observed
+    evidence: [checkout-overview]
+    appearsOn: [checkout-overview]
+
+  - id: shipping-information
+    name: Shipping information
+    definition: The delivery method named on the order overview.
+    attributes:
+      - { name: description, type: text, notes: "Seen once as Free Pony Express Delivery!" }
+    status: observed
+    evidence: [checkout-overview]
+    appearsOn: [checkout-overview]
+
+  - id: order-total
+    name: Order total
+    definition: The amounts on the order overview.
+    attributes:
+      - { name: item total, type: money }
+      - { name: tax, type: money, notes: "One sample only, so the rate is not established" }
+      - { name: total, type: money }
+    status: observed
+    evidence: [checkout-overview]
+    appearsOn: [checkout-overview]
+
 relations:
   - { from: visitor, type: signs in as, to: user-account, cardinality: "1 to 1", status: observed, evidence: [login] }
   - { from: visitor, type: receives, to: sign-in-error, cardinality: "0 or 1 at a time", status: observed, evidence: [login-error-empty] }
+  - { from: catalogue, type: lists, to: product, cardinality: "1 to 6 seen", status: observed, evidence: [inventory] }
+  - { from: shopper, type: browses, to: catalogue, cardinality: "1 to 1", status: observed, evidence: [inventory] }
+  - { from: shopper, type: fills, to: cart, cardinality: "1 to 1", status: observed, evidence: [inventory-item-added, cart-with-item] }
+  - { from: cart, type: holds, to: cart-item, cardinality: "0 or 1 seen", status: observed, evidence: [cart-empty, cart-with-item] }
+  - { from: cart-item, type: refers to, to: product, cardinality: "1 to 1", status: observed, evidence: [cart-with-item] }
+  - { from: shopper, type: gives, to: buyer-details, cardinality: "1 per checkout", status: observed, evidence: [checkout-information] }
+  - { from: buyer-details, type: may be refused with, to: buyer-details-error, cardinality: "0 or 1 at a time", status: observed, evidence: [checkout-information-error-empty] }
+  - { from: order, type: contains, to: cart-item, cardinality: "1 seen", status: observed, evidence: [checkout-overview] }
+  - { from: order, type: names, to: payment-information, cardinality: "1 to 1", status: observed, evidence: [checkout-overview] }
+  - { from: order, type: names, to: shipping-information, cardinality: "1 to 1", status: observed, evidence: [checkout-overview] }
+  - { from: order, type: is priced by, to: order-total, cardinality: "1 to 1", status: observed, evidence: [checkout-overview] }
 
 rules:
   - id: BR-001
@@ -55,3 +168,66 @@ rules:
     appliesTo: [user-account, sign-in-error]
     status: observed
     evidence: [login-error-wrong-credentials]
+  - id: BR-005
+    statement: 'The catalogue offers four orders: name A to Z (selected on first view), name Z to A, price low to high and price high to low. Choosing one reorders the products accordingly.'
+    appliesTo: [catalogue, product]
+    status: observed
+    evidence: [inventory, inventory-sorted-name-desc, inventory-sorted-price-asc, inventory-sorted-price-desc]
+  - id: BR-006
+    statement: 'Adding a product to an empty cart puts it in the cart with quantity 1, the cart count shows 1 and its button on the catalogue changes to Remove.'
+    appliesTo: [cart, cart-item, product]
+    status: observed
+    evidence: [inventory-item-added, cart-with-item]
+  - id: BR-007
+    statement: 'Each further product added raises the cart count by one.'
+    appliesTo: [cart, cart-item]
+    status: assumed
+    evidence: [inventory-item-added]
+    reason: 'Only one product was ever added in the recorded states.'
+  - id: BR-008
+    statement: 'Remove takes the product out of the cart and lowers the cart count.'
+    appliesTo: [cart, cart-item]
+    status: assumed
+    evidence: [inventory-item-added, cart-with-item]
+    reason: 'The Remove button is recorded but was never pressed.'
+  - id: BR-009
+    statement: 'Checkout requires a first name. With all details empty the message is "Error: First Name is required".'
+    appliesTo: [buyer-details, buyer-details-error]
+    status: observed
+    evidence: [checkout-information-error-empty]
+  - id: BR-010
+    statement: 'Checkout requires a last name. The message is "Error: Last Name is required".'
+    appliesTo: [buyer-details, buyer-details-error]
+    status: observed
+    evidence: [checkout-information-error-last-name]
+  - id: BR-011
+    statement: 'Checkout requires a postal code. The message is "Error: Postal Code is required".'
+    appliesTo: [buyer-details, buyer-details-error]
+    status: observed
+    evidence: [checkout-information-error-postal-code]
+  - id: BR-012
+    statement: 'With one product ordered, the item total equals its price and the total equals item total plus tax (29.99 + 2.40 = 32.39).'
+    appliesTo: [order, order-total]
+    status: observed
+    evidence: [checkout-overview]
+  - id: BR-013
+    statement: 'With several products, the item total is the sum of price times quantity, and the total is still item total plus tax.'
+    appliesTo: [order, order-total, cart-item]
+    status: assumed
+    evidence: [checkout-overview]
+    reason: 'Only an order of one product was recorded.'
+  - id: BR-014
+    statement: 'Finishing an order shows a confirmation and leaves the cart empty.'
+    appliesTo: [order, cart]
+    status: observed
+    evidence: [checkout-complete]
+  - id: BR-015
+    statement: 'Signing out returns to the sign-in page.'
+    appliesTo: [shopper, visitor]
+    status: observed
+    evidence: [menu-open, signed-out]
+  - id: BR-016
+    statement: 'After signing out, shop pages are refused again. Opening the catalogue shows the sign-in page with a message naming that page.'
+    appliesTo: [visitor, sign-in-error]
+    status: observed
+    evidence: [inventory-after-sign-out]

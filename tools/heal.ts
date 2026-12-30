@@ -16,7 +16,7 @@ import path from 'node:path';
 import type { AppProfile } from '../src/core/app-profile.ts';
 import { loadEnvFiles, loadProfile, repoRoot } from '../src/core/config/env.ts';
 import type { PageObjectEntry } from '../src/core/pages/registry.ts';
-import { fingerprint, type Fingerprint } from './lib/fingerprint.ts';
+import { fingerprint, pageBaseline, type Fingerprint } from './lib/fingerprint.ts';
 import { ACCEPT_MARGIN, ACCEPT_SCORE, heal, type HealResult } from './lib/heal-engine.ts';
 import { loadPlan, NoSessionError, openState, type StatePlan } from './lib/states.ts';
 
@@ -71,11 +71,15 @@ async function withState<T>(browser: Browser, profile: AppProfile, plan: Map<str
   }
 }
 
-async function record(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>): Promise<Recorded[]> {
+type Baselines = Record<string, string[]>;
+
+async function record(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>): Promise<{ locators: Recorded[]; baselines: Baselines }> {
   const recorded = new Map<string, Recorded>();
+  const baselines: Baselines = {};
   for (const entry of registry) {
     for (const state of entry.states) {
       await withState(browser, profile, plan, state, async (page) => {
+        baselines[state] ??= await pageBaseline(page, profile.testIdAttribute);
         for (const [property, locator] of locatorsOf(entry, page)) {
           const key = `${entry.name}.${property}`;
           if (recorded.has(key) || (await locator.count()) !== 1) continue;
@@ -87,7 +91,15 @@ async function record(browser: Browser, profile: AppProfile, registry: PageObjec
       if (!recorded.has(`${entry.name}.${property}`)) console.warn(`  note: ${entry.name}.${property} was not found in any of its states (${entry.states.join(', ')})`);
     }
   }
-  return [...recorded.values()].sort((a, b) => a.key.localeCompare(b.key));
+  const locators = [...recorded.values()].sort((a, b) => a.key.localeCompare(b.key));
+  const used = new Set(locators.map((r) => r.state));
+  return { locators, baselines: Object.fromEntries(Object.entries(baselines).filter(([state]) => used.has(state)).sort(([a], [b]) => a.localeCompare(b))) };
+}
+
+function baselineOf(baselines: Baselines, state: string): ReadonlySet<string> {
+  const keys = baselines[state];
+  if (!keys) throw new Error(`No baseline recorded for state "${state}". Run: npm run heal:record`);
+  return new Set(keys);
 }
 
 /** The page's other locators that still find exactly one element. */
@@ -108,7 +120,7 @@ interface Finding {
   result: HealResult;
 }
 
-async function check(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>, recorded: Recorded[]): Promise<Finding[]> {
+async function check(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>, recorded: Recorded[], baselines: Baselines): Promise<Finding[]> {
   const findings: Finding[] = [];
   for (const entry of registry) {
     const expressions = sourceExpressions(entry);
@@ -120,7 +132,7 @@ async function check(browser: Browser, profile: AppProfile, registry: PageObject
           const locator = locators.get(item.property);
           if (locator && (await locator.count()) === 1) continue;
           const before = expressions.get(item.property) ?? '(not found in source)';
-          const result = await heal(page, item.fingerprint, profile.testIdAttribute, before.startsWith('page.getByTestId'), await working(locators, item.property));
+          const result = await heal(page, item.fingerprint, profile.testIdAttribute, before.startsWith('page.getByTestId'), await working(locators, item.property), baselineOf(baselines, state));
           findings.push({ recorded: item, file: entry.file, before, result });
         }
       });
@@ -267,11 +279,11 @@ interface Trial {
   locator: string;
   mutation: string;
   kind: Mutation['kind'];
-  outcome: 'healed-correctly' | 'healed-WRONG' | 'refused' | 'locator-still-works' | 'not-applicable';
+  outcome: 'healed-correctly' | 'healed-WRONG' | 'refused' | 'refused-nothing-to-locate-by' | 'locator-still-works' | 'not-applicable';
   detail: string;
 }
 
-async function prove(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>, recorded: Recorded[]): Promise<Trial[]> {
+async function prove(browser: Browser, profile: AppProfile, registry: PageObjectEntry[], plan: Map<string, StatePlan>, recorded: Recorded[], baselines: Baselines): Promise<Trial[]> {
   const trials: Trial[] = [];
   for (const item of recorded) {
     const entry = registry.find((e) => e.name === item.pageObject);
@@ -297,8 +309,17 @@ async function prove(browser: Browser, profile: AppProfile, registry: PageObject
         if ((await original.count()) === 1) return { ...base, outcome: 'locator-still-works', detail: 'no repair needed' };
 
         const others = await working(new Map(locatorsOf(entry, page)), item.property);
-        const result = await heal(page, item.fingerprint, profile.testIdAttribute, before.startsWith('page.getByTestId'), others);
-        if (result.outcome === 'refused') return { ...base, outcome: 'refused', detail: result.reason };
+        const result = await heal(page, item.fingerprint, profile.testIdAttribute, before.startsWith('page.getByTestId'), others, baselineOf(baselines, item.state));
+        if (result.outcome === 'refused') {
+          // After some changes the element has no test id and no role and name of its own.
+          // No locator this framework accepts can find it, so refusing is the right answer.
+          const truth = page.locator(`[${TRUTH}]`);
+          const left = mutation.kind === 'interface' && (await truth.count()) === 1 ? await fingerprint(truth, profile.testIdAttribute) : undefined;
+          const nothingLeft = left !== undefined && left.testId === '' && (left.role === '' || left.name === '');
+          return nothingLeft
+            ? { ...base, outcome: 'refused-nothing-to-locate-by', detail: 'The element is still there but has no test id and no role and name. Ask the developers for a test id.' }
+            : { ...base, outcome: 'refused', detail: result.reason };
+        }
         // eslint-disable-next-line @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call -- expression produced by our own engine
         const healed = new Function('page', `return ${result.expression}`)(page) as Locator;
         const isTruth = (await healed.count()) === 1 && (await healed.getAttribute(TRUTH)) === '1';
@@ -312,7 +333,8 @@ async function prove(browser: Browser, profile: AppProfile, registry: PageObject
 
 function proofReport(trials: Trial[]): { text: string; ok: boolean } {
   const counted = trials.filter((t) => t.outcome !== 'not-applicable' && t.outcome !== 'locator-still-works');
-  const ui = counted.filter((t) => t.kind === 'interface');
+  const unlocatable = counted.filter((t) => t.outcome === 'refused-nothing-to-locate-by').length;
+  const ui = counted.filter((t) => t.kind === 'interface' && t.outcome !== 'refused-nothing-to-locate-by');
   const bugs = counted.filter((t) => t.kind === 'bug');
   const healed = ui.filter((t) => t.outcome === 'healed-correctly').length;
   const wrong = counted.filter((t) => t.outcome === 'healed-WRONG').length;
@@ -327,6 +349,7 @@ function proofReport(trials: Trial[]): { text: string; ok: boolean } {
     '| Measure | Result | Target |',
     '|---|---|---|',
     `| Interface changes repaired correctly | ${healed} of ${ui.length} (${rate}%) | at least 80% |`,
+    `| Interface changes refused because nothing is left to locate the element by | ${unlocatable} | reported, not counted above |`,
     `| Repairs pointing at the wrong element | ${wrong} | 0 |`,
     `| Real bugs "repaired" away | ${bugsHealed} of ${bugs.length} | 0 |`,
     '',
@@ -351,20 +374,20 @@ mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 try {
   if (mode === 'record') {
-    const recorded = await record(browser, profile, registry, plan);
-    writeFileSync(fingerprintFile, JSON.stringify({ app: profile.name, locators: recorded }, null, 2) + '\n');
+    const { locators: recorded, baselines } = await record(browser, profile, registry, plan);
+    writeFileSync(fingerprintFile, JSON.stringify({ app: profile.name, locators: recorded, baselines }, null, 2) + '\n');
     console.log(`Recorded ${recorded.length} locator fingerprint(s) into ${path.relative(repoRoot, fingerprintFile)}`);
   } else {
     if (!existsSync(fingerprintFile)) throw new Error('No fingerprints yet. Run: npm run heal:record');
-    const recorded = (JSON.parse(readFileSync(fingerprintFile, 'utf8')) as { locators: Recorded[] }).locators;
+    const { locators: recorded, baselines = {} } = JSON.parse(readFileSync(fingerprintFile, 'utf8')) as { locators: Recorded[]; baselines?: Baselines };
     if (mode === 'prove') {
-      const { text, ok } = proofReport(await prove(browser, profile, registry, plan, recorded));
+      const { text, ok } = proofReport(await prove(browser, profile, registry, plan, recorded, baselines));
       writeFileSync(path.join(outDir, 'heal-proof.md'), text);
-      console.log(text.split('\n').slice(4, 9).join('\n'));
+      console.log(text.split('\n').slice(4, 10).join('\n'));
       console.log(`\nFull table: .automan/heal-proof.md\n${ok ? 'Healer proof passed.' : 'Healer proof FAILED.'}`);
       process.exitCode = ok ? 0 : 1;
     } else {
-      const findings = await check(browser, profile, registry, plan, recorded);
+      const findings = await check(browser, profile, registry, plan, recorded, baselines);
       const apply = process.argv.includes('--apply');
       const applied = apply ? applyRepairs(findings) : 0;
       writeFileSync(path.join(outDir, 'heal-report.md'), report(findings, apply));

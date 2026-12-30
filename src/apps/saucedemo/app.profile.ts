@@ -13,6 +13,8 @@ export default defineProfile({
   testIdAttribute: 'data-test',
   defaultUser: 'standard',
   signedInPath: '/inventory.html',
+  // The session cookie expires 10 minutes after sign-in.
+  sessionMaxAgeMinutes: 8,
   // The login page prints the shared demo password; keep it out of recorded evidence.
   redactTestIds: ['login-password'],
   users: {

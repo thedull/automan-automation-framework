@@ -92,12 +92,41 @@ export interface Candidate {
 /** Attribute set on elements that other, still-working locators already find. They cannot be the lost element. */
 export const CLAIMED = 'data-heal-claimed';
 
-export async function rankCandidates(page: Page, known: Fingerprint, attribute: string): Promise<Candidate[]> {
+/**
+ * How an element is known apart from the others: its test id when it has one,
+ * otherwise its role and name. Empty when it has neither.
+ */
+export function identityKey(element: Fingerprint): string {
+  if (element.testId) return `id:${element.testId}`;
+  if (element.role && element.name) return `rn:${element.role}|${element.name}`;
+  return '';
+}
+
+/** Identity keys of every visible candidate element on the page, sorted. Recorded while the locators work. */
+export async function pageBaseline(page: Page, attribute: string): Promise<string[]> {
+  const keys = new Set<string>();
+  for (const locator of await page.locator(CANDIDATE_SELECTOR(attribute)).all()) {
+    if (!(await locator.isVisible())) continue;
+    const key = identityKey(await fingerprint(locator, attribute));
+    if (key) keys.add(key);
+  }
+  return [...keys].sort();
+}
+
+/**
+ * @param baseline Identity keys of the elements that were on the page when the locator
+ *   still worked. An element that was already there under its own identity is a
+ *   different element, however similar it looks, so it is never a candidate.
+ */
+export async function rankCandidates(page: Page, known: Fingerprint, attribute: string, baseline: ReadonlySet<string> = new Set()): Promise<Candidate[]> {
+  const own = identityKey(known);
   const candidates: Candidate[] = [];
   for (const locator of await page.locator(CANDIDATE_SELECTOR(attribute)).all()) {
     if (!(await locator.isVisible())) continue;
     if ((await locator.getAttribute(CLAIMED)) !== null) continue;
     const candidate = await fingerprint(locator, attribute);
+    const key = identityKey(candidate);
+    if (key !== own && baseline.has(key)) continue;
     candidates.push({ fingerprint: candidate, locator, score: score(known, candidate) });
   }
   return candidates.sort((a, b) => b.score - a.score);

@@ -45,6 +45,12 @@ export interface AppProfile {
   defaultUser: string;
   /** Path that shows a signed-in page, used to confirm sign-in worked. */
   signedInPath: string;
+  /**
+   * How long a saved session stays valid, in minutes. Tools that reuse the saved
+   * session sign in again when it is older than this. Leave out when sessions do
+   * not expire within a working day.
+   */
+  sessionMaxAgeMinutes?: number;
   faults: FaultProfile[];
   /**
    * Test ids of elements whose own text must never be stored in evidence,

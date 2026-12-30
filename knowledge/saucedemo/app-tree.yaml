@@ -3,6 +3,32 @@
 # Checked by `npm run knowledge:check`.
 app: saucedemo
 
+components:
+  - id: header
+    purpose: Top bar of the signed-in pages, with the menu button and the cart link.
+    evidence: inventory
+    elements:
+      - { id: open-menu, kind: button, role: button, name: Open Menu, testId: open-menu, purpose: Open the side menu. The test id is on the icon inside the button. }
+      - { id: cart-link, kind: link, testId: shopping-cart-link, purpose: "Open the cart. Its accessible name carries the count, for example Cart, empty or Cart, 1 items." }
+  - id: footer
+    purpose: Footer of the signed-in pages.
+    evidence: inventory
+    elements:
+      - { id: social-x, kind: link, role: link, name: X, testId: social-x, purpose: Link to the vendor on X }
+      - { id: social-facebook, kind: link, role: link, name: Facebook, testId: social-facebook, purpose: Link to the vendor on Facebook }
+      - { id: social-linkedin, kind: link, role: link, name: LinkedIn, testId: social-linkedin, purpose: Link to the vendor on LinkedIn }
+      - { id: copyright, kind: text, testId: footer-copy, purpose: Copyright and terms line }
+  - id: side-menu
+    purpose: Side menu entries. Listed only on pages whose base evidence contains them while the menu is closed. The open menu is recorded on the catalogue.
+    evidence: menu-open
+    elements:
+      - { id: all-items, kind: link, testId: inventory-sidebar-link, purpose: Menu entry All Items }
+      - { id: dynamic-catalog, kind: link, testId: dynamic-catalog-sidebar-link, purpose: Menu entry Dynamic Catalog }
+      - { id: about, kind: link, testId: about-sidebar-link, purpose: Menu entry About }
+      - { id: logout, kind: link, testId: logout-sidebar-link, purpose: Menu entry Logout }
+      - { id: reset-app-state, kind: link, testId: reset-sidebar-link, purpose: Menu entry Reset App State }
+      - { id: close-menu, kind: button, testId: close-menu, purpose: Close the side menu }
+
 pages:
   - id: login
     title: Swag Labs
@@ -42,8 +68,205 @@ pages:
         elements:
           - { id: error, kind: alert, testId: error, purpose: Error message naming the page that needs sign-in }
           - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+      - id: signed-out
+        description: The sign-in page right after Logout was chosen in the menu. Same accessibility snapshot as the first visit.
+        evidence: signed-out
+      - id: inventory-after-sign-out
+        description: The catalogue was opened directly after signing out. The visitor is back here with an error naming the page.
+        evidence: inventory-after-sign-out
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message naming the page that needs sign-in }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
     transitions:
       - { id: submit-empty, action: Submit the form with no username, via: login-button, to: login-error-empty, status: observed, evidence: login-error-empty }
       - { id: submit-without-password, action: Submit a username with no password, via: login-button, to: login-error-password-missing, status: observed, evidence: login-error-password-missing }
       - { id: submit-unknown-credentials, action: Submit a username and password that match no account, via: login-button, to: login-error-wrong-credentials, status: observed, evidence: login-error-wrong-credentials }
       - { id: open-shop-page-signed-out, action: Open a shop page without signing in, to: login-error-direct-access, status: observed, evidence: login-error-direct-access }
+      - { id: sign-in, action: Sign in with a valid account, via: login-button, to: inventory, status: assumed, evidence: inventory, reason: "The explorer reaches the catalogue from a saved session, so no recorded step shows the form being submitted successfully." }
+      - { id: open-shop-page-after-sign-out, action: Open the catalogue directly after signing out, to: inventory-after-sign-out, status: observed, evidence: inventory-after-sign-out }
+
+  - id: inventory
+    title: Swag Labs
+    path: /inventory.html
+    auth: required
+    purpose: The catalogue. Lists the products, sorts them and adds them to the cart.
+    evidence: inventory
+    components: [header, footer, side-menu]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, inventory-container, inventory-list, inventory-item-description]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: Page heading Products }
+      - { id: sort, kind: select, role: combobox, name: Sort products, testId: product-sort-container, purpose: Choose the order of the products }
+      - { id: active-sort, kind: text, testId: active-option, purpose: Shows the chosen order }
+      - { id: product-card, kind: container, testId: inventory-item, repeats: true, purpose: "One product, the scope for its name, price and button" }
+      - { id: product-name, kind: text, testId: inventory-item-name, repeats: true, purpose: Product name }
+      - { id: product-description, kind: text, testId: inventory-item-desc, repeats: true, purpose: Product description }
+      - { id: product-price, kind: text, testId: inventory-item-price, repeats: true, purpose: Product price in dollars }
+      - { id: product-image, kind: image, testIdPattern: 'inventory-item-.+-img', repeats: true, purpose: "Product picture, one test id per product" }
+      - { id: product-image-link, kind: link, testIdPattern: 'item-\d+-img-link', repeats: true, purpose: Picture as a link to the product }
+      - { id: product-title-link, kind: link, testIdPattern: 'item-\d+-title-link', repeats: true, purpose: Name as a link to the product }
+      - { id: add-to-cart, kind: button, role: button, name: Add to cart, testIdPattern: 'add-to-cart-.+', repeats: true, purpose: "Put the product in the cart, one test id per product" }
+    states:
+      - id: inventory-sorted-name-desc
+        description: Ordered by name, Z to A.
+        evidence: inventory-sorted-name-desc
+      - id: inventory-sorted-price-asc
+        description: Ordered by price, low to high.
+        evidence: inventory-sorted-price-asc
+      - id: inventory-sorted-price-desc
+        description: Ordered by price, high to low.
+        evidence: inventory-sorted-price-desc
+      - id: inventory-item-added
+        description: One product was added. Its button now reads Remove and the cart shows 1.
+        evidence: inventory-item-added
+        elements:
+          - { id: remove, kind: button, role: button, name: Remove, testIdPattern: 'remove-.+', repeats: true, purpose: "Shown in place of Add to cart for a product in the cart" }
+          - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
+      - id: menu-open
+        description: The side menu is open over the catalogue.
+        evidence: menu-open
+        elements:
+          - { id: menu-all-items, kind: button, role: button, name: All Items, testId: inventory-sidebar-link, purpose: Menu entry All Items }
+          - { id: menu-dynamic-catalog, kind: button, role: button, name: Dynamic Catalog, testId: dynamic-catalog-sidebar-link, purpose: Menu entry Dynamic Catalog }
+          - { id: menu-about, kind: link, role: link, name: About, testId: about-sidebar-link, purpose: Link to the vendor site }
+          - { id: menu-logout, kind: button, role: button, name: Logout, testId: logout-sidebar-link, purpose: Sign out }
+          - { id: menu-reset-app-state, kind: button, role: button, name: Reset App State, testId: reset-sidebar-link, purpose: Menu entry Reset App State }
+          - { id: menu-close, kind: button, role: button, name: Close Menu, testId: close-menu, purpose: Close the side menu }
+    transitions:
+      - { id: sort-name-desc, action: Sort by name Z to A, via: sort, to: inventory-sorted-name-desc, status: observed, evidence: inventory-sorted-name-desc }
+      - { id: sort-price-asc, action: Sort by price low to high, via: sort, to: inventory-sorted-price-asc, status: observed, evidence: inventory-sorted-price-asc }
+      - { id: sort-price-desc, action: Sort by price high to low, via: sort, to: inventory-sorted-price-desc, status: observed, evidence: inventory-sorted-price-desc }
+      - { id: add-product, action: Add a product to the cart, via: add-to-cart, to: inventory-item-added, status: observed, evidence: inventory-item-added }
+      - { id: open-product, action: Open a product by its name, via: product-title-link, to: item-detail, status: observed, evidence: item-detail }
+      - { id: show-menu, action: Open the side menu from the header, to: menu-open, status: observed, evidence: menu-open }
+      - { id: sign-out, action: Choose Logout in the side menu, via: menu-logout, to: signed-out, status: observed, evidence: signed-out }
+      - { id: open-cart-with-item, action: Open the cart from the header after adding a product, to: cart-with-item, status: observed, evidence: cart-with-item }
+      - { id: open-cart-address, action: Open the cart address with nothing added, to: cart, status: observed, evidence: cart-empty }
+
+  - id: item-detail
+    title: Swag Labs
+    path: /inventory-item.html
+    auth: required
+    purpose: One product on its own page. The product is chosen by the id in the query string.
+    evidence: item-detail
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, inventory-container]
+    elements:
+      - { id: back-to-products, kind: button, role: button, name: Back to products, testId: back-to-products, purpose: Return to the catalogue }
+      - { id: product-card, kind: container, testId: inventory-item, purpose: The product shown }
+      - { id: product-name, kind: text, testId: inventory-item-name, purpose: Product name }
+      - { id: product-description, kind: text, testId: inventory-item-desc, purpose: Product description }
+      - { id: product-price, kind: text, testId: inventory-item-price, purpose: Product price in dollars }
+      - { id: product-image, kind: image, testIdPattern: 'item-.+-img', purpose: "Product picture, test id varies by product" }
+      - { id: add-to-cart, kind: button, role: button, name: Add to cart, testId: add-to-cart, purpose: Put this product in the cart }
+
+  - id: cart
+    title: Swag Labs
+    path: /cart.html
+    auth: required
+    purpose: The products chosen so far, and the way into checkout.
+    evidence: cart-empty
+    components: [header, footer, side-menu]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, cart-contents-container, cart-list, cart-quantity-label, cart-desc-label]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: Page heading Your Cart }
+      - { id: continue-shopping, kind: button, role: button, name: Continue Shopping, testId: continue-shopping, purpose: Leave the cart and keep shopping }
+      - { id: checkout, kind: button, role: button, name: Checkout, testId: checkout, purpose: Start checkout }
+    states:
+      - id: cart-with-item
+        description: The cart holds one product with quantity 1.
+        evidence: cart-with-item
+        elements:
+          - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
+          - { id: cart-line, kind: container, testId: inventory-item, repeats: true, purpose: One product in the cart }
+          - { id: order-quantity, kind: text, testId: item-quantity, repeats: true, purpose: Quantity of the line }
+          - { id: product-name, kind: text, testId: inventory-item-name, repeats: true, purpose: Product name of the line }
+          - { id: product-description, kind: text, testId: inventory-item-desc, repeats: true, purpose: Product description of the line }
+          - { id: product-price, kind: text, testId: inventory-item-price, repeats: true, purpose: Product price of the line }
+          - { id: product-title-link, kind: link, testIdPattern: 'item-\d+-title-link', repeats: true, purpose: "Product name as a link, one per product" }
+          - { id: remove, kind: button, role: button, name: Remove, testIdPattern: 'remove-.+', repeats: true, purpose: "Take the product out of the cart, one test id per product" }
+    transitions:
+      - { id: start-checkout, action: Start checkout with a product in the cart, via: checkout, to: checkout-information, status: observed, evidence: checkout-information }
+
+  - id: checkout-information
+    title: Swag Labs
+    path: /checkout-step-one.html
+    auth: required
+    purpose: Checkout step one. Collects the buyer's first name, last name and postal code.
+    evidence: checkout-information
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, checkout-info-container]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: "Page heading Checkout: Your Information" }
+      - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
+      - { id: first-name, kind: input, role: textbox, name: First Name, testId: firstName, purpose: Buyer's first name }
+      - { id: last-name, kind: input, role: textbox, name: Last Name, testId: lastName, purpose: Buyer's last name }
+      - { id: postal-code, kind: input, role: textbox, name: Zip/Postal Code, testId: postalCode, purpose: Buyer's postal code }
+      - { id: cancel, kind: button, role: button, name: Cancel, testId: cancel, purpose: Leave checkout }
+      - { id: continue, kind: button, role: button, name: Continue, testId: continue, purpose: Submit the details }
+    states:
+      - id: checkout-information-error-empty
+        description: Submitted empty. The error asks for the first name.
+        evidence: checkout-information-error-empty
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message for refused buyer details }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+      - id: checkout-information-error-last-name
+        description: First name given, the rest empty. The error asks for the last name.
+        evidence: checkout-information-error-last-name
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message for refused buyer details }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+      - id: checkout-information-error-postal-code
+        description: Postal code missing. The error asks for it.
+        evidence: checkout-information-error-postal-code
+        elements:
+          - { id: error, kind: alert, testId: error, purpose: Error message for refused buyer details }
+          - { id: error-dismiss, kind: button, role: button, name: Dismiss error, testId: error-button, purpose: Close the error message }
+    transitions:
+      - { id: continue-empty, action: Continue with no details, via: continue, to: checkout-information-error-empty, status: observed, evidence: checkout-information-error-empty }
+      - { id: continue-without-last-name, action: Continue with only a first name, via: continue, to: checkout-information-error-last-name, status: observed, evidence: checkout-information-error-last-name }
+      - { id: continue-without-postal-code, action: Continue without a postal code, via: continue, to: checkout-information-error-postal-code, status: observed, evidence: checkout-information-error-postal-code }
+      - { id: continue-complete, action: Continue with all three details, via: continue, to: checkout-overview, status: observed, evidence: checkout-overview }
+
+  - id: checkout-overview
+    title: Swag Labs
+    path: /checkout-step-two.html
+    auth: required
+    purpose: Checkout step two. Shows the order, payment and shipping information and the totals before finishing.
+    evidence: checkout-overview
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, checkout-summary-container, cart-list, cart-quantity-label, cart-desc-label, payment-info-label, shipping-info-label, total-info-label]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: "Page heading Checkout: Overview" }
+      - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
+      - { id: order-line, kind: container, testId: inventory-item, repeats: true, purpose: One product in the order }
+      - { id: order-quantity, kind: text, testId: item-quantity, repeats: true, purpose: Quantity of the line }
+      - { id: product-name, kind: text, testId: inventory-item-name, repeats: true, purpose: Product name of the line }
+      - { id: product-description, kind: text, testId: inventory-item-desc, repeats: true, purpose: Product description of the line }
+      - { id: product-price, kind: text, testId: inventory-item-price, repeats: true, purpose: Product price of the line }
+      - { id: product-title-link, kind: link, testIdPattern: 'item-\d+-title-link', repeats: true, purpose: "Product name as a link, one per product" }
+      - { id: payment-information, kind: text, testId: payment-info-value, purpose: Payment information shown for the order }
+      - { id: shipping-information, kind: text, testId: shipping-info-value, purpose: Shipping information shown for the order }
+      - { id: item-total, kind: text, testId: subtotal-label, purpose: Total of the products before tax }
+      - { id: tax, kind: text, testId: tax-label, purpose: Tax amount }
+      - { id: total, kind: text, testId: total-label, purpose: Amount including tax }
+      - { id: cancel, kind: button, role: button, name: Cancel, testId: cancel, purpose: Leave checkout without ordering }
+      - { id: finish, kind: button, role: button, name: Finish, testId: finish, purpose: Place the order }
+    transitions:
+      - { id: finish-order, action: Finish the order, via: finish, to: checkout-complete, status: observed, evidence: checkout-complete }
+
+  - id: checkout-complete
+    title: Swag Labs
+    path: /checkout-complete.html
+    auth: required
+    purpose: Confirms that the order was placed.
+    evidence: checkout-complete
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, checkout-complete-container]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: "Page heading Checkout: Complete!" }
+      - { id: confirmation-image, kind: image, role: img, name: Pony Express, testId: pony-express, purpose: Delivery picture }
+      - { id: confirmation-heading, kind: text, role: heading, name: "Thank you for your order!", testId: complete-header, purpose: Thanks the buyer }
+      - { id: confirmation-text, kind: text, testId: complete-text, purpose: Says the order has been dispatched }
+      - { id: back-home, kind: button, role: button, name: Back Home, testId: back-to-products, purpose: Return to the shop }
+      - { id: generate-pdf, kind: button, role: button, name: Generate PDF order, testId: generate-pdf-order, purpose: Offer a PDF of the order. Its result is not recorded. }

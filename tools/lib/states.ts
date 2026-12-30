@@ -3,7 +3,8 @@
  * browser page in any of its states.
  */
 import { selectors, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
-import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import type { AppProfile } from '../../src/core/app-profile.ts';
@@ -79,6 +80,24 @@ export function loadPlan(profile: AppProfile): { states: StatePlan[]; byId: Map<
   return { states, byId };
 }
 
+/**
+ * Wait until the page stops changing: two consecutive reads of the address and
+ * the accessibility tree agree. Client-side navigation fires no load event, so
+ * without this a state can be captured halfway through a route change.
+ */
+export async function settle(page: Page, timeoutMs = 10_000): Promise<void> {
+  const read = async (): Promise<string> => page.url() + '\n' + (await page.locator('body').ariaSnapshot());
+  const deadline = Date.now() + timeoutMs;
+  let previous = await read();
+  while (Date.now() < deadline) {
+    await new Promise((done) => setTimeout(done, 150));
+    const current = await read();
+    if (current === previous) return;
+    previous = current;
+  }
+  throw new Error(`Page did not settle within ${String(timeoutMs)} ms`);
+}
+
 export interface OpenState {
   context: BrowserContext;
   page: Page;
@@ -88,6 +107,18 @@ export interface OpenState {
 
 export class NoSessionError extends Error {}
 
+/**
+ * Sign in again when the saved session is older than the app says sessions last.
+ * Runs the tests' own setup project, so there is one way to sign in.
+ */
+function refreshSessionIfStale(profile: AppProfile, file: string): void {
+  const maxAge = profile.sessionMaxAgeMinutes;
+  if (maxAge === undefined) return;
+  if ((Date.now() - statSync(file).mtimeMs) / 60_000 < maxAge) return;
+  const run = spawnSync('npx', ['playwright', 'test', '--project=setup', '--reporter=dot'], { cwd: repoRoot, stdio: 'ignore' });
+  if (run.status !== 0) throw new NoSessionError(`the saved session expired and signing in again failed (run: npx playwright test --project=setup)`);
+}
+
 /** Open a fresh context, go to the state's start path and replay its steps. The caller closes the context. */
 export async function openState(browser: Browser, profile: AppProfile, plan: Map<string, StatePlan>, id: string): Promise<OpenState> {
   selectors.setTestIdAttribute(profile.testIdAttribute);
@@ -96,6 +127,7 @@ export async function openState(browser: Browser, profile: AppProfile, plan: Map
   if (auth !== 'none') {
     storageState = authFile(profile.name, auth);
     if (!existsSync(storageState)) throw new NoSessionError(`no saved session for user "${auth}" (run the tests once to sign in)`);
+    refreshSessionIfStale(profile, storageState);
   }
   const context = await browser.newContext({
     baseURL: resolveBaseURL(profile),
@@ -108,6 +140,7 @@ export async function openState(browser: Browser, profile: AppProfile, plan: Map
     await page.goto(startPath);
     for (const step of steps) await runStep(page, step);
     await page.waitForLoadState('load');
+    await settle(page);
     return { context, page, auth, blocked };
   } catch (error) {
     await context.close();

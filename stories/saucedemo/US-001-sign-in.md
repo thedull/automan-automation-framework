@@ -5,9 +5,6 @@ status: provisional
 priority: high
 xray: ""
 rules: [BR-001, BR-002, BR-003, BR-004]
-pending:
-  AC6: needs the saved session and credentials file; not explored yet
-  AC7: needs the credentials file; the locked-out message has not been observed yet
 ---
 
 # US-001 Sign in to the shop
@@ -29,4 +26,4 @@ pending:
 ## Notes
 
 - Evidence: `login`, `login-error-empty`, `login-error-password-missing`, `login-error-wrong-credentials`, `login-error-direct-access`.
-- AC7 wording is assumed until the message is observed.
+- AC7 observed: the page shows "Epic sadface: Sorry, this user has been locked out."
