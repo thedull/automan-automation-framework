@@ -30,7 +30,7 @@ Keep the map true.
    npm run knowledge:drift
    ```
 
-   **Expected** when in step: `No drift: 22 state(s) match the committed evidence.` (fewer states if some were skipped) Otherwise `Drift in N file(s):` with one line per file.
+   **Expected** when in step: `No drift: 31 state(s) match the committed evidence.` (fewer states if some were skipped) Otherwise `Drift in N file(s):` with one line per file.
 
 2. Ask whether the change was intended. If not, stop and report it.
 3. Record again.

@@ -23,6 +23,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { AppProfile } from '../src/core/app-profile.ts';
 import { loadEnvFiles, loadProfile, repoRoot } from '../src/core/config/env.ts';
+import { redact, sensitiveStrings } from './lib/capture.ts';
 import { loadPlan, NoSessionError, openState, type StatePlan } from './lib/states.ts';
 
 interface ElementRecord {
@@ -63,28 +64,6 @@ async function collectElements(page: Page, attribute: string): Promise<ElementRe
     records.push({ testId: facts.testId, tag: facts.tag, type: facts.type, aria, text: facts.text });
   }
   return records.sort((a, b) => a.testId.localeCompare(b.testId) || a.text.localeCompare(b.text));
-}
-
-/** Strings that must not be written to evidence: password values and the own text of redacted elements. */
-async function sensitiveStrings(page: Page, profile: AppProfile): Promise<string[]> {
-  const found = new Set<string>();
-  for (const user of Object.values(profile.users)) {
-    const value = process.env[user.passwordEnv];
-    if (value) found.add(value);
-  }
-  for (const testId of profile.redactTestIds ?? []) {
-    for (const element of await page.locator(`[${profile.testIdAttribute}="${testId}"]`).all()) {
-      const texts = await element.evaluate((node) =>
-        [...node.childNodes].filter((child) => child.nodeType === 3).map((child) => (child.textContent ?? '').trim()),
-      );
-      for (const text of texts) if (text.length > 0) found.add(text);
-    }
-  }
-  return [...found].sort((a, b) => b.length - a.length);
-}
-
-function redact(text: string, sensitive: string[]): string {
-  return sensitive.reduce((result, secret) => result.split(secret).join('[REDACTED]'), text);
 }
 
 async function capture(browser: Browser, profile: AppProfile, plan: Map<string, StatePlan>, state: StatePlan, outDir: string): Promise<StateRecord | string> {

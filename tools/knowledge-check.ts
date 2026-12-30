@@ -5,11 +5,13 @@
  *  - every `evidence` reference names a recorded state
  *  - every element in the tree is really present in its evidence
  *  - reports test ids seen in evidence that the tree does not cover
+ *  - reports what free discovery found that the knowledge does not hold (discovery.json)
+ *  - reports business rules that no story refers to
  *
  * Run: npm run knowledge:check     (add --strict to fail on uncovered test ids)
  */
 import { Ajv } from 'ajv';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { activeAppName, repoRoot } from '../src/core/config/env.ts';
@@ -201,9 +203,71 @@ if (ontology && tree) {
   }
 }
 
+// ---- Free discovery: what the crawl found that the knowledge does not hold ----
+interface Discovery {
+  limits: { truncated: boolean };
+  summary: { states: number; statesNew: number; outcomesNew: number; actionsFailed: number };
+  states: { id: string; path: string; known: string | null; accepted: string | null; sameOverlayAs: string | null; controls: { role: string; name: string; testId: string | null }[] }[];
+  edges: { from: string; action: string; kind: string; recordedAs: string | null; accepted: string | null }[];
+  access: { path: string; openToSignedOut: boolean }[];
+  planStatesNotReached: string[];
+}
+const discoveryFile = path.join(dir, 'discovery.json');
+let discoveryLine = 'free discovery has not been run (npm run discover)';
+if (existsSync(discoveryFile) && tree) {
+  const found = JSON.parse(readFileSync(discoveryFile, 'utf8')) as Discovery;
+  const byId = new Map(found.states.map((s) => [s.id, s]));
+  const resolved = (s: Discovery['states'][number]): boolean => s.known !== null || s.accepted !== null || (s.sameOverlayAs !== null && resolved(byId.get(s.sameOverlayAs) ?? s));
+  for (const state of found.states.filter((s) => !resolved(s))) notes.push(`discovery: state ${state.id} at ${state.path} is in neither the explore plan nor discovery.review.yaml`);
+  for (const edge of found.edges.filter((e) => e.kind === 'variation' && e.recordedAs === null && e.accepted === null)) notes.push(`discovery: result of "${edge.action}" from ${edge.from} is not recorded`);
+  for (const state of found.states) if (state.known !== null && !recorded.has(state.known)) problems.push(`discovery.json refers to state "${state.known}" that is no longer recorded; run npm run discover`);
+  if (found.limits.truncated) notes.push('discovery: the crawl stopped at its state limit, so the app may hold more than was found');
+  // A page that needs sign-in must be closed to a signed-out visitor.
+  for (const page of tree.pages as (Block & { path?: string; auth?: string })[]) {
+    const probe = found.access.find((a) => a.path === page.path);
+    if (page.auth === 'required' && probe?.openToSignedOut) problems.push(`${page.id}: the map says sign-in is required, but discovery opened ${probe.path} signed out`);
+  }
+  // Every control a user is offered in a mapped state should be in the map.
+  const components = new Map((tree.components ?? []).map((c) => [c.id, c]));
+  let controls = 0;
+  let mapped = 0;
+  for (const state of found.states) {
+    if (state.known === null) continue;
+    const blocks = tree.pages.filter((b) => b.evidence === state.known || (b.states ?? []).some((s) => s.evidence === state.known));
+    const elements = blocks.flatMap((b) => [...b.elements, ...(b.states ?? []).flatMap((s) => s.elements ?? []), ...(b.components ?? []).flatMap((id) => components.get(id)?.elements ?? [])]);
+    const ignore = blocks.flatMap((b) => b.ignoreTestIds ?? []).map((p) => new RegExp(`^${p}$`));
+    const missing: string[] = [];
+    for (const control of new Map(state.controls.map((c) => [`${c.role} "${c.name}" ${c.testId ?? ''}`, c])).values()) {
+      controls += 1;
+      const hit = elements.some(
+        (e) =>
+          (control.testId !== null && (e.testId === control.testId || (e.testIdPattern !== undefined && new RegExp(`^${e.testIdPattern}$`).test(control.testId)))) ||
+          (e.role === control.role && e.name === control.name),
+      );
+      if (hit || (control.testId !== null && ignore.some((p) => p.test(control.testId ?? '')))) mapped += 1;
+      else missing.push(`${control.role} "${control.name}"${control.testId ? ` [${control.testId}]` : ''}`);
+    }
+    if (blocks.length > 0 && missing.length > 0) notes.push(`discovery: controls of state "${state.known}" not in the map: ${missing.join(', ')}`);
+  }
+  discoveryLine = `free discovery: ${String(found.summary.states)} state(s), ${String(found.summary.statesNew)} new, ${String(found.summary.outcomesNew)} unrecorded result(s), controls in the map ${String(mapped)}/${String(controls)}, plan states it did not reach: ${String(found.planStatesNotReached.length)}`;
+}
+
+// ---- Business rules nobody wrote a story for ----
+if (ontology) {
+  const storiesDir = path.join(repoRoot, 'stories', app);
+  const cited = new Set<string>();
+  if (existsSync(storiesDir)) {
+    for (const file of readdirSync(storiesDir).filter((f) => f.endsWith('.md'))) {
+      for (const match of readFileSync(path.join(storiesDir, file), 'utf8').matchAll(/\bBR-\d+\b/g)) cited.add(match[0]);
+    }
+  }
+  for (const rule of ontology.rules) if (!cited.has(rule.id)) notes.push(`ontology: rule ${rule.id} is in no story, so nothing tests it`);
+}
+
 const coverage = seenIds === 0 ? 100 : Math.round((coveredIds / seenIds) * 100);
 for (const note of notes) console.warn(`  note: ${note}`);
 console.log(`Knowledge check for "${app}": ${recorded.size} recorded state(s), test id coverage ${coverage}% (${coveredIds}/${seenIds}).`);
+console.log(`  ${discoveryLine}`);
 if (problems.length > 0 || (strict && notes.length > 0)) {
   for (const problem of problems) console.error(`  error: ${problem}`);
   console.error(`Knowledge check failed: ${problems.length} error(s)${strict ? `, ${notes.length} uncovered note(s)` : ''}.`);

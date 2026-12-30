@@ -1,0 +1,121 @@
+[
+  {
+    "testId": "cancel",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Cancel\"",
+    "text": "Cancel"
+  },
+  {
+    "testId": "checkout-info-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "Cancel"
+  },
+  {
+    "testId": "continue",
+    "tag": "input",
+    "type": "submit",
+    "aria": "button \"Continue\"",
+    "text": ""
+  },
+  {
+    "testId": "firstName",
+    "tag": "input",
+    "type": "text",
+    "aria": "textbox \"First Name\"",
+    "text": ""
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsCh"
+  },
+  {
+    "testId": "lastName",
+    "tag": "input",
+    "type": "text",
+    "aria": "textbox \"Last Name\"",
+    "text": ""
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "postalCode",
+    "tag": "input",
+    "type": "text",
+    "aria": "textbox \"Zip/Postal Code\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Checkout: Your Information\"",
+    "text": "Checkout: Your Information"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"Checkout: Your Information\"",
+    "text": "Checkout: Your Information"
+  }
+]

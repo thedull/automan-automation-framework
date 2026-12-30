@@ -1,0 +1,177 @@
+[
+  {
+    "testId": "cancel",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Cancel\"",
+    "text": "Cancel"
+  },
+  {
+    "testId": "cart-desc-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Description",
+    "text": "Description"
+  },
+  {
+    "testId": "cart-list",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY Description",
+    "text": "QTYDescription"
+  },
+  {
+    "testId": "cart-quantity-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: QTY",
+    "text": "QTY"
+  },
+  {
+    "testId": "checkout-summary-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "QTYDescriptionPayment Information:SauceCard #31337Shipping Information:Free Pony"
+  },
+  {
+    "testId": "finish",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Finish\"",
+    "text": "Finish"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsCh"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "payment-info-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Payment Information:\"",
+    "text": "Payment Information:"
+  },
+  {
+    "testId": "payment-info-value",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"SauceCard #31337\"",
+    "text": "SauceCard #31337"
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Checkout: Overview\"",
+    "text": "Checkout: Overview"
+  },
+  {
+    "testId": "shipping-info-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Shipping Information:\"",
+    "text": "Shipping Information:"
+  },
+  {
+    "testId": "shipping-info-value",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Free Pony Express Delivery!",
+    "text": "Free Pony Express Delivery!"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "subtotal-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Item total: $0\"",
+    "text": "Item total: $0"
+  },
+  {
+    "testId": "tax-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Tax: $0.00\"",
+    "text": "Tax: $0.00"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"Checkout: Overview\"",
+    "text": "Checkout: Overview"
+  },
+  {
+    "testId": "total-info-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Price Total",
+    "text": "Price Total"
+  },
+  {
+    "testId": "total-label",
+    "tag": "div",
+    "type": null,
+    "aria": "text: \"Total: $0.00\"",
+    "text": "Total: $0.00"
+  }
+]

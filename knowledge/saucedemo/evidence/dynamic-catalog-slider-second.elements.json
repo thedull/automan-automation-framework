@@ -1,0 +1,163 @@
+[
+  {
+    "testId": "dynamic-catalog-slider-container",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": "Sauce Labs Bolt T-Shirt$15.99"
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-0",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-1",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Sauce Labs Bolt T-Shirt\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-2",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Sauce Labs Onesie\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-3",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Test.allTheThings() T-Shirt (Red)\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-4",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dot-5",
+    "tag": "button",
+    "type": "button",
+    "aria": "button \"Show Sauce Labs Fleece Jacket\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-dots",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Show Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-item",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": "Sauce Labs Bolt T-Shirt$15.99"
+  },
+  {
+    "testId": "dynamic-catalog-slider-item-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": ""
+  },
+  {
+    "testId": "dynamic-catalog-slider-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bolt T-Shirt",
+    "text": "Sauce Labs Bolt T-Shirt"
+  },
+  {
+    "testId": "dynamic-catalog-slider-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsDy"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Slider",
+    "text": "Dynamic Catalog - Slider"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Slider",
+    "text": "Dynamic Catalog - Slider"
+  }
+]

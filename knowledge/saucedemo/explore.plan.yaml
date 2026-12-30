@@ -140,3 +140,62 @@ states:
     from: signed-out
     steps:
       - goto: /inventory.html
+
+  # ---- Found by free discovery (npm run discover) ----
+
+  - id: menu-dynamic-catalog
+    description: Side menu with the Dynamic Catalog entry opened, showing three more entries
+    from: menu-open
+    steps:
+      - click: { testId: dynamic-catalog-sidebar-link }
+
+  - id: dynamic-catalog-lazy-load
+    description: Dynamic catalogue that loads products as the shopper scrolls
+    from: menu-dynamic-catalog
+    steps:
+      - click: { testId: dynamic-catalog-lazy-load-link }
+
+  - id: dynamic-catalog-spinner
+    description: Dynamic catalogue that shows a loading indicator before the products
+    from: menu-dynamic-catalog
+    steps:
+      - click: { testId: dynamic-catalog-spinner-link }
+
+  - id: dynamic-catalog-slider
+    description: Dynamic catalogue that shows one product at a time
+    from: menu-dynamic-catalog
+    steps:
+      - click: { testId: dynamic-catalog-slider-link }
+
+  - id: dynamic-catalog-slider-second
+    description: Dynamic catalogue slider moved to another product
+    from: dynamic-catalog-slider
+    steps:
+      - click: { testId: dynamic-catalog-slider-dot-1 }
+
+  - id: inventory-two-items-added
+    description: Catalogue after two products were added to the cart
+    from: inventory-item-added
+    steps:
+      - click: { testId: add-to-cart-sauce-labs-bike-light }
+
+  - id: item-detail-added
+    description: Detail page of a product that is in the cart
+    from: item-detail
+    steps:
+      - click: { testId: add-to-cart }
+
+  - id: checkout-information-empty-cart
+    description: Checkout step one started with nothing in the cart
+    from: cart-empty
+    steps:
+      - click: { testId: checkout }
+
+  - id: checkout-overview-empty-cart
+    description: Checkout step two with nothing in the cart
+    from: checkout-information-empty-cart
+    steps:
+      - fill: { testId: firstName, value: Test }
+      - fill: { testId: lastName, value: Test }
+      - fill: { testId: postalCode, value: '12345' }
+      - click: { testId: continue }

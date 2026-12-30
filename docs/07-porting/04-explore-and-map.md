@@ -1,6 +1,6 @@
 # Record the application and write its map
 
-> **Status:** `Working`. The steps here were run on one public page of a new pack; signed-in states were run on the practice app (22 states).
+> **Status:** `Working`. The steps here were run on one public page of a new pack; signed-in states were run on the practice app (31 states).
 > **Audience:** QE and Agent
 > **Time:** about 1 to 3 hours (estimate, not measured)
 
@@ -100,4 +100,5 @@ The explorer opens the profile's `baseURL`, or `BASE_URL` when that variable is 
 ## Done when
 
 - A second `npm run explore` changes nothing.
+- `npm run discover` reports no new state and no unrecorded result. Read the safety note in [explore and map](../03-stages/01-explore-and-map.md) before the first run on a real application.
 - `npm run knowledge:check` passes and no `PLACEHOLDER` text is left.

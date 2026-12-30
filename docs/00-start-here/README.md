@@ -78,7 +78,9 @@ The practice app pack is `saucedemo`, for the public demo shop Sauce Demo. `auto
 | Host guard and fault injection | Working | The guard runs in every test; a fault is on only when `FAULT` is set |
 | Traceability, fault check, gates and evidence report | Working | Without a saved session they cover public tests only |
 | Locator check and healing (`npm run heal`, `npm run test:heal`) | Working | 30 locators; the proof repairs 83% of locatable changes with 0 wrong repairs |
-| Explorer, knowledge files, drift check, `npm run diagrams` | Working | 22 states; 7 pages in the application tree; rules BR-001 to BR-016, three assumed |
+| Explorer, knowledge files, drift check, `npm run diagrams` | Working | 31 states; 10 pages in the application tree; rules BR-001 to BR-019, two assumed |
+| Visual review, `npm run visual:review` | Working, advisory | A local vision model reviewed all 31 states in 8 minutes. Rule hints useful, element hints noisy. Not a gate |
+| Free discovery, `npm run discover` | Working | Uses the app on its own and reports what the map lacks. Three identical runs on the practice app. Not yet run on a second app |
 | Handbook check (`npm run docs:check`) | Working | |
 | Stories US-001 to US-005 and their `.feature` files | Working | All `provisional`. 30 criteria; the 3 of US-005 are pending, held for the first pipeline run |
 | Sign-in setup, saved sessions, seed test | Working | The practice session lasts 10 minutes; tools sign in again after 8 |

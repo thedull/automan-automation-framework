@@ -17,7 +17,7 @@ Goal: from an approved story to a pull request a QE can approve from evidence, w
 
 ## Steps
 
-1. **Explore what the story touches.** If a page or state is missing from `knowledge/<app>/app-tree.yaml`, find it with the Playwright browser tools, add the route to `knowledge/<app>/explore.plan.yaml`, run `npm run explore`, then update the tree and the ontology. `npm run knowledge:check` must pass.
+1. **Explore what the story touches.** If a page or state is missing from `knowledge/<app>/app-tree.yaml`, find it with the Playwright browser tools, add the route to `knowledge/<app>/explore.plan.yaml`, run `npm run explore`, then update the tree and the ontology. `npm run knowledge:check` must pass. When you add a page, run `npm run discover` afterwards and deal with what it reports for that page.
 2. **Plan.** Use the `playwright-test-planner` agent with the matching seed test to write `specs/<app>/US-NNN.md`, one section per criterion.
 3. **Page objects.** Add or extend page objects and components under `src/apps/<app>/`. Register them in `pages/index.ts` and expose them through the app's fixtures.
 4. **Tests.** Use the `playwright-test-generator` agent. Each test:

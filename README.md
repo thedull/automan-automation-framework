@@ -56,6 +56,8 @@ Signed-in tests need credentials in `~/.config/automan/.env`; see `.env.example`
 | `npm run heal` / `npm run heal -- --apply` | Check locators / repair them in the page objects |
 | `npm run heal:record` | Record locator fingerprints while the locators work |
 | `npm run explore` / `npm run knowledge:drift` | Record the app's states / compare them with the live app |
+| `npm run discover` | Use the app freely and report what the map is missing |
+| `VISION_MODEL=<name> npm run visual:review` | Optional: a local vision model looks at each state and suggests what the map and ontology lack |
 | `npm run diagrams` / `npm run docs:check` | Redraw generated pages / check links and diagrams |
 | `npm run scan:artifacts` | Search reports and traces for password values |
 | `npm run new-app -- <name>` | Create a new app pack |

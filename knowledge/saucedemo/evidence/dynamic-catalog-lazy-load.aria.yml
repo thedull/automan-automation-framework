@@ -1,0 +1,34 @@
+- banner:
+  - button "Open Menu"
+  - img "Open Menu"
+  - text: Swag Labs
+  - button "Cart, empty"
+  - text: Dynamic Catalog - Lazy Load
+- img "Sauce Labs Bike Light"
+- text: Sauce Labs Bike Light $9.99
+- img "Sauce Labs Bolt T-Shirt (XS)"
+- text: Sauce Labs Bolt T-Shirt (XS) $15.99
+- img "Sauce Labs Onesie"
+- text: Sauce Labs Onesie $7.99
+- img "Test.allTheThings() T-Shirt (Red) (XS)"
+- text: Test.allTheThings() T-Shirt (Red) (XS) $15.99
+- img "Sauce Labs Backpack"
+- text: Sauce Labs Backpack $29.99
+- img "Sauce Labs Fleece Jacket (XS)"
+- text: Sauce Labs Fleece Jacket (XS) $49.99
+- img "Sauce Labs Fleece Jacket (S)"
+- text: Sauce Labs Fleece Jacket (S) $49.99
+- img "Sauce Labs Fleece Jacket (M)"
+- text: Sauce Labs Fleece Jacket (M) $49.99 Loading… Loading… Loading… Loading…
+- contentinfo:
+  - list:
+    - listitem:
+      - link "X":
+        - /url: https://x.com/saucelabs
+    - listitem:
+      - link "Facebook":
+        - /url: https://www.facebook.com/saucelabs
+    - listitem:
+      - link "LinkedIn":
+        - /url: https://www.linkedin.com/company/sauce-labs/
+  - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy

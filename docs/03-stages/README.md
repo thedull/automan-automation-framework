@@ -24,7 +24,7 @@ flowchart TD
 
 | Stage | Input | Output | Owner | Gate | Command | Status |
 |---|---|---|---|---|---|---|
-| [1 Explore and map](01-explore-and-map.md) | Running app | `knowledge/<app>/` | Agent | Knowledge check, drift | `npm run explore` | `Working` (22 states, sign-in and signed-in pages) |
+| [1 Explore and map](01-explore-and-map.md) | Running app | `knowledge/<app>/` | Agent | Knowledge check, drift | `npm run explore`, `npm run discover` | `Working` (31 states on 10 pages; free discovery finds nothing the map lacks) |
 | [2 Draft the story](02-draft-story.md) | Idea or manual test case | Story and `.feature` file | QE, agent helps | Traceability | `npm run trace` | `Working` (five provisional stories exist) |
 | [3 Approve](03-approve.md) | Draft story | `status: approved` | QE only | `automate` refuses unapproved | `npm run automate -- US-NNN --dry-run` | `Working` |
 | [4 Plan](04-plan.md) | Approved story | `specs/<app>/US-NNN.md` | Agent | None | agent step | `Planned` (no plan file yet) |

@@ -22,9 +22,12 @@ flowchart LR
     inventory_sorted_price_desc(["inventory-sorted-price-desc"])
     inventory_item_added(["inventory-item-added"])
     menu_open(["menu-open"])
+    menu_dynamic_catalog(["menu-dynamic-catalog"])
+    inventory_two_items_added(["inventory-two-items-added"])
   end
   subgraph item_detail_g["item-detail  /inventory-item.html"]
     item_detail["item-detail"]
+    item_detail_added(["item-detail-added"])
   end
   subgraph cart_g["cart  /cart.html"]
     cart["cart"]
@@ -32,15 +35,27 @@ flowchart LR
   end
   subgraph checkout_information_g["checkout-information  /checkout-step-one.html"]
     checkout_information["checkout-information"]
+    checkout_information_empty_cart(["checkout-information-empty-cart"])
     checkout_information_error_empty(["checkout-information-error-empty"])
     checkout_information_error_last_name(["checkout-information-error-last-name"])
     checkout_information_error_postal_code(["checkout-information-error-postal-code"])
   end
   subgraph checkout_overview_g["checkout-overview  /checkout-step-two.html"]
     checkout_overview["checkout-overview"]
+    checkout_overview_empty_cart(["checkout-overview-empty-cart"])
   end
   subgraph checkout_complete_g["checkout-complete  /checkout-complete.html"]
     checkout_complete["checkout-complete"]
+  end
+  subgraph dynamic_catalog_lazy_load_g["dynamic-catalog-lazy-load  /dynamic-catalog-lazy-load.html"]
+    dynamic_catalog_lazy_load["dynamic-catalog-lazy-load"]
+  end
+  subgraph dynamic_catalog_spinner_g["dynamic-catalog-spinner  /dynamic-catalog-spinner.html"]
+    dynamic_catalog_spinner["dynamic-catalog-spinner"]
+  end
+  subgraph dynamic_catalog_slider_g["dynamic-catalog-slider  /dynamic-catalog-slider.html"]
+    dynamic_catalog_slider["dynamic-catalog-slider"]
+    dynamic_catalog_slider_second(["dynamic-catalog-slider-second"])
   end
   login -->|"Submit the form with no username"| login_error_empty
   login -->|"Submit a username with no password"| login_error_password_missing
@@ -54,15 +69,24 @@ flowchart LR
   inventory -->|"Add a product to the cart"| inventory_item_added
   inventory -->|"Open a product by its name"| item_detail
   inventory -->|"Open the side menu from the header"| menu_open
+  inventory -->|"Add a second product to the cart"| inventory_two_items_added
+  inventory -->|"Choose Dynamic Catalog in the side menu"| menu_dynamic_catalog
+  inventory -->|"Choose Lazy Load under Dynamic Catalog"| dynamic_catalog_lazy_load
+  inventory -->|"Choose Spinner under Dynamic Catalog"| dynamic_catalog_spinner
+  inventory -->|"Choose Slider under Dynamic Catalog"| dynamic_catalog_slider
   inventory -->|"Choose Logout in the side menu"| signed_out
   inventory -->|"Open the cart from the header after adding a product"| cart_with_item
   inventory -->|"Open the cart address with nothing added"| cart
+  item_detail -->|"Add the product to the cart from its page"| item_detail_added
   cart -->|"Start checkout with a product in the cart"| checkout_information
+  cart -->|"Start checkout with nothing in the cart"| checkout_information_empty_cart
   checkout_information -->|"Continue with no details"| checkout_information_error_empty
   checkout_information -->|"Continue with only a first name"| checkout_information_error_last_name
   checkout_information -->|"Continue without a postal code"| checkout_information_error_postal_code
   checkout_information -->|"Continue with all three details"| checkout_overview
+  checkout_information -->|"Continue with all three details and nothing in the cart"| checkout_overview_empty_cart
   checkout_overview -->|"Finish the order"| checkout_complete
+  dynamic_catalog_slider -->|"Choose the button of another product"| dynamic_catalog_slider_second
 ```
 
 Boxes are pages, rounded boxes are states of a page. Dotted arrows are assumed, not yet observed.
@@ -118,6 +142,8 @@ The catalogue. Lists the products, sorts them and adds them to the cart.
 | inventory-sorted-price-desc | Ordered by price, high to low. | `inventory-sorted-price-desc` |
 | inventory-item-added | One product was added. Its button now reads Remove and the cart shows 1. | `inventory-item-added` |
 | menu-open | The side menu is open over the catalogue. | `menu-open` |
+| menu-dynamic-catalog | The Dynamic Catalog entry of the open menu was chosen. Three more entries appear under it. Found by free discovery. | `menu-dynamic-catalog` |
+| inventory-two-items-added | Two products were added. The cart shows 2. Found by free discovery. | `inventory-two-items-added` |
 
 ## Page: item-detail
 
@@ -135,6 +161,10 @@ One product on its own page. The product is chosen by the id in the query string
 | product-price | text | - | `inventory-item-price` | Product price in dollars |
 | product-image | image | - | pattern `item-.+-img` | Product picture, test id varies by product |
 | add-to-cart | button | button "Add to cart" | `add-to-cart` | Put this product in the cart |
+
+| State | Description | Evidence |
+|---|---|---|
+| item-detail-added | The product was added from its own page. The button reads Remove and the cart shows 1. Found by free discovery. | `item-detail-added` |
 
 ## Page: cart
 
@@ -172,6 +202,7 @@ Checkout step one. Collects the buyer's first name, last name and postal code.
 
 | State | Description | Evidence |
 |---|---|---|
+| checkout-information-empty-cart | Checkout was started with nothing in the cart. The form is the same. Found by free discovery. | `checkout-information-empty-cart` |
 | checkout-information-error-empty | Submitted empty. The error asks for the first name. | `checkout-information-error-empty` |
 | checkout-information-error-last-name | First name given, the rest empty. The error asks for the last name. | `checkout-information-error-last-name` |
 | checkout-information-error-postal-code | Postal code missing. The error asks for it. | `checkout-information-error-postal-code` |
@@ -201,6 +232,10 @@ Checkout step two. Shows the order, payment and shipping information and the tot
 | cancel | button | button "Cancel" | `cancel` | Leave checkout without ordering |
 | finish | button | button "Finish" | `finish` | Place the order |
 
+| State | Description | Evidence |
+|---|---|---|
+| checkout-overview-empty-cart | Reached with nothing in the cart. No order lines, and every amount is zero. Finish is still offered. Found by free discovery. | `checkout-overview-empty-cart` |
+
 ## Page: checkout-complete
 
 Confirms that the order was placed.
@@ -216,6 +251,57 @@ Confirms that the order was placed.
 | confirmation-text | text | - | `complete-text` | Says the order has been dispatched |
 | back-home | button | button "Back Home" | `back-to-products` | Return to the shop |
 | generate-pdf | button | button "Generate PDF order" | `generate-pdf-order` | Offer a PDF of the order. Its result is not recorded. |
+
+## Page: dynamic-catalog-lazy-load
+
+A catalogue that loads more products as the shopper scrolls. Products not yet loaded show a placeholder.
+
+- Path: `/dynamic-catalog-lazy-load.html`  Sign-in: required  Evidence: `dynamic-catalog-lazy-load`
+- Components: `header`, `footer`
+
+| Element | Kind | Role and name | Test id | Purpose |
+|---|---|---|---|---|
+| title | text | - | `title` | Page heading |
+| product-card | container | - | pattern `lazy-load-item-\d+` | One product or one placeholder |
+| product-image | image | - | pattern `lazy-load-item-\d+-img` | Product picture |
+| product-name | text | - | pattern `lazy-load-item-\d+-name` | Product name |
+| product-price | text | - | pattern `lazy-load-item-\d+-price` | Product price in dollars |
+| placeholder | text | - | pattern `lazy-load-item-\d+-placeholder` | Shown in place of a product that has not loaded yet |
+
+## Page: dynamic-catalog-spinner
+
+A catalogue that shows a loading indicator, then the products.
+
+- Path: `/dynamic-catalog-spinner.html`  Sign-in: required  Evidence: `dynamic-catalog-spinner`
+- Components: `header`, `footer`
+
+| Element | Kind | Role and name | Test id | Purpose |
+|---|---|---|---|---|
+| title | text | - | `title` | Page heading |
+| product-card | container | - | pattern `spinner-item-\d+` | One product |
+| product-image | image | - | pattern `spinner-item-\d+-img` | Product picture |
+| product-name | text | - | pattern `spinner-item-\d+-name` | Product name |
+| product-price | text | - | pattern `spinner-item-\d+-price` | Product price in dollars |
+
+## Page: dynamic-catalog-slider
+
+A catalogue that shows one product at a time, with one button per product to show it.
+
+- Path: `/dynamic-catalog-slider.html`  Sign-in: required  Evidence: `dynamic-catalog-slider`
+- Components: `header`, `footer`
+
+| Element | Kind | Role and name | Test id | Purpose |
+|---|---|---|---|---|
+| title | text | - | `title` | Page heading |
+| product-card | container | - | `dynamic-catalog-slider-item` | The product shown |
+| product-image | image | - | `dynamic-catalog-slider-item-img` | Product picture |
+| product-name | text | - | `dynamic-catalog-slider-item-name` | Product name |
+| product-price | text | - | `dynamic-catalog-slider-item-price` | Product price in dollars |
+| show-product | button | - | pattern `dynamic-catalog-slider-dot-\d+` | Show one product. Its name is Show followed by the product name. |
+
+| State | Description | Evidence |
+|---|---|---|
+| dynamic-catalog-slider-second | The second button was chosen and the second product is shown. | `dynamic-catalog-slider-second` |
 
 ## Component: header
 

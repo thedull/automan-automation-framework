@@ -1,0 +1,261 @@
+[
+  {
+    "testId": "dynamic-catalog-spinner-container",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike Light$9.99Sauce Labs Bolt T-Shirt$15.99Sauce Labs Onesie$7.99Tes"
+  },
+  {
+    "testId": "dynamic-catalog-spinner-grid",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike Light$9.99Sauce Labs Bolt T-Shirt$15.99Sauce Labs Onesie$7.99Tes"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsDy"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Spinner",
+    "text": "Dynamic Catalog - Spinner"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "spinner-item-0",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike Light$9.99"
+  },
+  {
+    "testId": "spinner-item-0-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-0-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bike Light",
+    "text": "Sauce Labs Bike Light"
+  },
+  {
+    "testId": "spinner-item-0-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $9.99",
+    "text": "$9.99"
+  },
+  {
+    "testId": "spinner-item-1",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": "Sauce Labs Bolt T-Shirt$15.99"
+  },
+  {
+    "testId": "spinner-item-1-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-1-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bolt T-Shirt",
+    "text": "Sauce Labs Bolt T-Shirt"
+  },
+  {
+    "testId": "spinner-item-1-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "spinner-item-2",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Onesie\"",
+    "text": "Sauce Labs Onesie$7.99"
+  },
+  {
+    "testId": "spinner-item-2-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Onesie\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-2-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Onesie",
+    "text": "Sauce Labs Onesie"
+  },
+  {
+    "testId": "spinner-item-2-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $7.99",
+    "text": "$7.99"
+  },
+  {
+    "testId": "spinner-item-3",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Test.allTheThings() T-Shirt (Red)\"",
+    "text": "Test.allTheThings() T-Shirt (Red)$15.99"
+  },
+  {
+    "testId": "spinner-item-3-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Test.allTheThings() T-Shirt (Red)\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-3-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Test.allTheThings() T-Shirt (Red)",
+    "text": "Test.allTheThings() T-Shirt (Red)"
+  },
+  {
+    "testId": "spinner-item-3-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "spinner-item-4",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpack$29.99"
+  },
+  {
+    "testId": "spinner-item-4-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-4-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "spinner-item-4-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $29.99",
+    "text": "$29.99"
+  },
+  {
+    "testId": "spinner-item-5",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket\"",
+    "text": "Sauce Labs Fleece Jacket$49.99"
+  },
+  {
+    "testId": "spinner-item-5-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket\"",
+    "text": ""
+  },
+  {
+    "testId": "spinner-item-5-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Fleece Jacket",
+    "text": "Sauce Labs Fleece Jacket"
+  },
+  {
+    "testId": "spinner-item-5-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $49.99",
+    "text": "$49.99"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Spinner",
+    "text": "Dynamic Catalog - Spinner"
+  }
+]

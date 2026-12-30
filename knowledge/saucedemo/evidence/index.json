@@ -270,6 +270,114 @@
       "blockedHosts": [
         "fonts.googleapis.com"
       ]
+    },
+    {
+      "id": "menu-dynamic-catalog",
+      "description": "Side menu with the Dynamic Catalog entry opened, showing three more entries",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "da819e436148871d4bf7fca73821d22bbaef3be4fcd3da787f14834e428f0ac8",
+      "elementCount": 79,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dynamic-catalog-lazy-load",
+      "description": "Dynamic catalogue that loads products as the shopper scrolls",
+      "auth": "standard",
+      "url": "/dynamic-catalog-lazy-load.html",
+      "title": "Swag Labs",
+      "ariaSha256": "1925854efe24f73f82b9037f941de1711cb932ee3b3305391c870b5bc35bc727",
+      "elementCount": 53,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dynamic-catalog-spinner",
+      "description": "Dynamic catalogue that shows a loading indicator before the products",
+      "auth": "standard",
+      "url": "/dynamic-catalog-spinner.html",
+      "title": "Swag Labs",
+      "ariaSha256": "ff9a919757e5ee724c43d30d68f25d553f31a5caa591bac43d9acf0c9b506f98",
+      "elementCount": 37,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dynamic-catalog-slider",
+      "description": "Dynamic catalogue that shows one product at a time",
+      "auth": "standard",
+      "url": "/dynamic-catalog-slider.html",
+      "title": "Swag Labs",
+      "ariaSha256": "d2f801ab3a825e05cf8fb597a9f078155adbdc42731cefb76ea033c80156829a",
+      "elementCount": 23,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dynamic-catalog-slider-second",
+      "description": "Dynamic catalogue slider moved to another product",
+      "auth": "standard",
+      "url": "/dynamic-catalog-slider.html",
+      "title": "Swag Labs",
+      "ariaSha256": "897d67543843dd22dde2b33afe83ab27a60862f3ec2e7a09e8aa92d16aa5aca0",
+      "elementCount": 23,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inventory-two-items-added",
+      "description": "Catalogue after two products were added to the cart",
+      "auth": "standard",
+      "url": "/inventory.html",
+      "title": "Swag Labs",
+      "ariaSha256": "2f1a298a437131060f29460e101a31a23a88ea2c377b5d83a7d5fd4254723d54",
+      "elementCount": 76,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "item-detail-added",
+      "description": "Detail page of a product that is in the cart",
+      "auth": "standard",
+      "url": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "ariaSha256": "cd119967eb17eb019f46de72576364a073441b565ad7f8f167c62824f812ac7c",
+      "elementCount": 19,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-information-empty-cart",
+      "description": "Checkout step one started with nothing in the cart",
+      "auth": "standard",
+      "url": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "ariaSha256": "7c88059f57debc0ef182419ff0a659d342fb82ef1b0ed471440897173a1dedea",
+      "elementCount": 17,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "checkout-overview-empty-cart",
+      "description": "Checkout step two with nothing in the cart",
+      "auth": "standard",
+      "url": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "ariaSha256": "6c527de258e7fa8b1bab1c5f0c8364ba77e2a03e95e4ab0ea7610fdcd33bbf6e",
+      "elementCount": 25,
+      "blockedHosts": [
+        "fonts.googleapis.com"
+      ]
     }
   ]
 }

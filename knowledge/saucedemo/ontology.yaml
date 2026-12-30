@@ -181,9 +181,8 @@ rules:
   - id: BR-007
     statement: 'Each further product added raises the cart count by one.'
     appliesTo: [cart, cart-item]
-    status: assumed
-    evidence: [inventory-item-added]
-    reason: 'Only one product was ever added in the recorded states.'
+    status: observed
+    evidence: [inventory-item-added, inventory-two-items-added]
   - id: BR-008
     statement: 'Remove takes the product out of the cart and lowers the cart count.'
     appliesTo: [cart, cart-item]
@@ -231,3 +230,19 @@ rules:
     appliesTo: [visitor, sign-in-error]
     status: observed
     evidence: [inventory-after-sign-out]
+  # ---- Found by free discovery ----
+  - id: BR-017
+    statement: 'Checkout can be started, continued and finished with nothing in the cart. The overview then shows no products and a total of $0.00. Whether this is intended is a question for the product owner.'
+    appliesTo: [cart, order, order-total]
+    status: observed
+    evidence: [checkout-information-empty-cart, checkout-overview-empty-cart]
+  - id: BR-018
+    statement: 'A product can be added to the cart from its own page. Its button then reads Remove and the cart count shows 1.'
+    appliesTo: [cart, cart-item, product]
+    status: observed
+    evidence: [item-detail-added]
+  - id: BR-019
+    statement: 'The menu entry Dynamic Catalog offers three more ways to see the products: loaded while scrolling, after a loading indicator, and one at a time. None of them offers Add to cart.'
+    appliesTo: [catalogue, product]
+    status: observed
+    evidence: [menu-dynamic-catalog, dynamic-catalog-lazy-load, dynamic-catalog-spinner, dynamic-catalog-slider]

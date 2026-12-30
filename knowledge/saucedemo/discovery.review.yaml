@@ -1,0 +1,11 @@
+# Findings of free discovery (npm run discover) that a person looked at and
+# decided not to record as states of their own. Each entry says why.
+# `action` and `path` are regular expressions; `state` is an id from discovery.json.
+accepted:
+  - action: '^click button "Show '
+    path: '^/dynamic-catalog-slider'
+    reason: Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.
+  - state: 'standard:193006b7707c'
+    reason: The empty-form error of checkout step one, with an empty cart. The error itself is recorded as checkout-information-error-empty.
+  - state: 'standard:353cf7d09d4e'
+    reason: Detail page of one product while the cart holds another. The page is recorded as item-detail and the cart count as inventory-item-added.
