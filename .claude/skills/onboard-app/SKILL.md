@@ -22,6 +22,7 @@ Confirm with the person, and stop if any answer is missing:
 3. Run `npm run doctor`. Fix what it lists.
 4. Sign-in: write the sign-in page object and `tests/<name>/auth.setup.ts`. Run the setup project until the session is saved.
 5. Explore with the Playwright browser tools, starting from the saved session. Record every state in `knowledge/<name>/explore.plan.yaml`, then run `npm run explore` twice. The second run must show no change.
+   Then run `npm run discover`. **Before the first run on an application with real data, list every control that must not be used in `discovery.avoid` of the app profile, and ask the person who started you to confirm the list.** Record each finding in the plan and the map, or accept it with a reason in `knowledge/<name>/discovery.review.yaml`. Never accept a finding only to make the report shorter.
 6. Write `knowledge/<name>/app-tree.yaml` and `ontology.yaml` from the evidence. `npm run knowledge:check` must pass.
 7. Draft the first story with the `draft-story` skill, for the most critical flow.
 8. Write the readiness report `docs/lessons/onboarding-<name>.md`:

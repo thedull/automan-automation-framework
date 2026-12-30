@@ -18,6 +18,7 @@ An agentic Playwright test automation **shell** with per-application **app packs
 | `npm run test:public` | Tests that need no sign-in |
 | `npm run gates -- --story US-NNN` | Every gate, plus the evidence report in `.automan/evidence.md` |
 | `npm run explore` / `npm run knowledge:drift` | Record the app's states / compare them with the live app |
+| `npm run discover` | Use the app freely and report what the map is missing |
 | `npm run heal` / `npm run heal -- --apply` | Check locators / repair them in the page objects |
 | `npm run trace` / `npm run test:faults` / `npm run test:heal` | Single gates |
 

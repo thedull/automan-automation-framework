@@ -131,6 +131,20 @@ pages:
           - { id: menu-logout, kind: button, role: button, name: Logout, testId: logout-sidebar-link, purpose: Sign out }
           - { id: menu-reset-app-state, kind: button, role: button, name: Reset App State, testId: reset-sidebar-link, purpose: Menu entry Reset App State }
           - { id: menu-close, kind: button, role: button, name: Close Menu, testId: close-menu, purpose: Close the side menu }
+      - id: menu-dynamic-catalog
+        description: The Dynamic Catalog entry of the open menu was chosen. Three more entries appear under it. Found by free discovery.
+        evidence: menu-dynamic-catalog
+        elements:
+          - { id: dynamic-catalog-submenu, kind: container, testId: dynamic-catalog-submenu, purpose: Holds the three Dynamic Catalog entries }
+          - { id: menu-lazy-load, kind: button, role: button, name: Lazy Load, testId: dynamic-catalog-lazy-load-link, purpose: Open the catalogue that loads as you scroll }
+          - { id: menu-spinner, kind: button, role: button, name: Spinner, testId: dynamic-catalog-spinner-link, purpose: Open the catalogue that shows a loading indicator first }
+          - { id: menu-slider, kind: button, role: button, name: Slider, testId: dynamic-catalog-slider-link, purpose: Open the catalogue that shows one product at a time }
+      - id: inventory-two-items-added
+        description: Two products were added. The cart shows 2. Found by free discovery.
+        evidence: inventory-two-items-added
+        elements:
+          - { id: remove, kind: button, role: button, name: Remove, testIdPattern: 'remove-.+', repeats: true, purpose: "Shown in place of Add to cart for a product in the cart" }
+          - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
     transitions:
       - { id: sort-name-desc, action: Sort by name Z to A, via: sort, to: inventory-sorted-name-desc, status: observed, evidence: inventory-sorted-name-desc }
       - { id: sort-price-asc, action: Sort by price low to high, via: sort, to: inventory-sorted-price-asc, status: observed, evidence: inventory-sorted-price-asc }
@@ -138,6 +152,11 @@ pages:
       - { id: add-product, action: Add a product to the cart, via: add-to-cart, to: inventory-item-added, status: observed, evidence: inventory-item-added }
       - { id: open-product, action: Open a product by its name, via: product-title-link, to: item-detail, status: observed, evidence: item-detail }
       - { id: show-menu, action: Open the side menu from the header, to: menu-open, status: observed, evidence: menu-open }
+      - { id: add-second-product, action: Add a second product to the cart, via: add-to-cart, to: inventory-two-items-added, status: observed, evidence: inventory-two-items-added }
+      - { id: show-dynamic-catalog, action: Choose Dynamic Catalog in the side menu, via: menu-dynamic-catalog, to: menu-dynamic-catalog, status: observed, evidence: menu-dynamic-catalog }
+      - { id: open-lazy-load, action: Choose Lazy Load under Dynamic Catalog, via: menu-lazy-load, to: dynamic-catalog-lazy-load, status: observed, evidence: dynamic-catalog-lazy-load }
+      - { id: open-spinner, action: Choose Spinner under Dynamic Catalog, via: menu-spinner, to: dynamic-catalog-spinner, status: observed, evidence: dynamic-catalog-spinner }
+      - { id: open-slider, action: Choose Slider under Dynamic Catalog, via: menu-slider, to: dynamic-catalog-slider, status: observed, evidence: dynamic-catalog-slider }
       - { id: sign-out, action: Choose Logout in the side menu, via: menu-logout, to: signed-out, status: observed, evidence: signed-out }
       - { id: open-cart-with-item, action: Open the cart from the header after adding a product, to: cart-with-item, status: observed, evidence: cart-with-item }
       - { id: open-cart-address, action: Open the cart address with nothing added, to: cart, status: observed, evidence: cart-empty }
@@ -158,6 +177,15 @@ pages:
       - { id: product-price, kind: text, testId: inventory-item-price, purpose: Product price in dollars }
       - { id: product-image, kind: image, testIdPattern: 'item-.+-img', purpose: "Product picture, test id varies by product" }
       - { id: add-to-cart, kind: button, role: button, name: Add to cart, testId: add-to-cart, purpose: Put this product in the cart }
+    states:
+      - id: item-detail-added
+        description: The product was added from its own page. The button reads Remove and the cart shows 1. Found by free discovery.
+        evidence: item-detail-added
+        elements:
+          - { id: remove, kind: button, role: button, name: Remove, testId: remove, purpose: Take this product out of the cart }
+          - { id: cart-badge, kind: text, testId: shopping-cart-badge, purpose: Number on the cart link }
+    transitions:
+      - { id: add-product, action: Add the product to the cart from its page, via: add-to-cart, to: item-detail-added, status: observed, evidence: item-detail-added }
 
   - id: cart
     title: Swag Labs
@@ -186,6 +214,7 @@ pages:
           - { id: remove, kind: button, role: button, name: Remove, testIdPattern: 'remove-.+', repeats: true, purpose: "Take the product out of the cart, one test id per product" }
     transitions:
       - { id: start-checkout, action: Start checkout with a product in the cart, via: checkout, to: checkout-information, status: observed, evidence: checkout-information }
+      - { id: start-checkout-empty-cart, action: Start checkout with nothing in the cart, via: checkout, to: checkout-information-empty-cart, status: observed, evidence: checkout-information-empty-cart }
 
   - id: checkout-information
     title: Swag Labs
@@ -204,6 +233,9 @@ pages:
       - { id: cancel, kind: button, role: button, name: Cancel, testId: cancel, purpose: Leave checkout }
       - { id: continue, kind: button, role: button, name: Continue, testId: continue, purpose: Submit the details }
     states:
+      - id: checkout-information-empty-cart
+        description: Checkout was started with nothing in the cart. The form is the same. Found by free discovery.
+        evidence: checkout-information-empty-cart
       - id: checkout-information-error-empty
         description: Submitted empty. The error asks for the first name.
         evidence: checkout-information-error-empty
@@ -227,6 +259,7 @@ pages:
       - { id: continue-without-last-name, action: Continue with only a first name, via: continue, to: checkout-information-error-last-name, status: observed, evidence: checkout-information-error-last-name }
       - { id: continue-without-postal-code, action: Continue without a postal code, via: continue, to: checkout-information-error-postal-code, status: observed, evidence: checkout-information-error-postal-code }
       - { id: continue-complete, action: Continue with all three details, via: continue, to: checkout-overview, status: observed, evidence: checkout-overview }
+      - { id: continue-complete-empty-cart, action: Continue with all three details and nothing in the cart, via: continue, to: checkout-overview-empty-cart, status: observed, evidence: checkout-overview-empty-cart }
 
   - id: checkout-overview
     title: Swag Labs
@@ -252,6 +285,10 @@ pages:
       - { id: total, kind: text, testId: total-label, purpose: Amount including tax }
       - { id: cancel, kind: button, role: button, name: Cancel, testId: cancel, purpose: Leave checkout without ordering }
       - { id: finish, kind: button, role: button, name: Finish, testId: finish, purpose: Place the order }
+    states:
+      - id: checkout-overview-empty-cart
+        description: Reached with nothing in the cart. No order lines, and every amount is zero. Finish is still offered. Found by free discovery.
+        evidence: checkout-overview-empty-cart
     transitions:
       - { id: finish-order, action: Finish the order, via: finish, to: checkout-complete, status: observed, evidence: checkout-complete }
 
@@ -270,3 +307,58 @@ pages:
       - { id: confirmation-text, kind: text, testId: complete-text, purpose: Says the order has been dispatched }
       - { id: back-home, kind: button, role: button, name: Back Home, testId: back-to-products, purpose: Return to the shop }
       - { id: generate-pdf, kind: button, role: button, name: Generate PDF order, testId: generate-pdf-order, purpose: Offer a PDF of the order. Its result is not recorded. }
+
+  # ---- Pages found by free discovery ----
+
+  - id: dynamic-catalog-lazy-load
+    title: Swag Labs
+    path: /dynamic-catalog-lazy-load.html
+    auth: required
+    purpose: A catalogue that loads more products as the shopper scrolls. Products not yet loaded show a placeholder.
+    evidence: dynamic-catalog-lazy-load
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, dynamic-catalog-lazy-load-container, dynamic-catalog-lazy-load-sentinel]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: Page heading }
+      - { id: product-card, kind: container, testIdPattern: 'lazy-load-item-\d+', repeats: true, purpose: One product or one placeholder }
+      - { id: product-image, kind: image, testIdPattern: 'lazy-load-item-\d+-img', repeats: true, purpose: Product picture }
+      - { id: product-name, kind: text, testIdPattern: 'lazy-load-item-\d+-name', repeats: true, purpose: Product name }
+      - { id: product-price, kind: text, testIdPattern: 'lazy-load-item-\d+-price', repeats: true, purpose: Product price in dollars }
+      - { id: placeholder, kind: text, testIdPattern: 'lazy-load-item-\d+-placeholder', repeats: true, purpose: Shown in place of a product that has not loaded yet }
+
+  - id: dynamic-catalog-spinner
+    title: Swag Labs
+    path: /dynamic-catalog-spinner.html
+    auth: required
+    purpose: A catalogue that shows a loading indicator, then the products.
+    evidence: dynamic-catalog-spinner
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, dynamic-catalog-spinner-container, dynamic-catalog-spinner-grid]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: Page heading }
+      - { id: product-card, kind: container, testIdPattern: 'spinner-item-\d+', repeats: true, purpose: One product }
+      - { id: product-image, kind: image, testIdPattern: 'spinner-item-\d+-img', repeats: true, purpose: Product picture }
+      - { id: product-name, kind: text, testIdPattern: 'spinner-item-\d+-name', repeats: true, purpose: Product name }
+      - { id: product-price, kind: text, testIdPattern: 'spinner-item-\d+-price', repeats: true, purpose: Product price in dollars }
+
+  - id: dynamic-catalog-slider
+    title: Swag Labs
+    path: /dynamic-catalog-slider.html
+    auth: required
+    purpose: A catalogue that shows one product at a time, with one button per product to show it.
+    evidence: dynamic-catalog-slider
+    components: [header, footer]
+    ignoreTestIds: [header-container, primary-header, secondary-header, footer, dynamic-catalog-slider-container, dynamic-catalog-slider-dots]
+    elements:
+      - { id: title, kind: text, testId: title, purpose: Page heading }
+      - { id: product-card, kind: container, testId: dynamic-catalog-slider-item, purpose: The product shown }
+      - { id: product-image, kind: image, testId: dynamic-catalog-slider-item-img, purpose: Product picture }
+      - { id: product-name, kind: text, testId: dynamic-catalog-slider-item-name, purpose: Product name }
+      - { id: product-price, kind: text, testId: dynamic-catalog-slider-item-price, purpose: Product price in dollars }
+      - { id: show-product, kind: button, testIdPattern: 'dynamic-catalog-slider-dot-\d+', repeats: true, purpose: "Show one product. Its name is Show followed by the product name." }
+    states:
+      - id: dynamic-catalog-slider-second
+        description: The second button was chosen and the second product is shown.
+        evidence: dynamic-catalog-slider-second
+    transitions:
+      - { id: show-another-product, action: Choose the button of another product, via: show-product, to: dynamic-catalog-slider-second, status: observed, evidence: dynamic-catalog-slider-second }

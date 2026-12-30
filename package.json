@@ -19,6 +19,7 @@
     "doctor": "node tools/doctor.ts",
     "explore": "node tools/explore.ts",
     "knowledge:drift": "node tools/explore.ts --check",
+    "discover": "node tools/discover.ts",
     "knowledge:check": "node tools/knowledge-check.ts",
     "scan:artifacts": "node tools/scan-artifacts.ts",
     "heal:record": "node tools/heal.ts record",

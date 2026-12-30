@@ -1,0 +1,7972 @@
+{
+  "app": "saucedemo",
+  "limits": {
+    "maxStates": 60,
+    "maxDepth": 8,
+    "truncated": false
+  },
+  "starts": [
+    "none /",
+    "standard /inventory.html"
+  ],
+  "summary": {
+    "states": 35,
+    "statesInThePlan": 19,
+    "statesAccepted": 16,
+    "statesNew": 0,
+    "actions": 168,
+    "outcomesNew": 0,
+    "actionsFailed": 0,
+    "pagesOpenToSignedOut": 0
+  },
+  "planStatesNotReached": [
+    "login-error-direct-access",
+    "signed-out",
+    "inventory-after-sign-out"
+  ],
+  "states": [
+    {
+      "id": "none:afc53f7dee00",
+      "auth": "none",
+      "path": "/",
+      "title": "Swag Labs",
+      "depth": 0,
+      "known": "login",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "none",
+        "path": "/",
+        "steps": []
+      },
+      "controls": [
+        {
+          "role": "textbox",
+          "name": "Username",
+          "testId": "username"
+        },
+        {
+          "role": "textbox",
+          "name": "Password",
+          "testId": "password"
+        },
+        {
+          "role": "button",
+          "name": "Login",
+          "testId": "login-button"
+        }
+      ]
+    },
+    {
+      "id": "standard:f89cbf902821",
+      "auth": "standard",
+      "path": "/inventory.html",
+      "title": "Swag Labs",
+      "depth": 0,
+      "known": "inventory",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": []
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bolt-t-shirt"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-fleece-jacket"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-test.allthethings()-t-shirt-(red)"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "none:c8d93510225f",
+      "auth": "none",
+      "path": "/",
+      "title": "Swag Labs",
+      "depth": 1,
+      "known": "login-error-empty",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "none",
+        "path": "/",
+        "steps": [
+          {
+            "click": {
+              "testId": "login-button"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "textbox",
+          "name": "Username",
+          "testId": "username"
+        },
+        {
+          "role": "textbox",
+          "name": "Password",
+          "testId": "password"
+        },
+        {
+          "role": "button",
+          "name": "Dismiss error",
+          "testId": "error-button"
+        },
+        {
+          "role": "button",
+          "name": "Login",
+          "testId": "login-button"
+        }
+      ]
+    },
+    {
+      "id": "standard:36445d814b71",
+      "auth": "standard",
+      "path": "/inventory.html",
+      "title": "Swag Labs",
+      "depth": 1,
+      "known": "menu-open",
+      "accepted": null,
+      "overlayOf": "standard:f89cbf902821",
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bolt-t-shirt"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-fleece-jacket"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-test.allthethings()-t-shirt-(red)"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:426f02ea6712",
+      "auth": "standard",
+      "path": "/cart.html",
+      "title": "Swag Labs",
+      "depth": 1,
+      "known": "cart-empty",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Continue Shopping",
+          "testId": "continue-shopping"
+        },
+        {
+          "role": "button",
+          "name": "Checkout",
+          "testId": "checkout"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:2f5accd2ef04",
+      "auth": "standard",
+      "path": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "depth": 1,
+      "known": "item-detail",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "item-4-img-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back to products",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:72e6048e5f6a",
+      "auth": "standard",
+      "path": "/inventory.html",
+      "title": "Swag Labs",
+      "depth": 1,
+      "known": "inventory-item-added",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bolt-t-shirt"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-fleece-jacket"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-test.allthethings()-t-shirt-(red)"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:1eb9807309a9",
+      "auth": "standard",
+      "path": "/inventory.html",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": "menu-dynamic-catalog",
+      "accepted": null,
+      "overlayOf": "standard:36445d814b71",
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Lazy Load",
+          "testId": "dynamic-catalog-lazy-load-link"
+        },
+        {
+          "role": "button",
+          "name": "Spinner",
+          "testId": "dynamic-catalog-spinner-link"
+        },
+        {
+          "role": "button",
+          "name": "Slider",
+          "testId": "dynamic-catalog-slider-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bolt-t-shirt"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-fleece-jacket"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-test.allthethings()-t-shirt-(red)"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:757b2203a63e",
+      "auth": "standard",
+      "path": "/cart.html",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:426f02ea6712",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Continue Shopping",
+          "testId": "continue-shopping"
+        },
+        {
+          "role": "button",
+          "name": "Checkout",
+          "testId": "checkout"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:2b0df9739078",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": "checkout-information-empty-cart",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:d9a14fe05f77",
+      "auth": "standard",
+      "path": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:2f5accd2ef04",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "item-4-img-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back to products",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:c0217edaa666",
+      "auth": "standard",
+      "path": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": "item-detail-added",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "item-4-img-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "add-to-cart"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back to products",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:1eaf7d4b6d76",
+      "auth": "standard",
+      "path": "/inventory.html",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:72e6048e5f6a",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bike Light",
+          "testId": "item-0-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Bolt T-Shirt",
+          "testId": "item-1-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bolt-t-shirt"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Fleece Jacket",
+          "testId": "item-5-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-fleece-jacket"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Onesie",
+          "testId": "item-2-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-img-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Test.allTheThings() T-Shirt (Red)",
+          "testId": "item-3-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-test.allthethings()-t-shirt-(red)"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:667d274c3ad9",
+      "auth": "standard",
+      "path": "/cart.html",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": "cart-with-item",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "Continue Shopping",
+          "testId": "continue-shopping"
+        },
+        {
+          "role": "button",
+          "name": "Checkout",
+          "testId": "checkout"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:353cf7d09d4e",
+      "auth": "standard",
+      "path": "/inventory-item.html?id=0",
+      "title": "Swag Labs",
+      "depth": 2,
+      "known": null,
+      "accepted": "Detail page of one product while the cart holds another. The page is recorded as item-detail and the cart count as inventory-item-added.",
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "item-0-img-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back to products",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:b7831585a265",
+      "auth": "standard",
+      "path": "/dynamic-catalog-lazy-load.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": "dynamic-catalog-lazy-load",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-lazy-load-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:3d6a862d1f7d",
+      "auth": "standard",
+      "path": "/dynamic-catalog-spinner.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": "dynamic-catalog-spinner",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-spinner-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:62e0f3ff10a4",
+      "auth": "standard",
+      "path": "/dynamic-catalog-slider.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": "dynamic-catalog-slider",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-slider-link"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Bike Light",
+          "testId": "dynamic-catalog-slider-dot-0"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Bolt T-Shirt",
+          "testId": "dynamic-catalog-slider-dot-1"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Onesie",
+          "testId": "dynamic-catalog-slider-dot-2"
+        },
+        {
+          "role": "button",
+          "name": "Show Test.allTheThings() T-Shirt (Red)",
+          "testId": "dynamic-catalog-slider-dot-3"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Backpack",
+          "testId": "dynamic-catalog-slider-dot-4"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Fleece Jacket",
+          "testId": "dynamic-catalog-slider-dot-5"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:027e18a2c2cc",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:2b0df9739078",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:193006b7707c",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": null,
+      "accepted": "The empty-form error of checkout step one, with an empty cart. The error itself is recorded as checkout-information-error-empty.",
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Dismiss error",
+          "testId": "error-button"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:a90ecfd2c07a",
+      "auth": "standard",
+      "path": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": "checkout-overview-empty-cart",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Finish",
+          "testId": "finish"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:84ed98411d24",
+      "auth": "standard",
+      "path": "/inventory-item.html?id=4",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:c0217edaa666",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "item-4-img-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "add-to-cart"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back to products",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:90a33a3df299",
+      "auth": "standard",
+      "path": "/cart.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:667d274c3ad9",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Remove",
+          "testId": "remove-sauce-labs-backpack"
+        },
+        {
+          "role": "button",
+          "name": "Continue Shopping",
+          "testId": "continue-shopping"
+        },
+        {
+          "role": "button",
+          "name": "Checkout",
+          "testId": "checkout"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:00f1081d461a",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 3,
+      "known": "checkout-information",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:1815e4e56f5c",
+      "auth": "standard",
+      "path": "/dynamic-catalog-lazy-load.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:b7831585a265",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-lazy-load-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:ad4b6f9a5281",
+      "auth": "standard",
+      "path": "/dynamic-catalog-spinner.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:3d6a862d1f7d",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-spinner-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:b4405d055dc6",
+      "auth": "standard",
+      "path": "/dynamic-catalog-slider.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:62e0f3ff10a4",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-sidebar-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "dynamic-catalog-slider-link"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Bike Light",
+          "testId": "dynamic-catalog-slider-dot-0"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Bolt T-Shirt",
+          "testId": "dynamic-catalog-slider-dot-1"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Onesie",
+          "testId": "dynamic-catalog-slider-dot-2"
+        },
+        {
+          "role": "button",
+          "name": "Show Test.allTheThings() T-Shirt (Red)",
+          "testId": "dynamic-catalog-slider-dot-3"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Backpack",
+          "testId": "dynamic-catalog-slider-dot-4"
+        },
+        {
+          "role": "button",
+          "name": "Show Sauce Labs Fleece Jacket",
+          "testId": "dynamic-catalog-slider-dot-5"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:0908b89283ff",
+      "auth": "standard",
+      "path": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:a90ecfd2c07a",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Finish",
+          "testId": "finish"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:20325b465629",
+      "auth": "standard",
+      "path": "/checkout-complete.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": "checkout-complete",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          },
+          {
+            "click": {
+              "testId": "finish"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back Home",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Generate PDF order",
+          "testId": "generate-pdf-order"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:b6dead16954e",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:00f1081d461a",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:1aad1ae12bf8",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": "checkout-information-error-empty",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Dismiss error",
+          "testId": "error-button"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:1956b9f3c8d7",
+      "auth": "standard",
+      "path": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "depth": 4,
+      "known": "checkout-overview",
+      "accepted": null,
+      "overlayOf": null,
+      "sameOverlayAs": null,
+      "expanded": true,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Finish",
+          "testId": "finish"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:3b075db03077",
+      "auth": "standard",
+      "path": "/checkout-complete.html",
+      "title": "Swag Labs",
+      "depth": 5,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:20325b465629",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          },
+          {
+            "click": {
+              "testId": "finish"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, empty",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "Back Home",
+          "testId": "back-to-products"
+        },
+        {
+          "role": "button",
+          "name": "Generate PDF order",
+          "testId": "generate-pdf-order"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:0eb74a4f33e0",
+      "auth": "standard",
+      "path": "/checkout-step-one.html",
+      "title": "Swag Labs",
+      "depth": 5,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:1aad1ae12bf8",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName"
+        },
+        {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName"
+        },
+        {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode"
+        },
+        {
+          "role": "button",
+          "name": "Dismiss error",
+          "testId": "error-button"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    },
+    {
+      "id": "standard:55e49af3fb13",
+      "auth": "standard",
+      "path": "/checkout-step-two.html",
+      "title": "Swag Labs",
+      "depth": 5,
+      "known": null,
+      "accepted": null,
+      "overlayOf": "standard:1956b9f3c8d7",
+      "sameOverlayAs": "standard:36445d814b71",
+      "expanded": false,
+      "route": {
+        "auth": "standard",
+        "path": "/inventory.html",
+        "steps": [
+          {
+            "click": {
+              "testId": "add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "click": {
+              "testId": "shopping-cart-link"
+            }
+          },
+          {
+            "click": {
+              "testId": "checkout"
+            }
+          },
+          {
+            "fill": {
+              "testId": "firstName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "lastName",
+              "value": "Test"
+            }
+          },
+          {
+            "fill": {
+              "testId": "postalCode",
+              "value": "12345"
+            }
+          },
+          {
+            "click": {
+              "testId": "continue"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Open Menu"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "role": "button",
+          "name": "Open Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "All Items",
+          "testId": "inventory-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Dynamic Catalog",
+          "testId": "dynamic-catalog-sidebar-link"
+        },
+        {
+          "role": "link",
+          "name": "About",
+          "testId": "about-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Logout",
+          "testId": "logout-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Reset App State",
+          "testId": "reset-sidebar-link"
+        },
+        {
+          "role": "button",
+          "name": "Close Menu",
+          "testId": null
+        },
+        {
+          "role": "button",
+          "name": "Cart, 1 items",
+          "testId": "shopping-cart-link"
+        },
+        {
+          "role": "button",
+          "name": "View details for Sauce Labs Backpack",
+          "testId": "item-4-title-link"
+        },
+        {
+          "role": "button",
+          "name": "Cancel",
+          "testId": "cancel"
+        },
+        {
+          "role": "button",
+          "name": "Finish",
+          "testId": "finish"
+        },
+        {
+          "role": "link",
+          "name": "X",
+          "testId": "social-x"
+        },
+        {
+          "role": "link",
+          "name": "Facebook",
+          "testId": "social-facebook"
+        },
+        {
+          "role": "link",
+          "name": "LinkedIn",
+          "testId": "social-linkedin"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "none:afc53f7dee00",
+      "action": "click button \"Login\"",
+      "kind": "transition",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:afc53f7dee00",
+      "action": "fill every field, click button \"Login\"",
+      "kind": "transition",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-wrong-credentials",
+      "accepted": null,
+      "detail": "blocked requests to submit.backtrace.io",
+      "steps": [
+        {
+          "fill": {
+            "testId": "username",
+            "value": "no_such_user"
+          }
+        },
+        {
+          "fill": {
+            "testId": "password",
+            "value": "not-a-real-password"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:afc53f7dee00",
+      "action": "fill every field except textbox \"Username\", click button \"Login\"",
+      "kind": "transition",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "fill": {
+            "testId": "password",
+            "value": "not-a-real-password"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:afc53f7dee00",
+      "action": "fill every field except textbox \"Password\", click button \"Login\"",
+      "kind": "transition",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-password-missing",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "fill": {
+            "testId": "username",
+            "value": "no_such_user"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:36445d814b71",
+      "recordedAs": "menu-open",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "choose \"za\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory-sorted-name-desc",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "za"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "choose \"lohi\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory-sorted-price-asc",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "lohi"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "choose \"hilo\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory-sorted-price-desc",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "hilo"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Sauce Labs Backpack\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": "item-detail",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"Add to cart\"",
+      "kind": "transition",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": "inventory-item-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Sauce Labs Bike Light\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-0-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Sauce Labs Bolt T-Shirt\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-1-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Sauce Labs Fleece Jacket\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-5-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Sauce Labs Onesie\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-2-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:f89cbf902821",
+      "action": "click button \"View details for Test.allTheThings() T-Shirt (Red)\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-3-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:c8d93510225f",
+      "action": "click button \"Dismiss error\"",
+      "kind": "transition",
+      "to": "none:afc53f7dee00",
+      "recordedAs": "login",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        },
+        {
+          "click": {
+            "testId": "error-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:c8d93510225f",
+      "action": "click button \"Login\"",
+      "kind": "none",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:c8d93510225f",
+      "action": "fill every field, click button \"Login\"",
+      "kind": "variation",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-wrong-credentials",
+      "accepted": null,
+      "detail": "blocked requests to submit.backtrace.io",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        },
+        {
+          "fill": {
+            "testId": "username",
+            "value": "no_such_user"
+          }
+        },
+        {
+          "fill": {
+            "testId": "password",
+            "value": "not-a-real-password"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:c8d93510225f",
+      "action": "fill every field except textbox \"Username\", click button \"Login\"",
+      "kind": "none",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        },
+        {
+          "fill": {
+            "testId": "password",
+            "value": "not-a-real-password"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "none:c8d93510225f",
+      "action": "fill every field except textbox \"Password\", click button \"Login\"",
+      "kind": "variation",
+      "to": "none:c8d93510225f",
+      "recordedAs": "login-error-password-missing",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        },
+        {
+          "fill": {
+            "testId": "username",
+            "value": "no_such_user"
+          }
+        },
+        {
+          "click": {
+            "testId": "login-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click link \"About\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for saucelabs.com",
+      "steps": []
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click button \"All Items\"",
+      "kind": "none",
+      "to": "standard:36445d814b71",
+      "recordedAs": "menu-open",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "inventory-sidebar-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click button \"Dynamic Catalog\"",
+      "kind": "transition",
+      "to": "standard:1eb9807309a9",
+      "recordedAs": "menu-dynamic-catalog",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click button \"Logout\"",
+      "kind": "transition",
+      "to": "none:afc53f7dee00",
+      "recordedAs": "login",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "logout-sidebar-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click button \"Reset App State\"",
+      "kind": "none",
+      "to": "standard:36445d814b71",
+      "recordedAs": "menu-open",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "reset-sidebar-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:36445d814b71",
+      "action": "click button \"Close Menu\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Close Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:757b2203a63e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click button \"Cart, empty\"",
+      "kind": "none",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click button \"Continue Shopping\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue-shopping"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:426f02ea6712",
+      "action": "click button \"Checkout\"",
+      "kind": "transition",
+      "to": "standard:2b0df9739078",
+      "recordedAs": "checkout-information-empty-cart",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:d9a14fe05f77",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click button \"Back to products\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "back-to-products"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2f5accd2ef04",
+      "action": "click button \"Add to cart\"",
+      "kind": "transition",
+      "to": "standard:c0217edaa666",
+      "recordedAs": "item-detail-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:1eaf7d4b6d76",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"Cart, # items\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "choose \"za\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": null,
+      "accepted": "same action is recorded as \"inventory-sorted-name-desc\"",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "za"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "choose \"lohi\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": null,
+      "accepted": "same action is recorded as \"inventory-sorted-price-asc\"",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "lohi"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "choose \"hilo\" in combobox \"Sort products\"",
+      "kind": "variation",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": null,
+      "accepted": "same action is recorded as \"inventory-sorted-price-desc\"",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "select": {
+            "testId": "product-sort-container",
+            "option": "hilo"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Sauce Labs Backpack\"",
+      "kind": "transition",
+      "to": "standard:c0217edaa666",
+      "recordedAs": "item-detail-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"Remove\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "remove-sauce-labs-backpack"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Sauce Labs Bike Light\"",
+      "kind": "transition",
+      "to": "standard:353cf7d09d4e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-0-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"Add to cart\"",
+      "kind": "variation",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": "inventory-two-items-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-bike-light"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Sauce Labs Bolt T-Shirt\"",
+      "kind": "transition",
+      "to": "standard:353cf7d09d4e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-1-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Sauce Labs Fleece Jacket\"",
+      "kind": "transition",
+      "to": "standard:353cf7d09d4e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-5-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Sauce Labs Onesie\"",
+      "kind": "transition",
+      "to": "standard:353cf7d09d4e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-2-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:72e6048e5f6a",
+      "action": "click button \"View details for Test.allTheThings() T-Shirt (Red)\"",
+      "kind": "transition",
+      "to": "standard:353cf7d09d4e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-3-img-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1eb9807309a9",
+      "action": "click button \"Lazy Load\"",
+      "kind": "transition",
+      "to": "standard:b7831585a265",
+      "recordedAs": "dynamic-catalog-lazy-load",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-lazy-load-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1eb9807309a9",
+      "action": "click button \"Spinner\"",
+      "kind": "transition",
+      "to": "standard:3d6a862d1f7d",
+      "recordedAs": "dynamic-catalog-spinner",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-spinner-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1eb9807309a9",
+      "action": "click button \"Slider\"",
+      "kind": "transition",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": "dynamic-catalog-slider",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:027e18a2c2cc",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field, click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"First Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"Last Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:193006b7707c",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field, click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:a90ecfd2c07a",
+      "recordedAs": "checkout-overview-empty-cart",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"First Name\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:193006b7707c",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"Last Name\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:193006b7707c",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:2b0df9739078",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:193006b7707c",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:84ed98411d24",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click button \"Cart, # items\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click button \"Back to products\"",
+      "kind": "transition",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": "inventory-item-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart"
+          }
+        },
+        {
+          "click": {
+            "testId": "back-to-products"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:c0217edaa666",
+      "action": "click button \"Remove\"",
+      "kind": "transition",
+      "to": "standard:2f5accd2ef04",
+      "recordedAs": "item-detail",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "item-4-img-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "add-to-cart"
+          }
+        },
+        {
+          "click": {
+            "testId": "remove"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:90a33a3df299",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"Cart, # items\"",
+      "kind": "none",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"View details for Sauce Labs Backpack\"",
+      "kind": "transition",
+      "to": "standard:c0217edaa666",
+      "recordedAs": "item-detail-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-4-title-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"Remove\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "remove-sauce-labs-backpack"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"Continue Shopping\"",
+      "kind": "transition",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": "inventory-item-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue-shopping"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:667d274c3ad9",
+      "action": "click button \"Checkout\"",
+      "kind": "transition",
+      "to": "standard:00f1081d461a",
+      "recordedAs": "checkout-information",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:b7831585a265",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:b7831585a265",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:b7831585a265",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:b7831585a265",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:1815e4e56f5c",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-lazy-load-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:b7831585a265",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-lazy-load-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:3d6a862d1f7d",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:3d6a862d1f7d",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:3d6a862d1f7d",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:3d6a862d1f7d",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:ad4b6f9a5281",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-spinner-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:3d6a862d1f7d",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-spinner-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:b4405d055dc6",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Sauce Labs Bike Light\"",
+      "kind": "none",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": "dynamic-catalog-slider",
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-0"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Sauce Labs Bolt T-Shirt\"",
+      "kind": "variation",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": "dynamic-catalog-slider-second",
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-1"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Sauce Labs Onesie\"",
+      "kind": "variation",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": null,
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-2"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Test.allTheThings() T-Shirt (Red)\"",
+      "kind": "variation",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": null,
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-3"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Sauce Labs Backpack\"",
+      "kind": "variation",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": null,
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-4"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:62e0f3ff10a4",
+      "action": "click button \"Show Sauce Labs Fleece Jacket\"",
+      "kind": "variation",
+      "to": "standard:62e0f3ff10a4",
+      "recordedAs": null,
+      "accepted": "Each button moves the slider to one product. Recorded once as dynamic-catalog-slider-second.",
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-sidebar-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "dynamic-catalog-slider-dot-5"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:0908b89283ff",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:a90ecfd2c07a",
+      "action": "click button \"Finish\"",
+      "kind": "transition",
+      "to": "standard:20325b465629",
+      "recordedAs": "checkout-complete",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:b6dead16954e",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click button \"Cart, # items\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field, click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"First Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"Last Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field, click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1956b9f3c8d7",
+      "recordedAs": "checkout-overview",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"First Name\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"Last Name\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-last-name",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:00f1081d461a",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-postal-code",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:3b075db03077",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click button \"Cart, empty\"",
+      "kind": "transition",
+      "to": "standard:426f02ea6712",
+      "recordedAs": "cart-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click button \"Back Home\"",
+      "kind": "transition",
+      "to": "standard:f89cbf902821",
+      "recordedAs": "inventory",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        },
+        {
+          "click": {
+            "testId": "back-to-products"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:20325b465629",
+      "action": "click button \"Generate PDF order\"",
+      "kind": "none",
+      "to": "standard:20325b465629",
+      "recordedAs": "checkout-complete",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        },
+        {
+          "click": {
+            "testId": "generate-pdf-order"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:0eb74a4f33e0",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click button \"Cart, # items\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click button \"Dismiss error\"",
+      "kind": "transition",
+      "to": "standard:00f1081d461a",
+      "recordedAs": "checkout-information",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "error-button"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field, click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"First Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"Last Name\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "click button \"Continue\"",
+      "kind": "none",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field, click button \"Continue\"",
+      "kind": "transition",
+      "to": "standard:1956b9f3c8d7",
+      "recordedAs": "checkout-overview",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"First Name\", click button \"Continue\"",
+      "kind": "none",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-empty",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"Last Name\", click button \"Continue\"",
+      "kind": "variation",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-last-name",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1aad1ae12bf8",
+      "action": "fill every field except textbox \"Zip/Postal Code\", click button \"Continue\"",
+      "kind": "variation",
+      "to": "standard:1aad1ae12bf8",
+      "recordedAs": "checkout-information-error-postal-code",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click link \"X\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for x.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click link \"Facebook\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.facebook.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click link \"LinkedIn\"",
+      "kind": "external",
+      "to": null,
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "leaves the app for www.linkedin.com",
+      "steps": []
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click button \"Open Menu\"",
+      "kind": "transition",
+      "to": "standard:55e49af3fb13",
+      "recordedAs": null,
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Open Menu"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click button \"Cart, # items\"",
+      "kind": "transition",
+      "to": "standard:667d274c3ad9",
+      "recordedAs": "cart-with-item",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click button \"View details for Sauce Labs Backpack\"",
+      "kind": "transition",
+      "to": "standard:c0217edaa666",
+      "recordedAs": "item-detail-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "item-4-title-link"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click button \"Cancel\"",
+      "kind": "transition",
+      "to": "standard:72e6048e5f6a",
+      "recordedAs": "inventory-item-added",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "cancel"
+          }
+        }
+      ]
+    },
+    {
+      "from": "standard:1956b9f3c8d7",
+      "action": "click button \"Finish\"",
+      "kind": "transition",
+      "to": "standard:20325b465629",
+      "recordedAs": "checkout-complete",
+      "accepted": null,
+      "detail": "",
+      "steps": [
+        {
+          "click": {
+            "testId": "add-to-cart-sauce-labs-backpack"
+          }
+        },
+        {
+          "click": {
+            "testId": "shopping-cart-link"
+          }
+        },
+        {
+          "click": {
+            "testId": "checkout"
+          }
+        },
+        {
+          "fill": {
+            "testId": "firstName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "lastName",
+            "value": "Test"
+          }
+        },
+        {
+          "fill": {
+            "testId": "postalCode",
+            "value": "12345"
+          }
+        },
+        {
+          "click": {
+            "testId": "continue"
+          }
+        },
+        {
+          "click": {
+            "testId": "finish"
+          }
+        }
+      ]
+    }
+  ],
+  "access": [
+    {
+      "path": "/cart.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/checkout-complete.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/checkout-step-one.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/checkout-step-two.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/dynamic-catalog-lazy-load.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/dynamic-catalog-slider.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/dynamic-catalog-spinner.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/inventory-item.html?id=0",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/inventory-item.html?id=4",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    },
+    {
+      "path": "/inventory.html",
+      "signedOutLandsOn": "/",
+      "openToSignedOut": false
+    }
+  ],
+  "problems": []
+}

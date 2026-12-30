@@ -1,0 +1,135 @@
+[
+  {
+    "testId": "back-to-products",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Back to products\"",
+    "text": "Back to products"
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1B"
+  },
+  {
+    "testId": "inventory-container",
+    "tag": "div",
+    "type": null,
+    "aria": "main",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-item",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpackcarry.allTheThings() with the sleek, streamlined Sly Pack tha"
+  },
+  {
+    "testId": "inventory-item-desc",
+    "tag": "div",
+    "type": null,
+    "aria": "text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+    "text": "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromis"
+  },
+  {
+    "testId": "inventory-item-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "inventory-item-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $29.99",
+    "text": "$29.99"
+  },
+  {
+    "testId": "item-sauce-labs-backpack-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs1"
+  },
+  {
+    "testId": "remove",
+    "tag": "button",
+    "type": null,
+    "aria": "button \"Remove\"",
+    "text": "Remove"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Back to products\"",
+    "text": "Back to products"
+  },
+  {
+    "testId": "shopping-cart-badge",
+    "tag": "span",
+    "type": null,
+    "aria": "text: \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, 1 items\": \"1\"",
+    "text": "1"
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  }
+]

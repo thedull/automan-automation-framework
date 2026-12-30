@@ -18,6 +18,8 @@ export interface Target {
   testId?: string;
   label?: string;
   text?: string;
+  /** Zero-based position, when several elements share the same role and name. */
+  nth?: number;
 }
 export type Step =
   | { click: Target }
@@ -38,7 +40,7 @@ export interface StatePlan {
   steps?: Step[];
 }
 
-export function locate(page: Page, target: Target): Locator {
+function locateAll(page: Page, target: Target): Locator {
   if (target.testId) return page.getByTestId(target.testId);
   if (target.role) {
     return page.getByRole(target.role as Parameters<Page['getByRole']>[0], {
@@ -49,6 +51,11 @@ export function locate(page: Page, target: Target): Locator {
   if (target.label) return page.getByLabel(target.label, { exact: target.exact ?? true });
   if (target.text) return page.getByText(target.text, { exact: target.exact ?? true });
   throw new Error(`Step target needs role, testId, label or text: ${JSON.stringify(target)}`);
+}
+
+export function locate(page: Page, target: Target): Locator {
+  const all = locateAll(page, target);
+  return target.nth === undefined ? all : all.nth(target.nth);
 }
 
 export async function runStep(page: Page, step: Step): Promise<void> {
@@ -84,18 +91,28 @@ export function loadPlan(profile: AppProfile): { states: StatePlan[]; byId: Map<
  * Wait until the page stops changing: two consecutive reads of the address and
  * the accessibility tree agree. Client-side navigation fires no load event, so
  * without this a state can be captured halfway through a route change.
+ * `quietMs` is how long the page must stay unchanged; free discovery uses a longer
+ * time so that a passing busy message ("Saving...") is not taken for a state.
  */
-export async function settle(page: Page, timeoutMs = 10_000): Promise<void> {
+/** A progress bar, or a status message that says loading. */
+const BUSY = /^\s*- (progressbar\b|status "[^"]*(loading|please wait)[^"]*")/im;
+
+export async function settle(page: Page, timeoutMs = 10_000, quietMs = 150): Promise<void> {
   const read = async (): Promise<string> => page.url() + '\n' + (await page.locator('body').ariaSnapshot());
   const deadline = Date.now() + timeoutMs;
   let previous = await read();
+  let since = Date.now();
   while (Date.now() < deadline) {
     await new Promise((done) => setTimeout(done, 150));
     const current = await read();
-    if (current === previous) return;
-    previous = current;
+    // A page that says it is busy is not done, however still it looks.
+    const busy = BUSY.test(current) || (await page.locator('[aria-busy="true"]:visible').count()) > 0;
+    if (current !== previous || busy) {
+      previous = current;
+      since = Date.now();
+    } else if (Date.now() - since >= quietMs) return;
   }
-  throw new Error(`Page did not settle within ${String(timeoutMs)} ms`);
+  throw new Error(`Page did not settle within ${String(timeoutMs)} ms (still changing, or still showing a busy indicator)`);
 }
 
 export interface OpenState {
@@ -120,7 +137,7 @@ function refreshSessionIfStale(profile: AppProfile, file: string): void {
 }
 
 /** Open a fresh context, go to the state's start path and replay its steps. The caller closes the context. */
-export async function openState(browser: Browser, profile: AppProfile, plan: Map<string, StatePlan>, id: string): Promise<OpenState> {
+export async function openState(browser: Browser, profile: AppProfile, plan: Map<string, StatePlan>, id: string, actionTimeoutMs?: number): Promise<OpenState> {
   selectors.setTestIdAttribute(profile.testIdAttribute);
   const { auth, path: startPath, steps } = resolve(plan, id);
   let storageState: string | undefined;
@@ -137,6 +154,7 @@ export async function openState(browser: Browser, profile: AppProfile, plan: Map
   try {
     const blocked = await installHostGuard(context, profile.allowedHosts);
     const page = await context.newPage();
+    if (actionTimeoutMs !== undefined) page.setDefaultTimeout(actionTimeoutMs);
     await page.goto(startPath);
     for (const step of steps) await runStep(page, step);
     await page.waitForLoadState('load');

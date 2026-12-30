@@ -22,6 +22,8 @@
 - [ ] Session saved
 - [ ] How long does a session last? `sessionMaxAgeMinutes` set if it can expire within a working day
 - [ ] `npm run explore` twice, no change the second time
+- [ ] `discovery.avoid` lists every control that must not be used, confirmed by a person
+- [ ] `npm run discover`: every finding recorded or accepted with a reason
 - [ ] App tree and ontology have no placeholders; `npm run knowledge:check` passes
 
 **First story**

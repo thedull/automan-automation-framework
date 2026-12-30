@@ -30,3 +30,4 @@ flowchart LR
 | [0015](0015-model-tiering.md) | Model tiering for agent work | Accepted. A working practice; not enforced by code. |
 | [0016](0016-one-secret-for-ci-credentials.md) | One secret holds the CI test credentials | Accepted. Built. |
 | [0017](0017-fault-injection-as-a-gate.md) | Fault injection is a quality gate | Accepted. Built. |
+| [0018](0018-free-discovery.md) | Free discovery is our own crawler, with no AI in it | Accepted. Built. |

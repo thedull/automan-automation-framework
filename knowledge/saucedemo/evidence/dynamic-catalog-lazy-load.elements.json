@@ -1,0 +1,373 @@
+[
+  {
+    "testId": "dynamic-catalog-lazy-load-container",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike Light$9.99Sauce Labs Bolt T-Shirt (XS)$15.99Sauce Labs Onesie$7."
+  },
+  {
+    "testId": "dynamic-catalog-lazy-load-sentinel",
+    "tag": "div",
+    "type": null,
+    "aria": "",
+    "text": ""
+  },
+  {
+    "testId": "footer",
+    "tag": "footer",
+    "type": null,
+    "aria": "contentinfo",
+    "text": "XFacebookLinkedIn© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Priv"
+  },
+  {
+    "testId": "footer-copy",
+    "tag": "div",
+    "type": null,
+    "aria": "text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy",
+    "text": "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+  },
+  {
+    "testId": "header-container",
+    "tag": "header",
+    "type": null,
+    "aria": "banner",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag LabsDy"
+  },
+  {
+    "testId": "lazy-load-item-0",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": "Sauce Labs Bike Light$9.99"
+  },
+  {
+    "testId": "lazy-load-item-0-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bike Light\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-0-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bike Light",
+    "text": "Sauce Labs Bike Light"
+  },
+  {
+    "testId": "lazy-load-item-0-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $9.99",
+    "text": "$9.99"
+  },
+  {
+    "testId": "lazy-load-item-1",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt (XS)\"",
+    "text": "Sauce Labs Bolt T-Shirt (XS)$15.99"
+  },
+  {
+    "testId": "lazy-load-item-1-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Bolt T-Shirt (XS)\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-1-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Bolt T-Shirt (XS)",
+    "text": "Sauce Labs Bolt T-Shirt (XS)"
+  },
+  {
+    "testId": "lazy-load-item-1-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "lazy-load-item-10",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-10-placeholder",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-11",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-11-placeholder",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-2",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Onesie\"",
+    "text": "Sauce Labs Onesie$7.99"
+  },
+  {
+    "testId": "lazy-load-item-2-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Onesie\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-2-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Onesie",
+    "text": "Sauce Labs Onesie"
+  },
+  {
+    "testId": "lazy-load-item-2-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $7.99",
+    "text": "$7.99"
+  },
+  {
+    "testId": "lazy-load-item-3",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Test.allTheThings() T-Shirt (Red) (XS)\"",
+    "text": "Test.allTheThings() T-Shirt (Red) (XS)$15.99"
+  },
+  {
+    "testId": "lazy-load-item-3-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Test.allTheThings() T-Shirt (Red) (XS)\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-3-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Test.allTheThings() T-Shirt (Red) (XS)",
+    "text": "Test.allTheThings() T-Shirt (Red) (XS)"
+  },
+  {
+    "testId": "lazy-load-item-3-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $15.99",
+    "text": "$15.99"
+  },
+  {
+    "testId": "lazy-load-item-4",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": "Sauce Labs Backpack$29.99"
+  },
+  {
+    "testId": "lazy-load-item-4-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Backpack\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-4-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Backpack",
+    "text": "Sauce Labs Backpack"
+  },
+  {
+    "testId": "lazy-load-item-4-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $29.99",
+    "text": "$29.99"
+  },
+  {
+    "testId": "lazy-load-item-5",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (XS)\"",
+    "text": "Sauce Labs Fleece Jacket (XS)$49.99"
+  },
+  {
+    "testId": "lazy-load-item-5-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (XS)\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-5-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Fleece Jacket (XS)",
+    "text": "Sauce Labs Fleece Jacket (XS)"
+  },
+  {
+    "testId": "lazy-load-item-5-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $49.99",
+    "text": "$49.99"
+  },
+  {
+    "testId": "lazy-load-item-6",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (S)\"",
+    "text": "Sauce Labs Fleece Jacket (S)$49.99"
+  },
+  {
+    "testId": "lazy-load-item-6-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (S)\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-6-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Fleece Jacket (S)",
+    "text": "Sauce Labs Fleece Jacket (S)"
+  },
+  {
+    "testId": "lazy-load-item-6-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $49.99",
+    "text": "$49.99"
+  },
+  {
+    "testId": "lazy-load-item-7",
+    "tag": "div",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (M)\"",
+    "text": "Sauce Labs Fleece Jacket (M)$49.99"
+  },
+  {
+    "testId": "lazy-load-item-7-img",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Sauce Labs Fleece Jacket (M)\"",
+    "text": ""
+  },
+  {
+    "testId": "lazy-load-item-7-name",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Sauce Labs Fleece Jacket (M)",
+    "text": "Sauce Labs Fleece Jacket (M)"
+  },
+  {
+    "testId": "lazy-load-item-7-price",
+    "tag": "div",
+    "type": null,
+    "aria": "text: $49.99",
+    "text": "$49.99"
+  },
+  {
+    "testId": "lazy-load-item-8",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-8-placeholder",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-9",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "lazy-load-item-9-placeholder",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Loading…",
+    "text": "Loading…"
+  },
+  {
+    "testId": "open-menu",
+    "tag": "img",
+    "type": null,
+    "aria": "img \"Open Menu\"",
+    "text": ""
+  },
+  {
+    "testId": "primary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "button \"Open Menu\"",
+    "text": "Open MenuAll ItemsDynamic CatalogAboutLogoutReset App StateClose MenuSwag Labs"
+  },
+  {
+    "testId": "secondary-header",
+    "tag": "div",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Lazy Load",
+    "text": "Dynamic Catalog - Lazy Load"
+  },
+  {
+    "testId": "shopping-cart-link",
+    "tag": "a",
+    "type": null,
+    "aria": "button \"Cart, empty\"",
+    "text": ""
+  },
+  {
+    "testId": "social-facebook",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"Facebook\"",
+    "text": "Facebook"
+  },
+  {
+    "testId": "social-linkedin",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"LinkedIn\"",
+    "text": "LinkedIn"
+  },
+  {
+    "testId": "social-x",
+    "tag": "a",
+    "type": null,
+    "aria": "link \"X\"",
+    "text": "X"
+  },
+  {
+    "testId": "title",
+    "tag": "span",
+    "type": null,
+    "aria": "text: Dynamic Catalog - Lazy Load",
+    "text": "Dynamic Catalog - Lazy Load"
+  }
+]

@@ -58,6 +58,28 @@ export interface AppProfile {
    * Values of password environment variables are always redacted as well.
    */
   redactTestIds?: string[];
+  /** Limits and safety rules for free discovery (`npm run discover`). */
+  discovery?: DiscoveryProfile;
+}
+
+export interface DiscoveryProfile {
+  /**
+   * Regular expressions matched against an action's label, for example
+   * `button "Delete account"`. Matching controls are listed but never used.
+   * Put every control here that changes data you cannot afford to change.
+   */
+  avoid?: string[];
+  /** Stop after this many distinct states. Default 60. */
+  maxStates?: number;
+  /** Stop following a route after this many actions. Default 8. */
+  maxDepth?: number;
+  /**
+   * A menu or dialog with at least this many controls is explored once, not again on every page it opens over.
+   * Default 3, so that two-button confirmation dialogs are always explored where they appear.
+   */
+  sharedOverlayMinControls?: number;
+  /** Values typed into fields, keyed by a regular expression on the field's name. Never put a real credential here. */
+  sampleValues?: Record<string, string>;
 }
 
 export function defineProfile(profile: AppProfile): AppProfile {

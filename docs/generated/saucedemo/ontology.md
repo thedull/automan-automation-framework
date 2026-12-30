@@ -64,7 +64,7 @@ flowchart LR
 | BR-004 | A username and password that match no account are refused, with a message that they do not match. | `user-account`, `sign-in-error` | observed: `login-error-wrong-credentials` |
 | BR-005 | The catalogue offers four orders: name A to Z (selected on first view), name Z to A, price low to high and price high to low. Choosing one reorders the products accordingly. | `catalogue`, `product` | observed: `inventory`, `inventory-sorted-name-desc`, `inventory-sorted-price-asc`, `inventory-sorted-price-desc` |
 | BR-006 | Adding a product to an empty cart puts it in the cart with quantity 1, the cart count shows 1 and its button on the catalogue changes to Remove. | `cart`, `cart-item`, `product` | observed: `inventory-item-added`, `cart-with-item` |
-| BR-007 | Each further product added raises the cart count by one. | `cart`, `cart-item` | **assumed**: Only one product was ever added in the recorded states. |
+| BR-007 | Each further product added raises the cart count by one. | `cart`, `cart-item` | observed: `inventory-item-added`, `inventory-two-items-added` |
 | BR-008 | Remove takes the product out of the cart and lowers the cart count. | `cart`, `cart-item` | **assumed**: The Remove button is recorded but was never pressed. |
 | BR-009 | Checkout requires a first name. With all details empty the message is "Error: First Name is required". | `buyer-details`, `buyer-details-error` | observed: `checkout-information-error-empty` |
 | BR-010 | Checkout requires a last name. The message is "Error: Last Name is required". | `buyer-details`, `buyer-details-error` | observed: `checkout-information-error-last-name` |
@@ -74,3 +74,6 @@ flowchart LR
 | BR-014 | Finishing an order shows a confirmation and leaves the cart empty. | `order`, `cart` | observed: `checkout-complete` |
 | BR-015 | Signing out returns to the sign-in page. | `shopper`, `visitor` | observed: `menu-open`, `signed-out` |
 | BR-016 | After signing out, shop pages are refused again. Opening the catalogue shows the sign-in page with a message naming that page. | `visitor`, `sign-in-error` | observed: `inventory-after-sign-out` |
+| BR-017 | Checkout can be started, continued and finished with nothing in the cart. The overview then shows no products and a total of $0.00. Whether this is intended is a question for the product owner. | `cart`, `order`, `order-total` | observed: `checkout-information-empty-cart`, `checkout-overview-empty-cart` |
+| BR-018 | A product can be added to the cart from its own page. Its button then reads Remove and the cart count shows 1. | `cart`, `cart-item`, `product` | observed: `item-detail-added` |
+| BR-019 | The menu entry Dynamic Catalog offers three more ways to see the products: loaded while scrolling, after a loading indicator, and one at a time. None of them offers Add to cart. | `catalogue`, `product` | observed: `menu-dynamic-catalog`, `dynamic-catalog-lazy-load`, `dynamic-catalog-spinner`, `dynamic-catalog-slider` |
